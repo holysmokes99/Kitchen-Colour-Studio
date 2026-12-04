@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Swallow | Kitchen Design Studio</title><style>
 :root{color-scheme:light;--ink:#26362f;--muted:#69756e;--line:#dde3dc;--paper:#faf9f5;--accent:#344f43}*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);height:100dvh;overflow:hidden}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:8px 11px}button:hover{background:#e8eee8}button.active,button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}header{height:61px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;border-bottom:1px solid var(--line);background:#fff}header strong{font-size:19px;letter-spacing:-.5px}header small{color:var(--muted);margin-left:12px}main{display:grid;grid-template-columns:minmax(0,1fr) 325px;height:calc(100dvh - 61px)}#stage{position:relative;min-height:0;background:#a7b3b8;overflow:hidden}canvas#scene{width:100%;height:100%;display:block;touch-action:none}.views{position:absolute;left:12px;top:12px;display:flex;gap:5px;flex-wrap:wrap}.views button{background:#fafaf2ee;box-shadow:0 2px 8px #0002}.views button.active{background:var(--accent)}.hint{position:absolute;bottom:12px;left:12px;max-width:calc(100% - 24px);background:#fffffff0;padding:9px 12px;border-radius:8px;font-size:12px;color:#44554a;pointer-events:none}aside{padding:16px;overflow:auto;background:#faf9f5;border-left:1px solid var(--line)}h2{font-size:17px;margin:0 0 5px}h3{font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 8px;color:var(--muted)}.sub{font-size:12px;color:var(--muted);margin:0 0 12px}.control{display:grid;grid-template-columns:1fr 38px 79px;align-items:center;gap:8px;margin:7px 0}.control input[type=color]{width:38px;height:32px;padding:2px;border:1px solid var(--line);border-radius:6px;background:white}.hex{width:79px;padding:6px;border:1px solid var(--line);border-radius:6px;text-transform:uppercase;background:white}.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.swatch{height:32px;border-radius:6px;border:1px solid #0002;min-width:0;padding:0}.swatch:hover{outline:2px solid #344f43}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.line select{padding:6px;border:1px solid var(--line);border-radius:6px;background:white;max-width:170px}input[type=range]{accent-color:var(--accent);width:140px}.buttons{display:flex;gap:6px;flex-wrap:wrap}.notice{font-size:11px;color:var(--muted);margin-top:12px}.touch{position:absolute;right:13px;bottom:60px;display:none;grid-template-columns:repeat(3,40px);gap:4px}.touch button{padding:8px;background:#ffffffda;touch-action:none}.touch button:nth-child(1){grid-column:2}.touch button:nth-child(2){grid-column:1}.status{font-size:11px;color:var(--muted)}@media(pointer:coarse){.touch{display:grid}}@media(max-width:760px){header{padding:0 10px;height:54px}header small{display:none}header strong{font-size:15px}main{height:calc(100dvh - 54px);grid-template-columns:1fr;grid-template-rows:minmax(220px,54%) minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);padding:12px}.views{left:6px;top:6px;gap:3px}.views button{font-size:11px;padding:6px}.hint{font-size:10px;left:6px;bottom:6px}.touch{bottom:45px;right:6px}}
 .navprefs{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}.navprefs button{background:#fffffff0;font-size:12px;min-height:40px;white-space:nowrap}.navprefs button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.hint{max-width:calc(100% - 220px)}@media(max-width:760px){.navprefs{right:6px;bottom:6px;gap:4px}.navprefs button{padding:5px 7px;font-size:11px;min-height:38px}.hint{max-width:calc(100% - 165px)}}@media(pointer:coarse){.navprefs button{min-height:44px}.touch{bottom:65px}}
-</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.2.1</small></div><button class="primary" id="vr">Enter VR</button></header><main><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="guest">Guest</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><aside><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Non-kitchen rooms are unfurnished; wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Lighting is illustrative, not a daylight simulation. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
+</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.3</small></div><button class="primary" id="vr">Enter VR</button></header><main><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="guest">Guest</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><aside><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Lighting is illustrative, not a daylight simulation. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), cvs=$('scene'), gl=cvs.getContext('webgl',{antialias:true,alpha:false,xrCompatible:true});
@@ -9,7 +9,7 @@ const software=!gl, ctx=software?cvs.getContext('2d'):null;
 const I=.0254, U=n=>n*I, rad=Math.PI/180;
 const names={upper:'Upper cabinets',lower:'Lower cabinets',island:'Island',pantry:'Pantry',appliance:'Appliances',counter:'Quartz',wall:'Walls',floor:'Flooring',handle:'Handles',sink:'Apron sink'};
 const defaults={upper:'#f4f2eb',lower:'#484a4b',island:'#484a4b',pantry:'#f4f2eb',appliance:'#b5b8b9',counter:'#e9e7df',wall:'#eeeae2',floor:'#b49a78',handle:'#b9bec1',sink:'#f5f4ef'};
-const fixed={trim:'#f7f6f0',black:'#25282a',glass:'#242c30',shadow:'#333b37',sky:'#b8d7e5',grass:'#87987a',wood:'#a58b70',seat:'#d8d0bf',steel:'#aeb4b6',white:'#fcfcfa',dark:'#414744',fabric:'#d2cec4',frame:'#888e8e',ceiling:'#f4f1e9'};
+const fixed={trim:'#f7f6f0',black:'#25282a',glass:'#242c30',shadow:'#333b37',sky:'#b8d7e5',grass:'#87987a',wood:'#a58b70',seat:'#d8d0bf',steel:'#aeb4b6',white:'#fcfcfa',dark:'#414744',fabric:'#d2cec4',frame:'#888e8e',ceiling:'#f4f1e9',linen:'#eee9de',quilt:'#a8b3ad',quiltGuest:'#c4b6a7',pillow:'#fffdf7',oak:'#b49a7b',upholstery:'#c0b8a9',upholsteryLight:'#d8d1c4',rug:'#c9c3b7',vanity:'#484a4b',bathTop:'#e9e7df',porcelain:'#fcfcf8',basin:'#c7d4d4',mirror:'#a9c7cf',tile:'#dadbd5',laundry:'#484a4b',melamine:'#f8f7f3',machine:'#dce0e0',machineGlass:'#35454d',flame:'#e99a49',hearth:'#494c4b',towel:'#92a5a1'};
 const palettes=[['Matte white','#f4f2eb'],['Soft white','#e8e4d7'],['Warm grey','#b2aca1'],['Greige','#c3b8a7'],['Charcoal','#484a4b'],['Black','#292c2c'],['Sage','#a3af9c'],['Grey green','#859487'],['Olive','#68735e'],['Pale blue','#a9bbc2'],['Slate blue','#788c9a'],['Deep blue','#465c70'],['Mushroom','#9b9385'],['Cream','#f2e7d1'],['Clay','#b78c79'],['Forest','#495d51'],['Mist','#c6d3d3'],['Navy','#303f54']];
 let colors={...defaults}, linked=false, sheen=0, lighting=0, brightness=1, currentTarget='lower';const cabinet=['upper','lower','island','pantry'];
 function rgb(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)}
@@ -116,10 +116,103 @@ wall('Z',0,rear,206,5,132,[[130,162,0,82,false]]);
 // Guest closet / water-heater recess. No fixtures or furnishings in these rooms.
 wall('Z',0,33,245,4.5,132);
 wall('X',250,innerRight,24,4.5,132,[[254,324,0,82,false]]);
-// Living-room sofa shown on A2.0, approximate footprint; keeps spatial context without detailed furnishing.
-box('fabric',-37,0,63,32,17,72,true);box('fabric',-13,17,63,8,16,72);box('fabric',-37,17,63,24,8,6);box('fabric',-37,17,129,24,8,6);
-// Fireplace footprint, approximate; kitchen remains the detailed part of the model.
-box('dark',-100,38,35,2,24,36);box('dark',-100,12,44,4,18,18);
+// Furnished interior v0.3. Furniture styles are provisional; geometry is inches.
+function roundBox(k,x,y,z,w,h,d,r=2,solid=false){
+  r=Math.max(0,Math.min(r,w/2-.01,d/2-.01));
+  const centers=[[x+w-r,z+d-r],[x+r,z+d-r],[x+r,z+r],[x+w-r,z+r]],p=[];
+  for(let j=0;j<4;j++)for(let i=0;i<=4;i++){let a=(j*90+i*22.5)*Math.PI/180;p.push([centers[j][0]+r*Math.cos(a),centers[j][1]+r*Math.sin(a)])}
+  for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;
+    quad(k,[a[0],y,a[1]],[b[0],y,b[1]],[b[0],y+h,b[1]],[a[0],y+h,a[1]],[dz/l,0,-dx/l]);
+    for(const v of [[x+w/2,y+h,z+d/2],[b[0],y+h,b[1]],[a[0],y+h,a[1]]])vtx(k,v,[0,1,0]);
+    for(const v of [[x+w/2,y,z+d/2],[a[0],y,a[1]],[b[0],y,b[1]]])vtx(k,v,[0,-1,0]);
+  }
+  if(solid)solids.push([U(x),U(z),U(x+w),U(z+d)]);
+}
+// Circular appliance doors in the YZ plane.
+function diskX(k,x,y,z,r,depth,n=24){for(let i=0;i<n;i++){let a=i*Math.PI*2/n,b=(i+1)*Math.PI*2/n,p=[x,y+r*Math.cos(a),z+r*Math.sin(a)],q=[x,y+r*Math.cos(b),z+r*Math.sin(b)],P=[x+depth,p[1],p[2]],Q=[x+depth,q[1],q[2]];quad(k,p,q,Q,P,[0,Math.cos((a+b)/2),Math.sin((a+b)/2)]);for(const v of [[x+depth,y,z],P,Q])vtx(k,v,[1,0,0]);}}
+function bed(x,z,headEast,cover){let w=80,d=60,head=headEast?x+w-3:x;
+  roundBox('oak',x,4,z,w,10,d,2,true);
+  for(const xx of [x+3,x+w-5])for(const zz of [z+3,z+d-5])box('oak',xx,0,zz,2,4,2);
+  roundBox('upholstery',head,4,z-1,3,39,d+2,1);
+  roundBox('linen',x+1,14,z+1,w-2,10,d-2,3);
+  roundBox(cover,headEast?x+1:x+24,24,z+.5,55,2,d-1,2);
+  box(cover,headEast?x+1:x+w-2,15,z+1,1,10,d-2);
+  const px=headEast?x+w-20:x+4;
+  for(const zz of [z+3,z+31])roundBox('pillow',px,24,zz,16,5,26,3);
+  roundBox('linen',headEast?x+54:x+22,26,z+1,3,1,d-2,1);
+}
+function nightstand(x,z){box('oak',x,3,z,15,19,15,true);box('oak',x-.4,22,z-.4,15.8,1.1,15.8);box('wood',x,13,z+15,15,7,.55);box('handle',x+5,16,z+15.6,5,.5,.6);for(const xx of [x+1,x+12])for(const zz of [z+1,z+12])box('oak',xx,0,zz,2,3,2);cylinder('steel',x+7,23,z+7,2.7,.5);cylinder('steel',x+7,23.5,z+7,.4,9);cylinder('linen',x+7,32,z+7,4.3,6,16);}
+bed(-363,69,false,'quilt');nightstand(-363,47);
+bed(246,65,true,'quiltGuest');nightstand(311,130);
+// North-wall bedroom closets, white melamine, 21-inch drawer/shelf tower.
+function closetNorth(x,w){let d=16,t=.75,c=x+(w-21)/2;
+  for(const xx of [x,c,c+21-t,x+w-t])box('melamine',xx,0,0,t,78,d);
+  box('melamine',x,77,0,w,t,d);
+  for(let y=31;y<=72;y+=12)box('melamine',c+t,y,0,21-2*t,t,d);
+  for(const [y,h] of [[3,10],[13,10],[23,8]]){box('melamine',c+t,y,0,21-2*t,h-.2,d);box('shadow',c+t,y+h-.25,d,21-2*t,.18,.4);box('handle',c+7,y+h/2,d+.35,7,.55,.65);}
+  for(const [a,b] of [[x+t,c],[c+21,x+w-t]]){box('melamine',a,65,0,b-a,.75,d);box('steel',a,62,10,b-a,.65,.65);}
+  solids.push([U(x),U(0),U(x+w),U(d)]);
+}
+closetNorth(-367.5,73.5);closetNorth(250,77.5);
+// Primary walk-in and foyer: 54-inch single hanging shelf/rod (fit within shell).
+for(const [x,z,w] of [[-217,113,54],[-122,53,54]]){box('melamine',x,65,z,16,.75,w);box('steel',x+6,62,z,.65,.65,w);box('melamine',x,0,z,16,66,.75);box('melamine',x,0,z+w-.75,16,66,.75);}
+// Local wall coordinates u (along wall), v (into room). South back or west back.
+function fixture(originX,originZ,axis){
+  function bounds(u,v,w,d){return axis==='S'?[originX+u,originZ-v-d,w,d]:[originX+v,originZ+u,d,w]}
+  return {
+    box(k,u,y,v,w,h,d,solid=false){let [x,z,ww,dd]=bounds(u,v,w,d);box(k,x,y,z,ww,h,dd,solid)},
+    round(k,u,y,v,w,h,d,r=2,solid=false){let [x,z,ww,dd]=bounds(u,v,w,d);roundBox(k,x,y,z,ww,h,dd,r,solid)},
+    cyl(k,u,y,v,r,h){let [x,z]=axis==='S'?[originX+u,originZ-v]:[originX+v,originZ+u];cylinder(k,x,y,z,r,h)}
+  }
+}
+function vanity(f,u,w){const d=22.5;
+  f.box('shadow',u+1,0,0,w-2,4.5,d-2,true);f.box('vanity',u,4.5,0,w,28.7,21,true);
+  let split=w>40?w/2:0;
+  if(split){for(let y of [4.5,14.5]){f.box('vanity',u+.1,y,21,split-.2,9.8,.6);f.box('handle',u+split/2-3.5,y+7,21.8,7,.5,.6)}f.box('vanity',u+split+.1,4.5,21,w-split-.2,20,.6);f.box('handle',u+split+2,15,21.8,.5,6,.6);}
+  else{f.box('vanity',u+.1,4.5,21,w-.2,8.5,.6);f.box('handle',u+w/2-3.5,10,21.8,7,.5,.6);for(let j=0;j<2;j++){f.box('vanity',u+j*w/2+.1,13.2,21,w/2-.2,20,.6);f.box('handle',u+w/2+(j?1:-1.5),24,21.8,.5,6,.6)}}
+  if(split)f.box('vanity',u,24.8,21,w,8.3,.6);
+  // Quartz top with open basin, not an opaque slab covering sink.
+  let bw=17,bd=13,cu=u+w/2,a=cu-bw/2,b=cu+bw/2;
+  f.box('bathTop',u,33.2,0,a-u,.8,d);f.box('bathTop',b,33.2,0,u+w-b,.8,d);
+  f.box('bathTop',a,33.2,0,bw,.8,4);f.box('bathTop',a,33.2,4+bd,bw,.8,d-4-bd);
+  f.round('basin',a,29,4,bw,4,bd,2);f.round('porcelain',a+.7,32.5,4+.7,bw-1.4,.2,bd-1.4,2);f.cyl('steel',cu,32.7,10.5,.65,.15);
+  f.cyl('handle',cu,34,2,.45,5);f.box('handle',cu-.45,38,2,.9,1,4);
+  f.box('frame',u+1,42,.1,w-2,32,.6);f.box('mirror',u+1.6,42.6,.8,w-3.2,30.8,.3);
+}
+function toilet(f,u){f.round('porcelain',u-9,15,0,18,15,7,1);f.round('porcelain',u-6,0,7,12,14,18,4,true);f.round('porcelain',u-8.5,13,6,17,3,22,6,true);f.round('porcelain',u-8,16,7,16,1,20,6);f.round('basin',u-5.7,17,10,11.4,.2,13,5);f.box('steel',u+5,25,7,.65,.65,.6);}
+// Primary bathroom: 31.75-inch anthracite vanity, 34-inch height, 2cm quartz.
+// Plan places the vanity to the west and WC to its east, facing north.
+const ens=fixture(-242,107,'S');vanity(ens,0,31.75);toilet(ens,49);
+// Guest bathroom: 46-inch vanity, 34-inch WC zone, 36-inch shower.
+const gst=fixture(146,0,'W');vanity(gst,70,46);toilet(gst,53);
+box('tile',146,.05,0,60,.6,36);box('porcelain',146,.65,0,60,1.5,36);
+box('porcelain',146,2.15,34,60,1.8,2);box('tile',146,3,0,.35,78,36);box('tile',146,3,0,60,78,.35);box('tile',205.65,3,0,.35,78,36);
+cylinder('steel',176,2.2,17,1.7,.2);box('steel',146.5,44,15,.7,10,1);box('steel',146.5,74,15,9,.7,1);box('steel',155,73,13.5,3,.7,4);
+box('frame',146,4,34,1.2,74,1);box('frame',178,4,34,1.2,74,1);box('frame',146,77,34,33,1,1); // open glass frame, not opaque wall
+// Utility / laundry: 54-inch pair, 30-inch appliance depth, 38-inch height,
+// quartz counter and 18-inch-deep overhead cabinets up to 96 inches.
+for(const z of [114,140]){roundBox('machine',-195,0,z,29,38,26,1,true);box('machine',-166,31,z+1,.65,6,24);box('machineGlass',-165.3,33,z+2,.2,2.5,15);diskX('steel',-165.2,34,z+21,1.5,.5,16);diskX('steel',-165.5,17,z+13,11.2,1);diskX('machineGlass',-164.4,17,z+13,9.3,.55);diskX('basin',-163.8,17,z+13,7.7,.15);}
+box('bathTop',-195,38,113,30,.8,54);
+box('laundry',-195,57.5,113,17.5,38.5,54);
+for(let z=114;z<166;z+=13){box('laundry',-177.4,58,z,.7,36.7,12.7);box('handle',-176.6,61,z+11,.6,5,.55);}
+box('laundry',-195,56.75,113,18,.75,54);
+// Water heater in the guest mechanical nook.
+cylinder('machine',227,0,16,11.2,50);cylinder('steel',227,50,16,11,.8);box('steel',221,50.8,14,1,7,1);box('steel',232,50.8,14,1,7,1);
+solids.push([U(215.8),U(4.8),U(238.2),U(27.2)]);
+// Living room: sofa faces fireplace; cushions, piping, feet, rug and coffee table.
+roundBox('rug',-86,.03,54,83,.2,92,2);
+roundBox('upholstery',-37,3,63,32,13,72,3,true);
+for(const xx of [-34,-9])for(const zz of [66,130])box('oak',xx,0,zz,2,3,2);
+roundBox('upholstery',-13,13,63,8,21,72,3);
+for(let z of [69,89,109]){roundBox('upholsteryLight',-34,16,z,20.5,4,19.5,2);roundBox('upholsteryLight',-16,20,z,5,13,19.5,2);}
+for(const z of [63,129])roundBox('upholstery',-37,16,z,25,11,6,2);
+roundBox('quilt',-22,22,72,5,10,11,2);roundBox('linen',-23,22,116,5,10,11,2);
+roundBox('oak',-79,15,83,20,1.6,34,3,true);for(const x of [-77,-63])for(const z of [85,113])box('oak',x,0,z,1.5,15,1.5);
+box('linen',-75,16.6,88,7,.6,9);box('quilt',-74.7,17.2,88.3,6.4,.5,8.4);
+box('hearth',-100,0,65,8,2,38,true);box('hearth',-100,10,65,5,29,38);box('black',-95,13,68,1,23,32);box('glass',-93.9,15,70,.3,19,28);for(let i=0;i<5;i++){let z=72+i*5;box('flame',-93.55,16,z,.25,4+(i%3)*2,2.5);}
+box('oak',-100,40,64,8,2,40);
+box('dark',-100,53,65,2,23,39);box('black',-97.9,54,66,.3,21,37);
+// End of furnished interior.
 // Continuous sloped interior ceiling, provisional heights from v0.1; actual ceiling build-up unconfirmed.
 quad('ceiling',[innerLeft,99,0],[innerLeft,126,rear],[innerRight,126,rear],[innerRight,99,0],[0,-.987,.16]);
 box('grass',-1000,-3,-1000,2000,1,2000);
@@ -140,7 +233,7 @@ if(gl){gl.enable(gl.DEPTH_TEST);gl.clearColor(.73,.81,.85,1);}
 // Desktop and touch navigation.
 let mode='overview',eye=[U(-66),U(67),U(140)],yaw=0,pitch=0,zoom=1,keys={},last=0;
 function aim(e,t){eye=e.map(U);let d=norm(sub(t.map(U),eye));yaw=Math.atan2(d[0],-d[2]);pitch=Math.asin(d[1]);zoom=1}
-function view(m){mode=m;for(const b of document.querySelectorAll('[data-view]'))b.classList.toggle('active',b.dataset.view===m);if(m==='overview')aim([-63,68,145],[83,49,32]);if(m==='sink')aim([65,67,143],[70,53,8]);if(m==='range')aim([8,67,95],[135,50,67]);if(m==='walk')aim([-75,65,40],[74,50,35]);if(m==='entry')aim([-126,65,20],[30,58,45]);if(m==='primary')aim([-315,65,72],[-230,55,60]);if(m==='guest')aim([273,65,115],[207,55,145]);if(m==='plan')aim([-20,550,83.5],[-20,0,83.5]);$('hint').textContent=m==='plan'?'Whole ADU · cutaway walls · scroll to zoom':'Drag to look · WASD / arrows to move · scroll to zoom'}
+function view(m){mode=m;for(const b of document.querySelectorAll('[data-view]'))b.classList.toggle('active',b.dataset.view===m);if(m==='overview')aim([-63,68,145],[83,49,32]);if(m==='sink')aim([65,67,143],[70,53,8]);if(m==='range')aim([8,67,95],[135,50,67]);if(m==='walk')aim([-75,65,40],[74,50,35]);if(m==='entry')aim([-126,65,20],[30,58,45]);if(m==='primary')aim([-265,65,115],[-330,38,90]);if(m==='guest')aim([228,65,111],[297,38,88]);if(m==='bath')aim([188,65,107],[158,40,35]);if(m==='laundry')aim([-135,65,140],[-185,55,140]);if(m==='plan')aim([-20,550,83.5],[-20,0,83.5]);$('hint').textContent=m==='plan'?'Whole ADU · cutaway walls · scroll to zoom':'Drag to look · WASD / arrows to move · scroll to zoom'}
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view);view('overview');
 const dir=()=>[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
 function allowed(x,z){let r=.14;return x>U(innerLeft)+r&&x<U(innerRight)-r&&z>r&&z<U(innerSouth)-r&&!solids.some(([x1,z1,x2,z2])=>x>x1-r&&x<x2+r&&z>z1-r&&z<z2+r)}
