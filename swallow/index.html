@@ -17,7 +17,17 @@ aside[hidden]{display:none!important}
  main aside .line input[type=checkbox]{width:21px;height:21px}
 }
 @media(max-width:760px){.views{right:108px}.views button{min-height:30px}#configToggle{min-width:90px}}
-</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.9.7</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
+/* Touch navigation: keep native controls above the 3D canvas and suppress
+   browser callouts on the scene, not on editable configuration fields. */
+#stage{isolation:isolate}
+canvas#scene{position:relative;z-index:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.views,.touch,.navprefs{z-index:5;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.views{pointer-events:none}.views button{pointer-events:auto;touch-action:manipulation}
+.touch button{touch-action:none}
+.nav-marker{position:absolute;z-index:4;pointer-events:none;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#344f4380;color:white;display:grid;place-items:center;font-size:22px;transform:translate(-50%,-50%);box-shadow:0 1px 8px #0005}
+.nav-marker[hidden]{display:none}
+@media(pointer:coarse){.views button{min-height:38px}.hint{max-width:calc(100% - 175px);font-size:11px}}
+</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.9.8</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), cvs=$('scene'), gl=cvs.getContext('webgl',{antialias:true,alpha:false,xrCompatible:true});
@@ -950,8 +960,8 @@ if(gl){gl.enable(gl.DEPTH_TEST);gl.clearColor(.73,.81,.85,1);}
 // Desktop and touch navigation.
 let mode='overview',eye=[U(-66),U(67),U(140)],yaw=0,pitch=0,zoom=1,keys={},last=0;
 function aim(e,t){eye=e.map(U);let d=norm(sub(t.map(U),eye));yaw=Math.atan2(d[0],-d[2]);pitch=Math.asin(d[1]);zoom=1}
-function view(m){mode=m;for(const b of document.querySelectorAll('[data-view]'))b.classList.toggle('active',b.dataset.view===m);if(m==='overview')aim([-63,68,145],[83,49,32]);if(m==='sink')aim([65,67,143],[70,53,8]);if(m==='range')aim([8,67,95],[135,50,67]);if(m==='walk')aim([-75,65,40],[74,50,35]);if(m==='living')aim([-53,62,143],[-97,58,107.5]);if(m==='entry')aim([-126,65,20],[30,58,45]);if(m==='primary')aim([-265,65,115],[-330,38,90]);if(m==='guest')aim([228,65,111],[297,38,88]);if(m==='heater')aim([227,65,88],[227,42,32]);if(m==='bath')aim([188,65,107],[158,40,35]);if(m==='laundry')aim([-135,65,140],[-185,55,140]);if(m==='deck')aim([100,66,235],[-32,22,303]);if(m==='field')aim([103,42,455],[20,20,550]);if(m==='tractor'){aim([tractorOrigin[0]+49,tractorGround+70,tractorOrigin[1]+42],[tractorDash.x,tractorDash.y,tractorDash.z]);zoom=.72;}if(m==='plan')aim([-20,550,188],[-20,0,188]);$('hint').textContent=m==='plan'?'Whole ADU · cutaway walls · scroll to zoom':'Tap doors, drawers or controls · drag to look · WASD / arrows to move'}
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view);view('overview');
+function view(m){resetNavigation();mode=m;for(const b of document.querySelectorAll('[data-view]'))b.classList.toggle('active',b.dataset.view===m);if(m==='overview')aim([-63,68,145],[83,49,32]);if(m==='sink')aim([65,67,143],[70,53,8]);if(m==='range')aim([8,67,95],[135,50,67]);if(m==='walk')aim([-75,65,40],[74,50,35]);if(m==='living')aim([-53,62,143],[-97,58,107.5]);if(m==='entry')aim([-126,65,20],[30,58,45]);if(m==='primary')aim([-265,65,115],[-330,38,90]);if(m==='guest')aim([228,65,111],[297,38,88]);if(m==='heater')aim([227,65,88],[227,42,32]);if(m==='bath')aim([188,65,107],[158,40,35]);if(m==='laundry')aim([-135,65,140],[-185,55,140]);if(m==='deck')aim([100,66,235],[-32,22,303]);if(m==='field')aim([103,42,455],[20,20,550]);if(m==='tractor'){aim([tractorOrigin[0]+49,tractorGround+70,tractorOrigin[1]+42],[tractorDash.x,tractorDash.y,tractorDash.z]);zoom=.72;}if(m==='plan')aim([-20,550,188],[-20,0,188]);$('hint').textContent=m==='plan'?'Whole ADU · cutaway walls · scroll to zoom':'Tap objects · drag to look · hold to walk · double-tap to move'}
+// Room shortcut bindings are installed after navigation state initialization.
 const dir=()=>[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
 // Walkable surfaces: interior, SD2 threshold, level deck, stairs and pasture.
 // Movement cannot drop off the edge of the elevated deck or pass through other exterior openings.
@@ -989,7 +999,14 @@ function move(p,dx,dz){
   p[1]+=surface(p[0],p[2])-old;
 }
 function key(e,v){let k=e.key.toLowerCase();if(['input','select','textarea'].includes(document.activeElement?.tagName.toLowerCase()))return;if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){keys[k]=v;e.preventDefault()}}
-window.addEventListener('keydown',e=>key(e,true));window.addEventListener('keyup',e=>key(e,false));window.addEventListener('blur',()=>keys={});for(const b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[b.dataset.key]=false}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){resetNavigation();return}key(e,true)});window.addEventListener('keyup',e=>key(e,false));
+window.addEventListener('blur',()=>resetNavigation());document.addEventListener('visibilitychange',()=>{if(document.hidden)resetNavigation()});
+const arrowPointers=new Map();
+for(const b of document.querySelectorAll('[data-key]')){
+ b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();cancelAutoWalk();arrowPointers.set(e.pointerId,b.dataset.key);try{b.setPointerCapture(e.pointerId)}catch(_){}};
+ const release=e=>{arrowPointers.delete(e.pointerId);try{if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId)}catch(_){}};
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
+}
 // Per-device look direction preferences; independent of movement keys and VR.
 let invertX=false,invertY=false;
 try{const p=JSON.parse(localStorage.getItem('swallow-look-direction')||'{}');invertX=p?.x===true;invertY=p?.y===true}catch(e){}
@@ -997,15 +1014,115 @@ function refreshLookPrefs(){$('flipX').setAttribute('aria-pressed',String(invert
 function toggleLookAxis(axis){if(axis==='x')invertX=!invertX;else invertY=!invertY;try{localStorage.setItem('swallow-look-direction',JSON.stringify({x:invertX,y:invertY}))}catch(e){}refreshLookPrefs()}
 $('flipX').onclick=()=>toggleLookAxis('x');$('flipY').onclick=()=>toggleLookAxis('y');refreshLookPrefs();
 function lookDelta(dx,dy,ix,iy){return [dx*.005*(ix?-1:1),-dy*.005*(iy?-1:1)]}
-let dragging=false,px=0,py=0,tapX=0,tapY=0,wasDrag=false,downTV=null,pointerID=null;
-cvs.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;dragging=true;pointerID=e.pointerId;tapX=px=e.clientX;tapY=py=e.clientY;wasDrag=false;downTV=desktopTVHit(e.clientX,e.clientY)?.id||null;cvs.setPointerCapture(e.pointerId)};
-cvs.onpointerup=e=>{if(e.pointerId!==pointerID)return;let hit=desktopTVHit(e.clientX,e.clientY);if(dragging&&!wasDrag&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<7&&hit&&hit.id===downTV)activateTVControl(hit.id);dragging=false;pointerID=null;downTV=null;setTVHover(e.pointerType==='mouse'?hit?.id:null)};
-cvs.onpointercancel=cvs.onlostpointercapture=()=>{dragging=false;pointerID=null;downTV=null;setTVHover(null)};
-cvs.onpointerleave=()=>{if(!dragging)setTVHover(null)};
-cvs.onpointermove=e=>{if(!dragging){if(e.pointerType==='mouse')setTVHover(desktopTVHit(e.clientX,e.clientY)?.id||null);return}if(e.pointerId!==pointerID||mode==='plan')return;if(!wasDrag&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<7)return;wasDrag=true;setTVHover(null);const [dyaw,dpitch]=lookDelta(e.clientX-px,e.clientY-py,invertX,invertY);yaw+=dyaw;pitch=Math.max(-1.35,Math.min(1.35,pitch+dpitch));px=e.clientX;py=e.clientY};cvs.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.9,zoom*Math.exp(e.deltaY*.001))) };
+
+// Touch state machine: short tap = object action; drag = look;
+// stationary hold = walk; two short taps on empty space = move toward point.
+const HOLD_MS=325,TAP_SLOP=11,DOUBLE_MS=330,DOUBLE_SLOP=38,WALK_SPEED=1.35;
+let gesture=null,autoWalk=null,lastTap=null;
+function navMarker(x,y,visible=true){
+ const m=$('navMarker');if(!visible){m.hidden=true;return}
+ const rect=$('stage').getBoundingClientRect();m.style.left=(x-rect.left)+'px';m.style.top=(y-rect.top)+'px';m.hidden=false;
+}
+function cancelAutoWalk(){autoWalk=null;navMarker(0,0,false)}
+function endGesture(release=true){
+ const g=gesture;gesture=null;if(!g)return;
+ if(release)try{if(cvs.hasPointerCapture(g.id))cvs.releasePointerCapture(g.id)}catch(_){}
+ if(g.kind==='hold')navMarker(0,0,false);
+}
+function resetNavigation(){
+ endGesture();cancelAutoWalk();lastTap=null;keys={};arrowPointers.clear();
+ setTVHover(null);lastCPU='';
+}
+function screenRay(clientX,clientY){
+ const rect=cvs.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return null;
+ const u=2*(clientX-rect.left)/rect.width-1,v=1-2*(clientY-rect.top)/rect.height;
+ if(Math.abs(u)>1||Math.abs(v)>1)return null;
+ const f=dir(),r=norm(cross(f,[0,1,0])),up=norm(cross(r,f)),scale=Math.tan(65*rad*zoom/2);
+ return norm(add(add(f,mul(r,u*scale*cvs.width/Math.max(1,cvs.height))),mul(up,v*scale)));
+}
+function headingForPoint(x,y){
+ const d=screenRay(x,y);if(!d)return null;const l=Math.hypot(d[0],d[2]);return l>.015?[d[0]/l,d[2]/l]:[Math.sin(yaw),-Math.cos(yaw)];
+}
+function floorWalkDistance(origin,d){
+ // Choose the nearest actual terrain intersection, clamped to a short walk.
+ // Above-horizon taps advance up to 2.5 m rather than jumping through scenery.
+ if(d[1]>=-.025)return 2.5;
+ let prev=null;
+ for(let t=.08;t<=8;t+=.08){
+  let x=origin[0]+d[0]*t,z=origin[2]+d[2]*t,h=surface(x,z);
+  if(h===null){prev=null;continue}
+  const delta=origin[1]+d[1]*t-h;
+  if(delta<=0){const distance=t*Math.hypot(d[0],d[2]);return Math.max(.15,Math.min(4.5,distance));}
+  prev=delta;
+ }
+ return 2.5;
+}
+function beginAutoWalk(x,y){
+ if(mode==='plan')return;const d=screenRay(x,y),h=headingForPoint(x,y);if(!d||!h)return;
+ const distance=floorWalkDistance(eye,d);autoWalk={heading:h,remaining:distance};navMarker(x,y);
+}
+function stepDirectedWalk(p,h,distance){
+ // Incremental collision-aware walking; never teleport through walls.
+ let before=p.slice(),remaining=distance;
+ while(remaining>1e-6){let d=Math.min(.045,remaining);move(p,h[0]*d,h[1]*d);remaining-=d}
+ return Math.max(0,(p[0]-before[0])*h[0]+(p[2]-before[2])*h[1]);
+}
+function tickTouchNavigation(t,dt){
+ if(mode==='plan'){cancelAutoWalk();return}
+ if(gesture&&gesture.kind==='pending'&&gesture.touch&&!gesture.hit&&t-gesture.started>=HOLD_MS){
+  gesture.kind='hold';gesture.heading=headingForPoint(gesture.x,gesture.y);lastTap=null;if(gesture.heading)navMarker(gesture.x,gesture.y);
+ }
+ if(gesture?.kind==='hold'&&gesture.heading){stepDirectedWalk(eye,gesture.heading,dt*WALK_SPEED);return}
+ if(autoWalk){const requested=Math.min(autoWalk.remaining,dt*WALK_SPEED*1.5);if(requested<=0)return;const advanced=stepDirectedWalk(eye,autoWalk.heading,requested);autoWalk.remaining-=advanced;if(advanced<requested*.12||autoWalk.remaining<.04)cancelAutoWalk()}
+}
+cvs.addEventListener('contextmenu',e=>e.preventDefault());cvs.addEventListener('dragstart',e=>e.preventDefault());
+cvs.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||session)return;
+ if(gesture)endGesture();cancelAutoWalk();
+ const hit=desktopTVHit(e.clientX,e.clientY)?.id||null;
+ gesture={id:e.pointerId,touch:e.pointerType!=='mouse',kind:'pending',started:performance.now(),x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,hit};
+ try{cvs.setPointerCapture(e.pointerId)}catch(_){}
+};
+cvs.onpointermove=e=>{
+ const g=gesture;if(!g){if(e.pointerType==='mouse')setTVHover(desktopTVHit(e.clientX,e.clientY)?.id||null);return}
+ if(e.pointerId!==g.id||mode==='plan')return;
+ if(g.kind==='hold'){g.heading=headingForPoint(e.clientX,e.clientY)||g.heading;navMarker(e.clientX,e.clientY);return}
+ if(g.kind==='pending'&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<TAP_SLOP)return;
+ g.kind='drag';lastTap=null;setTVHover(null);
+ const [dyaw,dpitch]=lookDelta(e.clientX-g.px,e.clientY-g.py,invertX,invertY);yaw+=dyaw;pitch=Math.max(-1.35,Math.min(1.35,pitch+dpitch));g.px=e.clientX;g.py=e.clientY;
+};
+function finishPointer(e,cancel=false){
+ const g=gesture;if(!g||e.pointerId!==g.id)return;
+ // Clear before releasing capture: Safari can emit lostpointercapture immediately.
+ endGesture();
+ if(cancel||g.kind!=='pending'||Math.hypot(e.clientX-g.x,e.clientY-g.y)>=TAP_SLOP){lastTap=null;return}
+ const hit=desktopTVHit(e.clientX,e.clientY)?.id||null;
+ if(hit&&hit===g.hit){lastTap=null;activateTVControl(hit);return}
+ if(g.hit||hit){lastTap=null;return}
+ if(mode==='plan')return;
+ const now=performance.now();
+ if(lastTap&&now-lastTap.t<=DOUBLE_MS&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<=DOUBLE_SLOP){lastTap=null;beginAutoWalk(e.clientX,e.clientY)}
+ else lastTap={t:now,x:e.clientX,y:e.clientY};
+}
+cvs.onpointerup=e=>finishPointer(e);
+cvs.onpointercancel=e=>finishPointer(e,true);
+cvs.onlostpointercapture=e=>{if(gesture?.id===e.pointerId)endGesture(false)};
+window.addEventListener('pointerup',e=>{arrowPointers.delete(e.pointerId);if(gesture?.id===e.pointerId)finishPointer(e)},true);
+window.addEventListener('pointercancel',e=>{arrowPointers.delete(e.pointerId);if(gesture?.id===e.pointerId)finishPointer(e,true)},true);
+cvs.onpointerleave=()=>{if(!gesture)setTVHover(null)};
+cvs.onwheel=e=>{e.preventDefault();cancelAutoWalk();zoom=Math.max(.55,Math.min(1.9,zoom*Math.exp(e.deltaY*.001)))};
+// Room shortcuts must not depend on Safari synthesizing a click after a touch.
+// Native click remains available to mouse/keyboard/assistive technology.
+for(const b of document.querySelectorAll('[data-view]')){
+ let touch=null,lastTouch=-Infinity;
+ b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;resetNavigation();touch={id:e.pointerId,x:e.clientX,y:e.clientY};e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}});
+ b.addEventListener('pointerup',e=>{if(!touch||touch.id!==e.pointerId)return;const p=touch;touch=null;lastTouch=performance.now();e.preventDefault();try{if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId)}catch(_){}if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<TAP_SLOP)view(b.dataset.view)});
+ b.addEventListener('pointercancel',()=>{touch=null});b.addEventListener('lostpointercapture',()=>{touch=null});
+ b.addEventListener('click',e=>{if(e.detail!==0&&performance.now()-lastTouch<700)return;view(b.dataset.view)});
+}
 function resize(){let d=Math.min(devicePixelRatio||1,1.8),w=Math.round(cvs.clientWidth*d),h=Math.round(cvs.clientHeight*d);if(w&&h&&(cvs.width!==w||cvs.height!==h)){cvs.width=w;cvs.height=h}}
 let session=null;
-function desktop(t){requestAnimationFrame(desktop);if(session)return;let dt=Math.min(.05,(t-last)/1000||0);last=t;advanceObjects(dt,mode==='plan'?null:eye);resize();if(mode==='plan'){let aspect=cvs.width/Math.max(1,cvs.height);eye[1]=U(30+1.12*Math.max(360/aspect,220)/Math.tan(65*rad/2));}let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(mode!=='plan'&&(f||s))move(eye,(Math.sin(yaw)*f+Math.cos(yaw)*s)*dt*1.35,(-Math.cos(yaw)*f+Math.sin(yaw)*s)*dt*1.35);updateSpatialAudio(eye,dir(),[0,1,0],mode==='plan');updateTractorAudio(eye,dir(),[0,1,0],mode==='plan');let v=mode==='plan'?look(eye,[eye[0],0,eye[2]],[0,0,-1]):look(eye,add(eye,dir()));if(software){drawCPU(v,eye,mode==='plan');return}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cvs.width,cvs.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);draw(matmul(perspective(65*rad*zoom,cvs.width/Math.max(1,cvs.height)),v),eye,mode==='plan')}
+function desktop(t){requestAnimationFrame(desktop);if(session)return;let dt=Math.min(.05,(t-last)/1000||0);last=t;advanceObjects(dt,mode==='plan'?null:eye);resize();if(mode==='plan'){let aspect=cvs.width/Math.max(1,cvs.height);eye[1]=U(30+1.12*Math.max(360/aspect,220)/Math.tan(65*rad/2));}let held=k=>keys[k]||Array.from(arrowPointers.values()).includes(k);let f=(held('w')||held('arrowup')?1:0)-(held('s')||held('arrowdown')?1:0),s=(held('d')||held('arrowright')?1:0)-(held('a')||held('arrowleft')?1:0);if(mode!=='plan'&&(f||s)){cancelAutoWalk();let l=Math.hypot(f,s);move(eye,(Math.sin(yaw)*f+Math.cos(yaw)*s)*dt*WALK_SPEED/l,(-Math.cos(yaw)*f+Math.sin(yaw)*s)*dt*WALK_SPEED/l)}else tickTouchNavigation(t,dt);updateSpatialAudio(eye,dir(),[0,1,0],mode==='plan');updateTractorAudio(eye,dir(),[0,1,0],mode==='plan');let v=mode==='plan'?look(eye,[eye[0],0,eye[2]],[0,0,-1]):look(eye,add(eye,dir()));if(software){drawCPU(v,eye,mode==='plan');return}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cvs.width,cvs.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);draw(matmul(perspective(65*rad*zoom,cvs.width/Math.max(1,cvs.height)),v),eye,mode==='plan')}
 
 // Canvas software fallback for browsers without WebGL. Interactive, not immersive.
 let lastCPU='';
@@ -1403,14 +1520,7 @@ function tvControlHit(o,d){
  const b=tvButtons.find(b=>u>=b.u0&&u<=b.u1&&v>=b.v0&&v<=b.v1);if(!b||acousticHits(p,o)>0)return null;
  return {id:b.id,t,p};
 }
-function desktopTVHit(clientX,clientY){
- if(mode==='plan'||session)return null;
- const rect=cvs.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return null;
- const u=2*(clientX-rect.left)/rect.width-1,v=1-2*(clientY-rect.top)/rect.height;
- if(Math.abs(u)>1||Math.abs(v)>1)return null;
- const f=dir(),r=norm(cross(f,[0,1,0])),up=norm(cross(r,f)),scale=Math.tan(65*rad*zoom/2),aspect=cvs.width/Math.max(1,cvs.height);
- return interactiveHit(eye,norm(add(add(f,mul(r,u*scale*aspect)),mul(up,v*scale))));
-}
+function desktopTVHit(x,y){if(mode==='plan'||session)return null;const d=screenRay(x,y);return d?interactiveHit(eye,d):null;}
 function setTVHover(id){id=id||null;if(tvHover===id)return;tvHover=id;lastCPU='';cvs.style.cursor=id?'pointer':'grab';}
 function interactiveHit(o,d){
  const hits=[tvControlHit(o,d),fireSwitchHit(o,d),tractorDashHit(o,d),...interactiveObjects.map(obj=>obj.hit(o,d))].filter(Boolean).sort((a,b)=>a.t-b.t);return hits[0]||null;
@@ -1458,7 +1568,7 @@ function rayFrom(p){let m=p.transform.matrix;return {o:[m[12],m[13],m[14]],d:nor
 function drawRays(vp,rays){gl.useProgram(lp);gl.uniformMatrix4fv(lv,false,vp);gl.bindBuffer(gl.ARRAY_BUFFER,lb);gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,3,gl.FLOAT,false,12,0);if(panel)gl.disable(gl.DEPTH_TEST);for(const {o,d} of rays){let h=panel?panelHit(o,d):interactiveHit(o,d);if(!panel&&!h)continue;gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([...o,...add(o,mul(d,h?Math.max(0,h.t-.002):2))]),gl.DYNAMIC_DRAW);gl.drawArrays(gl.LINES,0,2)}gl.enable(gl.DEPTH_TEST)}
 // Offset reference space converts real headset/controller poses to world coordinates.
 function rebase(){let q={x:0,y:Math.sin(-angle/2),z:0,w:Math.cos(-angle/2)};let c=Math.cos(angle),s=Math.sin(angle);let x=offset[0],z=offset[2];xrSpace=baseSpace.getOffsetReferenceSpace(new XRRigidTransform({x:-c*x+s*z,y:-offset[1],z:-s*x-c*z},q))}
-async function startVR(){if(tractorAudio&&tractorAudio.ctx.state!=='running')tractorAudio.ctx.resume().catch(()=>{});if(!tvMuted&&tvEnabled)enableSpatialAudio();if(session){await session.end();return}if(!gl||!navigator.xr){$('status').textContent='WebXR unavailable. Open the hosted HTTPS page in Quest Browser.';return}let ss;try{ss=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']});session=ss;ss.addEventListener('end',()=>{session=null;panel=null;setTVHover(null);last=0;$('vr').textContent='Enter VR'});await gl.makeXRCompatible();ss.updateRenderState({baseLayer:new XRWebGLLayer(ss,gl,{framebufferScaleFactor:.9})});baseSpace=await ss.requestReferenceSpace('local-floor');offset=[U(-75),0,U(40)];angle=-Math.PI/4;lastXR=0;gripState.clear();rebase();ss.addEventListener('select',e=>{let p=e.frame.getPose(e.inputSource.targetRaySpace,xrSpace);if(!p)return;let {o,d}=rayFrom(p),h=panelHit(o,d);if(h){let b=buttons.find(b=>h.x>=b.x&&h.x<=b.x+b.w&&h.y>=b.y&&h.y<=b.y+b.h);if(b)b.fn();return}if(!panel){let hit=interactiveHit(o,d);if(hit){activateTVControl(hit.id);return}if(lastPose)showPanel(lastPose);}});$('vr').textContent='Exit VR';ss.requestAnimationFrame(xrFrame)}catch(e){if(ss)try{await ss.end()}catch(_){}session=null;$('status').textContent='VR could not start: '+e.message}}
+async function startVR(){resetNavigation();if(tractorAudio&&tractorAudio.ctx.state!=='running')tractorAudio.ctx.resume().catch(()=>{});if(!tvMuted&&tvEnabled)enableSpatialAudio();if(session){await session.end();return}if(!gl||!navigator.xr){$('status').textContent='WebXR unavailable. Open the hosted HTTPS page in Quest Browser.';return}let ss;try{ss=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']});session=ss;ss.addEventListener('end',()=>{session=null;panel=null;setTVHover(null);last=0;$('vr').textContent='Enter VR'});await gl.makeXRCompatible();ss.updateRenderState({baseLayer:new XRWebGLLayer(ss,gl,{framebufferScaleFactor:.9})});baseSpace=await ss.requestReferenceSpace('local-floor');offset=[U(-75),0,U(40)];angle=-Math.PI/4;lastXR=0;gripState.clear();rebase();ss.addEventListener('select',e=>{let p=e.frame.getPose(e.inputSource.targetRaySpace,xrSpace);if(!p)return;let {o,d}=rayFrom(p),h=panelHit(o,d);if(h){let b=buttons.find(b=>h.x>=b.x&&h.x<=b.x+b.w&&h.y>=b.y&&h.y<=b.y+b.h);if(b)b.fn();return}if(!panel){let hit=interactiveHit(o,d);if(hit){activateTVControl(hit.id);return}if(lastPose)showPanel(lastPose);}});$('vr').textContent='Exit VR';ss.requestAnimationFrame(xrFrame)}catch(e){if(ss)try{await ss.end()}catch(_){}session=null;$('status').textContent='VR could not start: '+e.message}}
 function xrFrame(t,frame){let ss=frame.session;ss.requestAnimationFrame(xrFrame);let dt=Math.min(.05,(t-lastXR)/1000||0);lastXR=t;let pose=frame.getViewerPose(xrSpace);if(!pose)return;let pos=pose.transform.position;advanceObjects(dt,[pos.x,pos.y,pos.z]);lastPose=pose;let m=pose.transform.matrix,p=[m[12],m[13],m[14]], f=norm([-m[8],0,-m[10]]),r=norm(cross(f,[0,1,0]));let rays=[];for(const input of ss.inputSources){let g=input.gamepad;if(!g)continue;let ax=g.axes.length>=4?g.axes[2]:g.axes[0]||0,ay=g.axes.length>=4?g.axes[3]:g.axes[1]||0;if(input.handedness==='left'&&(Math.abs(ax)>.18||Math.abs(ay)>.18)){let d=add(mul(f,-ay*dt*1.05),mul(r,ax*dt*1.05)),np=p.slice();move(np,d[0],d[2]);offset[0]+=np[0]-p[0];offset[1]+=np[1]-p[1];offset[2]+=np[2]-p[2];rebase()}
 if(input.handedness==='right'){if(Math.abs(ax)>.75&&turnReady){let step=-Math.sign(ax)*Math.PI/6,dx=p[0]-offset[0],dz=p[2]-offset[2],c=Math.cos(step),s=Math.sin(step);offset[0]=p[0]-(c*dx+s*dz);offset[2]=p[2]-(-s*dx+c*dz);angle+=step;rebase();turnReady=false;panel=null}if(Math.abs(ax)<.25)turnReady=true}
 let grip=!!g.buttons[1]?.pressed;if(grip&&!gripState.get(input)){panel?panel=null:showPanel(pose)}gripState.set(input,grip);let q=frame.getPose(input.targetRaySpace,xrSpace);if(q)rays.push(rayFrom(q))}
@@ -1519,5 +1629,5 @@ $('nativeShare').onclick=async()=>{try{await navigator.share({title:'Our Swallow
 $('shareURL').onclick=e=>e.target.select();
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#design='))applySharedDesign()});
 
-$('vr').onclick=startVR; if(!gl||!navigator.xr)$('vr').title='Requires a WebXR-capable browser and HTTPS';sync();if(software){$('status').textContent='Software 3D preview active; detailed textures, cast shadows and immersive VR require WebGL.';$('vr').disabled=true;}applySharedDesign();requestAnimationFrame(desktop);
+$('vr').onclick=startVR; if(!gl||!navigator.xr)$('vr').title='Requires a WebXR-capable browser and HTTPS';sync();if(software){$('status').textContent='Software 3D preview active; detailed textures, cast shadows and immersive VR require WebGL.';$('vr').disabled=true;}view('overview');applySharedDesign();requestAnimationFrame(desktop);
 </script></body></html>
