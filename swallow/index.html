@@ -17,7 +17,7 @@ aside[hidden]{display:none!important}
  main aside .line input[type=checkbox]{width:21px;height:21px}
 }
 @media(max-width:760px){.views{right:108px}.views button{min-height:30px}#configToggle{min-width:90px}}
-</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.9.5</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
+</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.9.6</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), cvs=$('scene'), gl=cvs.getContext('webgl',{antialias:true,alpha:false,xrCompatible:true});
@@ -624,6 +624,12 @@ tractorRod('tractorEngine',[-23,91,47],[23,91,47],1.6);
 tractorBox('tractorEngine',-9,40,23,18,5,17);
 tractorBox('tractorRubber',-9,45,36,18,15,4);
 tractorBox('tractorEngine',-10,41,0,20,13,8);
+const tractorDash={x:tractorOrigin[0]+5.6,y:tractorGround+51.3,z:tractorOrigin[1]+8.65,w:7.5,h:4.2};
+tractorBox('tractorRubber',1.65,49.05,8,7.9,4.5,.6);
+// Gauge faces alongside the ignition switch.
+tractorRod('tractorRim',[-5,50,8],[-5,50,8.5],2.3);
+tractorRod('tractorRubber',[-5,50,8.5],[-5,50,8.6],1.9);
+tractorRod('tractorLamp',[-5,50,8.62],[-4,51,8.62],.12);
 tractorRod('tractorEngine',[0,50,4],[0,62,15],1.4);
 for(let j=0;j<24;j++){let a=j*Math.PI*2/24,b=(j+1)*Math.PI*2/24;tractorRod('tractorRubber',[8*Math.cos(a),62,15+8*Math.sin(a)],[8*Math.cos(b),62,15+8*Math.sin(b)],.65);}
 tractorRod('tractorEngine',[-8,56,-29],[-8,75,-29],1.4);
@@ -928,13 +934,13 @@ function draw(vp,eye,overhead=false){
     gl.uniform1f(loc.gloss,materialGloss(k));gl.uniform1f(loc.kind,materialKind(k));gl.drawArrays(gl.TRIANGLES,0,m.n);
   }
   drawArticulated(overhead);
-  if(!overhead){drawGallery(vp,eye);drawFireplace(vp,eye);drawTelevision(vp,eye);drawTVControls(vp,eye);drawFireSwitch(vp,eye);drawSliderGlass();}
+  if(!overhead){drawGallery(vp,eye);drawFireplace(vp,eye);drawTelevision(vp,eye);drawTVControls(vp,eye);drawFireSwitch(vp,eye);drawTractorDash(vp,eye);drawSliderGlass();}
 }
 if(gl){gl.enable(gl.DEPTH_TEST);gl.clearColor(.73,.81,.85,1);}
 // Desktop and touch navigation.
 let mode='overview',eye=[U(-66),U(67),U(140)],yaw=0,pitch=0,zoom=1,keys={},last=0;
 function aim(e,t){eye=e.map(U);let d=norm(sub(t.map(U),eye));yaw=Math.atan2(d[0],-d[2]);pitch=Math.asin(d[1]);zoom=1}
-function view(m){mode=m;for(const b of document.querySelectorAll('[data-view]'))b.classList.toggle('active',b.dataset.view===m);if(m==='overview')aim([-63,68,145],[83,49,32]);if(m==='sink')aim([65,67,143],[70,53,8]);if(m==='range')aim([8,67,95],[135,50,67]);if(m==='walk')aim([-75,65,40],[74,50,35]);if(m==='living')aim([-53,62,143],[-97,58,107.5]);if(m==='entry')aim([-126,65,20],[30,58,45]);if(m==='primary')aim([-265,65,115],[-330,38,90]);if(m==='guest')aim([228,65,111],[297,38,88]);if(m==='heater')aim([227,65,88],[227,42,32]);if(m==='bath')aim([188,65,107],[158,40,35]);if(m==='laundry')aim([-135,65,140],[-185,55,140]);if(m==='deck')aim([100,66,235],[-32,22,303]);if(m==='field')aim([103,42,455],[20,20,550]);if(m==='plan')aim([-20,550,188],[-20,0,188]);$('hint').textContent=m==='plan'?'Whole ADU · cutaway walls · scroll to zoom':'Tap doors, drawers or controls · drag to look · WASD / arrows to move'}
+function view(m){mode=m;for(const b of document.querySelectorAll('[data-view]'))b.classList.toggle('active',b.dataset.view===m);if(m==='overview')aim([-63,68,145],[83,49,32]);if(m==='sink')aim([65,67,143],[70,53,8]);if(m==='range')aim([8,67,95],[135,50,67]);if(m==='walk')aim([-75,65,40],[74,50,35]);if(m==='living')aim([-53,62,143],[-97,58,107.5]);if(m==='entry')aim([-126,65,20],[30,58,45]);if(m==='primary')aim([-265,65,115],[-330,38,90]);if(m==='guest')aim([228,65,111],[297,38,88]);if(m==='heater')aim([227,65,88],[227,42,32]);if(m==='bath')aim([188,65,107],[158,40,35]);if(m==='laundry')aim([-135,65,140],[-185,55,140]);if(m==='deck')aim([100,66,235],[-32,22,303]);if(m==='field')aim([103,42,455],[20,20,550]);if(m==='tractor')aim([tractorOrigin[0]+48,tractorGround+66,tractorOrigin[1]+66],[tractorDash.x,tractorDash.y,tractorDash.z]);if(m==='plan')aim([-20,550,188],[-20,0,188]);$('hint').textContent=m==='plan'?'Whole ADU · cutaway walls · scroll to zoom':'Tap doors, drawers or controls · drag to look · WASD / arrows to move'}
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view);view('overview');
 const dir=()=>[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
 // Walkable surfaces: interior, SD2 threshold, level deck, stairs and pasture.
@@ -989,12 +995,12 @@ cvs.onpointerleave=()=>{if(!dragging)setTVHover(null)};
 cvs.onpointermove=e=>{if(!dragging){if(e.pointerType==='mouse')setTVHover(desktopTVHit(e.clientX,e.clientY)?.id||null);return}if(e.pointerId!==pointerID||mode==='plan')return;if(!wasDrag&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<7)return;wasDrag=true;setTVHover(null);const [dyaw,dpitch]=lookDelta(e.clientX-px,e.clientY-py,invertX,invertY);yaw+=dyaw;pitch=Math.max(-1.35,Math.min(1.35,pitch+dpitch));px=e.clientX;py=e.clientY};cvs.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.9,zoom*Math.exp(e.deltaY*.001))) };
 function resize(){let d=Math.min(devicePixelRatio||1,1.8),w=Math.round(cvs.clientWidth*d),h=Math.round(cvs.clientHeight*d);if(w&&h&&(cvs.width!==w||cvs.height!==h)){cvs.width=w;cvs.height=h}}
 let session=null;
-function desktop(t){requestAnimationFrame(desktop);if(session)return;let dt=Math.min(.05,(t-last)/1000||0);last=t;advanceObjects(dt,mode==='plan'?null:eye);resize();if(mode==='plan'){let aspect=cvs.width/Math.max(1,cvs.height);eye[1]=U(30+1.12*Math.max(360/aspect,220)/Math.tan(65*rad/2));}let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(mode!=='plan'&&(f||s))move(eye,(Math.sin(yaw)*f+Math.cos(yaw)*s)*dt*1.35,(-Math.cos(yaw)*f+Math.sin(yaw)*s)*dt*1.35);updateSpatialAudio(eye,dir(),[0,1,0],mode==='plan');let v=mode==='plan'?look(eye,[eye[0],0,eye[2]],[0,0,-1]):look(eye,add(eye,dir()));if(software){drawCPU(v,eye,mode==='plan');return}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cvs.width,cvs.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);draw(matmul(perspective(65*rad*zoom,cvs.width/Math.max(1,cvs.height)),v),eye,mode==='plan')}
+function desktop(t){requestAnimationFrame(desktop);if(session)return;let dt=Math.min(.05,(t-last)/1000||0);last=t;advanceObjects(dt,mode==='plan'?null:eye);resize();if(mode==='plan'){let aspect=cvs.width/Math.max(1,cvs.height);eye[1]=U(30+1.12*Math.max(360/aspect,220)/Math.tan(65*rad/2));}let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(mode!=='plan'&&(f||s))move(eye,(Math.sin(yaw)*f+Math.cos(yaw)*s)*dt*1.35,(-Math.cos(yaw)*f+Math.sin(yaw)*s)*dt*1.35);updateSpatialAudio(eye,dir(),[0,1,0],mode==='plan');updateTractorAudio(eye,dir(),[0,1,0],mode==='plan');let v=mode==='plan'?look(eye,[eye[0],0,eye[2]],[0,0,-1]):look(eye,add(eye,dir()));if(software){drawCPU(v,eye,mode==='plan');return}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cvs.width,cvs.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);draw(matmul(perspective(65*rad*zoom,cvs.width/Math.max(1,cvs.height)),v),eye,mode==='plan')}
 
 // Canvas software fallback for browsers without WebGL. Interactive, not immersive.
 let lastCPU='';
 const cpuFaces=[];if(software)for(const [k,data] of Object.entries(batches)){for(let i=0;i<data.length;i+=18){let pts=[data.slice(i,i+3),data.slice(i+6,i+9),data.slice(i+12,i+15)],n=data.slice(i+3,i+6);if(i+35<data.length&&data.slice(i+18,i+21).every((x,j)=>x===pts[0][j])&&data.slice(i+24,i+27).every((x,j)=>x===pts[2][j])&&data.slice(i+21,i+24).every((x,j)=>x===n[j])){pts.push(data.slice(i+30,i+33));i+=18}cpuFaces.push({k,pts,n})}}
-function drawCPU(v,e,over){let w=cvs.width,h=cvs.height,stamp=[w,h,...v,zoom,lighting,brightness,sheen,JSON.stringify(colors),over,tvEnabled?tvVideo.currentTime:-1,tvEnabled,showPhotos,galleryReady,tvMuted,tvWantedPlaying,tvHover,interactiveObjects.map(o=>o.amount).join('/'),fireOn,(!over&&fireOn&&fireInRange(e))?Math.floor(performance.now()/55):-1].join(',');if(stamp===lastCPU)return;lastCPU=stamp;ctx.fillStyle='#b8d7e5';ctx.fillRect(0,0,w,h);const f=h/2/Math.tan(65*rad*zoom/2),out=[],near=.035,L=norm(lightModes[lighting].dir),L2=norm([.6,.55,-.5]),tint=lightModes[lighting].tint;
+function drawCPU(v,e,over){let w=cvs.width,h=cvs.height,stamp=[w,h,...v,zoom,lighting,brightness,sheen,JSON.stringify(colors),over,tvEnabled?tvVideo.currentTime:-1,tvEnabled,showPhotos,galleryReady,tvMuted,tvWantedPlaying,tvHover,interactiveObjects.map(o=>o.amount).join('/'),fireOn,tractorState(),(!over&&fireOn&&fireInRange(e))?Math.floor(performance.now()/55):-1].join(',');if(stamp===lastCPU)return;lastCPU=stamp;ctx.fillStyle='#b8d7e5';ctx.fillRect(0,0,w,h);const f=h/2/Math.tan(65*rad*zoom/2),out=[],near=.035,L=norm(lightModes[lighting].dir),L2=norm([.6,.55,-.5]),tint=lightModes[lighting].tint;
 function trans(p){return [v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12],v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13],-(v[2]*p[0]+v[6]*p[1]+v[10]*p[2]+v[14])]}
 for(const {k,pts,n} of [...cpuFaces,...interactiveObjects.flatMap(o=>o.faces)]){if(k==='sliderGlass')continue;if(k.startsWith('photo')&&(!showPhotos||!galleryReady||over))continue;if((over?(['wall','trim','ceiling','sky','grass','field'].includes(k)||(k.startsWith('pendant')||k.startsWith('canopy'))):['wallCut','windowCut','sky','grass'].includes(k)))continue;if(dot(n,sub(e,pts[0]))<0)continue;let a=pts.map(trans),clip=[];for(let i=0;i<a.length;i++){let p=a[i],q=a[(i+1)%a.length],inside=p[2]>=near,qin=q[2]>=near;if(inside)clip.push(p);if(inside!==qin){let t=(near-p[2])/(q[2]-p[2]);clip.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,near])}}if(clip.length<3)continue;let poly=clip.map(p=>[w/2+p[0]*f/p[2],h/2-p[1]*f/p[2]]);if(poly.every(p=>p[0]<0)||poly.every(p=>p[0]>w)||poly.every(p=>p[1]<0)||poly.every(p=>p[1]>h))continue;let shade=(.59+.36*Math.max(0,dot(n,L))+.06*Math.max(0,dot(n,L2)))*brightness*lightModes[lighting].power;let gloss=materialGloss(k);let center=pts.reduce((a,p)=>add(a,p),[0,0,0]).map(x=>x/pts.length);let H=norm(add(L,norm(sub(e,center))));let spec=Math.pow(Math.max(0,dot(n,H)),12+63*gloss)*(.04+.28*gloss);let c=rgb(k==='dynamicTrim'&&tvHover===utilityDoor.id?'#c3d4c8':k==='wallCut'?colors.wall:k==='windowCut'?fixed.frame:colors[k]||fixed[k]||'#ffffff').map((x,i)=>Math.round(Math.pow(Math.max(0,Math.min(1,Math.pow(x,2.2)*shade*tint[i]+spec)),1/2.2)*255));out.push({poly,clip,z:clip.reduce((s,p)=>s+p[2],0)/clip.length,c:'rgb('+c.join(',')+')',k})}
 if(!over&&showPhotos&&galleryReady)for(const p of gallery){
@@ -1009,6 +1015,7 @@ if(!over&&tvEnabled&&e[0]>U(television.x)){
 }
 if(!over&&e[0]>U(tvControls.x)){refreshTVControls();if(tvControlPixels){let clip=tvControlCorners().map(trans);if(clip.every(p=>p[2]>=near))out.push({clip,poly:clip.map(p=>[w/2+p[0]*f/p[2],h/2-p[1]*f/p[2]]),c:'rgb(255,255,255)',uv:[[0,0],[1,0],[1,1],[0,1]],photo:true,pixels:tvControlPixels});}}
 if(!over&&e[0]>U(fireSwitch.x)){refreshFireSwitch();if(fireSwitchPixels){let clip=fireSwitchCorners().map(trans);if(clip.every(p=>p[2]>=near))out.push({clip,poly:clip.map(p=>[w/2+p[0]*f/p[2],h/2-p[1]*f/p[2]]),c:'rgb(255,255,255)',uv:[[0,0],[1,0],[1,1],[0,1]],photo:true,pixels:fireSwitchPixels});}}
+if(!over&&e[2]>U(tractorDash.z)&&Math.hypot(e[0]-U(tractorDash.x),e[2]-U(tractorDash.z))<15){refreshTractorDash();if(dashPixels){let clip=dashCorners().map(trans);if(clip.every(p=>p[2]>=near))out.push({clip,poly:clip.map(p=>[w/2+p[0]*f/p[2],h/2-p[1]*f/p[2]]),c:'rgb(255,255,255)',uv:[[0,0],[1,0],[1,1],[0,1]],photo:true,pixels:dashPixels});}}
 // Per-pixel inverse-depth rasterization at modest resolution for correct overlap.
 const scale=Math.min(1,920/w,680/h),rw=Math.round(w*scale),rh=Math.round(h*scale);if(!drawCPU.buffer){drawCPU.buffer=document.createElement('canvas');drawCPU.bctx=drawCPU.buffer.getContext('2d')}const buf=drawCPU.buffer,bctx=drawCPU.bctx;if(buf.width!==rw||buf.height!==rh){buf.width=rw;buf.height=rh}const img=bctx.createImageData(rw,rh),pix=new Uint32Array(img.data.buffer),depth=new Float32Array(rw*rh);pix.fill(0xffe5d7b8);
 for(const o of out){let c=o.c.match(/\d+/g).map(Number),color=(0xff000000|(c[2]<<16)|(c[1]<<8)|c[0])>>>0;for(let i=1;i<o.poly.length-1;i++){let a=o.poly[0],b=o.poly[i],c=o.poly[i+1],ax=a[0]*scale,ay=a[1]*scale,bx=b[0]*scale,by=b[1]*scale,cx=c[0]*scale,cy=c[1]*scale;let det=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);if(Math.abs(det)<.0001)continue;let minX=Math.max(0,Math.floor(Math.min(ax,bx,cx))),maxX=Math.min(rw-1,Math.ceil(Math.max(ax,bx,cx))),minY=Math.max(0,Math.floor(Math.min(ay,by,cy))),maxY=Math.min(rh-1,Math.ceil(Math.max(ay,by,cy)));let ia=1/o.clip[0][2],ib=1/o.clip[i][2],ic=1/o.clip[i+1][2];for(let y=minY;y<=maxY;y++){for(let x=minX;x<=maxX;x++){let px=x+.5-ax,py=y+.5-ay,v=(px*(cy-ay)-py*(cx-ax))/det,t=((bx-ax)*py-(by-ay)*px)/det,u=1-v-t;if(u<-.0001||v<-.0001||t<-.0001)continue;let iz=u*ia+v*ib+t*ic,j=y*rw+x;if(iz>depth[j]){depth[j]=iz;if(o.photo){let a=o.uv[0],b=o.uv[i],c=o.uv[i+1],tx=(u*ia*a[0]+v*ib*b[0]+t*ic*c[0])/iz,ty=(u*ia*a[1]+v*ib*b[1]+t*ic*c[1])/iz,ph=o.tv?tvPixels:o.pixels;pix[j]=ph.pix[Math.min(ph.h-1,Math.max(0,Math.floor(ty*ph.h)))*ph.w+Math.min(ph.w-1,Math.max(0,Math.floor(tx*ph.w)))]}else pix[j]=color}}}}}bctx.putImageData(img,0,0);ctx.drawImage(buf,0,0,w,h)}
@@ -1129,6 +1136,118 @@ function refreshFireSwitch(){
 }
 function drawFireSwitch(vp,e){
  if(e[0]<=U(fireSwitch.x))return;refreshFireSwitch();gl.useProgram(tp);gl.uniformMatrix4fv(tv,false,vp);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fireSwitchTex);gl.uniform1i(gl.getUniformLocation(tp,'image'),0);gl.bindBuffer(gl.ARRAY_BUFFER,fireSwitchBuffer);gl.enableVertexAttribArray(ta);gl.enableVertexAttribArray(tu);gl.vertexAttribPointer(ta,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(tu,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
+}
+
+
+// Tractor dashboard button and original procedural diesel sound. No media download.
+let tractorAudio=null,tractorRun=null,tractorError=false,tractorLastUpdate=-Infinity;
+const enginePoint=tractorPoint(0,42,-28).map(U);
+function tractorState(){
+ if(tractorError)return 'blocked';
+ if(!tractorRun)return 'off';
+ return tractorRun.ctx.currentTime<tractorRun.startAt?'starting':'running';
+}
+function tractorDashHit(o,d){
+ if(o[2]<=U(tractorDash.z)||d[2]>=-1e-7)return null;
+ const t=(U(tractorDash.z)-o[2])/d[2];if(t<=0||t>3.5)return null;
+ const p=add(o,mul(d,t));if(Math.abs(p[0]-U(tractorDash.x))>U(tractorDash.w/2)||Math.abs(p[1]-U(tractorDash.y))>U(tractorDash.h/2)||acousticHits(p,o))return null;
+ return {id:'tractor-engine',t,p};
+}
+const dashCanvas=document.createElement('canvas');dashCanvas.width=300;dashCanvas.height=168;
+const dashCtx=dashCanvas.getContext('2d',{alpha:false}),dashTex=gl?gl.createTexture():null,dashBuffer=gl?gl.createBuffer():null;
+let dashStamp='',dashPixels=null;
+const dashCorners=()=>{const p=tractorDash;return [[p.x-p.w/2,p.y+p.h/2,p.z],[p.x+p.w/2,p.y+p.h/2,p.z],[p.x+p.w/2,p.y-p.h/2,p.z],[p.x-p.w/2,p.y-p.h/2,p.z]].map(v=>v.map(U))};
+if(gl){let [a,b,c,d]=dashCorners();gl.bindBuffer(gl.ARRAY_BUFFER,dashBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([...a,0,0,...b,1,0,...c,1,1,...a,0,0,...c,1,1,...d,0,1]),gl.STATIC_DRAW);gl.bindTexture(gl.TEXTURE_2D,dashTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);}
+function refreshTractorDash(){
+ const state=tractorState(),hover=tvHover==='tractor-engine',stamp=state+'|'+hover;if(stamp===dashStamp)return;dashStamp=stamp;
+ const c=dashCtx,w=300,h=168;const color=state==='running'?'#84dfa2':state==='starting'?'#ffca73':state==='blocked'?'#ff9b83':'#f49b8e';
+ c.fillStyle='#1d2223';c.fillRect(0,0,w,h);c.fillStyle=hover?'#56625b':'#333b38';c.fillRect(7,7,286,154);c.strokeStyle=hover?'#e9f8e9':'#8c9991';c.lineWidth=4;c.strokeRect(7,7,286,154);
+ c.fillStyle=color;c.beginPath();c.arc(27,27,9,0,Math.PI*2);c.fill();
+ c.textAlign='center';c.textBaseline='middle';c.font='bold 26px sans-serif';c.fillStyle='#f5f7f4';c.fillText('DIESEL ENGINE',159,37);
+ c.font='bold 42px sans-serif';c.fillStyle=color;c.fillText(state==='running'?'STOP':state==='starting'?'CRANKING':state==='blocked'?'RETRY':'START',150,90);
+ c.font='bold 20px sans-serif';c.fillStyle='#e4e8e4';c.fillText(state==='running'?'RUNNING':state==='starting'?'TAP TO CANCEL':state==='blocked'?'AUDIO BLOCKED':'OFF',150,139);
+ if(gl){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,dashTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,0,gl.RGBA,gl.UNSIGNED_BYTE,dashCanvas);}else if(software)dashPixels={w,h,pix:new Uint32Array(c.getImageData(0,0,w,h).data.buffer)};
+}
+function drawTractorDash(vp,e){
+ if(e[2]<=U(tractorDash.z)||Math.hypot(e[0]-U(tractorDash.x),e[2]-U(tractorDash.z))>15)return;refreshTractorDash();
+ gl.useProgram(tp);gl.uniformMatrix4fv(tv,false,vp);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,dashTex);gl.uniform1i(gl.getUniformLocation(tp,'image'),0);gl.bindBuffer(gl.ARRAY_BUFFER,dashBuffer);gl.enableVertexAttribArray(ta);gl.enableVertexAttribArray(tu);gl.vertexAttribPointer(ta,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(tu,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
+}
+// A periodic, low-speed combustion pulse train mixed with engine resonance,
+// mechanical clatter and exhaust noise. Synthesized rather than sampled from a real 4520.
+function dieselSamples(rate,seconds,crank=false){
+ const n=Math.round(rate*seconds),a=new Float32Array(n);let seed=173149,low=0,mid=0,phase=0;
+ const tau=Math.PI*2;
+ for(let i=0;i<n;i++){
+  const t=i/rate;seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;let noise=(seed>>>0)/2147483648-1;
+  low+=.035*(noise-low);mid+=.19*(noise-mid);
+  let v;
+  if(crank){
+   const rpm=5.2+1.5*Math.min(1,t/seconds);phase+=rpm/rate;let p=phase%1;
+   const env=Math.min(1,t/.06)*Math.min(1,(seconds-t)/.14);
+   v=env*(.14*Math.sin(tau*(116*t+7*t*t))+.17*Math.sin(tau*phase)+.20*Math.exp(-p*17)*Math.sin(tau*phase*13)+.17*mid);
+  }else{
+   // 22 firing pulses per second, with a little periodic variation in their strength.
+   const cyc=22*t+.035*Math.sin(tau*.75*t),p=cyc-Math.floor(cyc);
+   const thump=Math.exp(-p*11)*Math.sin(tau*(55*t+.16*Math.sin(tau*22*t)));
+   const knock=Math.exp(-p*25)*Math.sin(tau*cyc*19);
+   const pulse=Math.exp(-p*8);
+   v=.24*Math.sin(tau*22*t)+.13*Math.sin(tau*44*t)+.23*thump+.18*knock+.12*(noise-mid)*pulse+.21*low+.085*mid;
+  }
+  a[i]=Math.max(-.95,Math.min(.95,v));
+ }
+ if(!crank){
+  // Blend the seam over 20 ms without a sharp step.
+  const k=Math.min(Math.floor(rate*.02),n>>2);
+  for(let i=0;i<k;i++){const q=i/(k-1);a[n-k+i]=a[n-k+i]*(1-q)+a[i]*q}
+  // End at the first sample to remove any residual discontinuity.
+  for(let i=0;i<k;i++){const q=i/(k-1);a[n-k+i]=a[n-k+i]*(1-q)+a[0]*q}
+ }
+ return a;
+}
+function tractorBuffer(ctx,crank){
+ const rate=24000,samples=dieselSamples(rate,crank?1.18:4,crank);
+ const b=ctx.createBuffer(1,samples.length,rate);b.getChannelData(0).set(samples);return b;
+}
+function ensureTractorAudio(){
+ if(tractorAudio)return tractorAudio;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio unavailable');
+ const ctx=new AC(),filter=ctx.createBiquadFilter(),pan=ctx.createPanner(),gain=ctx.createGain();
+ filter.type='lowpass';filter.frequency.value=5200;filter.Q.value=.2;
+ pan.panningModel='HRTF';pan.distanceModel='inverse';pan.refDistance=1.8;pan.maxDistance=70;pan.rolloffFactor=1.35;
+ if(pan.positionX){pan.positionX.value=enginePoint[0];pan.positionY.value=enginePoint[1];pan.positionZ.value=enginePoint[2]}else pan.setPosition(...enginePoint);
+ gain.gain.value=.70;filter.connect(pan);pan.connect(gain);gain.connect(ctx.destination);
+ tractorAudio={ctx,filter,pan,gain,idle:tractorBuffer(ctx,false),crank:tractorBuffer(ctx,true)};return tractorAudio;
+}
+function stopTractorEngine(){
+ const r=tractorRun;tractorRun=null;tractorError=false;lastCPU='';if(!r)return;
+ const t=r.ctx.currentTime;
+ try{r.master.gain.cancelScheduledValues(t);r.master.gain.setTargetAtTime(0,t,.07);r.idle.playbackRate.cancelScheduledValues(t);r.idle.playbackRate.setTargetAtTime(.55,t,.1);r.idle.stop(t+.32);r.crank.stop(t+.15);}catch(e){}
+}
+function toggleTractorEngine(){
+ if(tractorRun){stopTractorEngine();return}
+ tractorError=false;
+ try{
+  const a=ensureTractorAudio(),ctx=a.ctx;const res=ctx.resume();
+  const t=ctx.currentTime+.015,master=ctx.createGain(),crank=ctx.createBufferSource(),idle=ctx.createBufferSource(),idleGain=ctx.createGain();
+  master.gain.value=.8;master.connect(a.filter);crank.buffer=a.crank;crank.connect(master);idle.buffer=a.idle;idle.loop=true;idle.connect(idleGain);idleGain.connect(master);
+  const startAt=t+1.1;
+  idleGain.gain.setValueAtTime(0,t);idleGain.gain.setValueAtTime(0,t+.78);idleGain.gain.linearRampToValueAtTime(1,startAt+.2);
+  idle.playbackRate.setValueAtTime(.62,t+.78);idle.playbackRate.linearRampToValueAtTime(1.22,startAt+.14);idle.playbackRate.exponentialRampToValueAtTime(1,startAt+.7);
+  crank.start(t);idle.start(t+.78);
+  const run={ctx,master,crank,idle,startAt};tractorRun=run;tractorLastUpdate=-Infinity;lastCPU='';
+  idle.onended=()=>{try{master.disconnect()}catch(e){}};
+  res.catch(()=>{if(tractorRun===run){stopTractorEngine();tractorError=true;lastCPU=''}});
+ }catch(e){console.warn('Tractor audio unavailable',e);stopTractorEngine();tractorError=true;lastCPU=''}
+}
+function updateTractorAudio(pos,forward,up,overhead=false){
+ if(!tractorAudio)return;const {ctx,filter,gain}=tractorAudio;if(ctx.state!=='running')return;
+ const t=ctx.currentTime;if(t-tractorLastUpdate<.04)return;tractorLastUpdate=t;
+ const f=norm(forward),r=norm(cross(f,up)),u=norm(cross(r,f)),l=ctx.listener;
+ if(l.positionX){for(const [key,v] of Object.entries({positionX:pos[0],positionY:pos[1],positionZ:pos[2],forwardX:f[0],forwardY:f[1],forwardZ:f[2],upX:u[0],upY:u[1],upZ:u[2]}))l[key].setValueAtTime(v,t)}
+ else{l.setPosition(...pos);l.setOrientation(...f,...u)}
+ const hits=overhead?0:acousticHits(enginePoint,pos),dist=Math.hypot(...pos.map((v,i)=>v-enginePoint[i]));
+ const vol=overhead?0:.72*Math.pow(.5,Math.min(4,hits))*(1-Math.min(1,Math.max(0,dist-45)/20));
+ gain.gain.setTargetAtTime(vol,t,.08);filter.frequency.setTargetAtTime(hits?Math.max(420,2200/Math.pow(1.6,hits-1)):5200,t,.08);
 }
 
 // Video texture shared by desktop WebGL and both WebXR eyes.
@@ -1282,10 +1401,11 @@ function desktopTVHit(clientX,clientY){
 }
 function setTVHover(id){id=id||null;if(tvHover===id)return;tvHover=id;lastCPU='';cvs.style.cursor=id?'pointer':'grab';}
 function interactiveHit(o,d){
- const hits=[tvControlHit(o,d),fireSwitchHit(o,d),...interactiveObjects.map(obj=>obj.hit(o,d))].filter(Boolean).sort((a,b)=>a.t-b.t);return hits[0]||null;
+ const hits=[tvControlHit(o,d),fireSwitchHit(o,d),tractorDashHit(o,d),...interactiveObjects.map(obj=>obj.hit(o,d))].filter(Boolean).sort((a,b)=>a.t-b.t);return hits[0]||null;
 }
 function activateTVControl(id){
  if(id==='fireplace'){fireOn=!fireOn;lastCPU='';return}
+ if(id==='tractor-engine'){toggleTractorEngine();return}
  const obj=interactiveObjects.find(o=>o.id===id);if(obj){obj.activate();lastCPU='';return}
  if(id==='power')tvPower();else if(id==='mute')tvMute();tvLabel();
 }
@@ -1326,14 +1446,14 @@ function rayFrom(p){let m=p.transform.matrix;return {o:[m[12],m[13],m[14]],d:nor
 function drawRays(vp,rays){gl.useProgram(lp);gl.uniformMatrix4fv(lv,false,vp);gl.bindBuffer(gl.ARRAY_BUFFER,lb);gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,3,gl.FLOAT,false,12,0);if(panel)gl.disable(gl.DEPTH_TEST);for(const {o,d} of rays){let h=panel?panelHit(o,d):interactiveHit(o,d);if(!panel&&!h)continue;gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([...o,...add(o,mul(d,h?Math.max(0,h.t-.002):2))]),gl.DYNAMIC_DRAW);gl.drawArrays(gl.LINES,0,2)}gl.enable(gl.DEPTH_TEST)}
 // Offset reference space converts real headset/controller poses to world coordinates.
 function rebase(){let q={x:0,y:Math.sin(-angle/2),z:0,w:Math.cos(-angle/2)};let c=Math.cos(angle),s=Math.sin(angle);let x=offset[0],z=offset[2];xrSpace=baseSpace.getOffsetReferenceSpace(new XRRigidTransform({x:-c*x+s*z,y:-offset[1],z:-s*x-c*z},q))}
-async function startVR(){if(!tvMuted&&tvEnabled)enableSpatialAudio();if(session){await session.end();return}if(!gl||!navigator.xr){$('status').textContent='WebXR unavailable. Open the hosted HTTPS page in Quest Browser.';return}let ss;try{ss=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']});session=ss;ss.addEventListener('end',()=>{session=null;panel=null;setTVHover(null);last=0;$('vr').textContent='Enter VR'});await gl.makeXRCompatible();ss.updateRenderState({baseLayer:new XRWebGLLayer(ss,gl,{framebufferScaleFactor:.9})});baseSpace=await ss.requestReferenceSpace('local-floor');offset=[U(-75),0,U(40)];angle=-Math.PI/4;lastXR=0;gripState.clear();rebase();ss.addEventListener('select',e=>{let p=e.frame.getPose(e.inputSource.targetRaySpace,xrSpace);if(!p)return;let {o,d}=rayFrom(p),h=panelHit(o,d);if(h){let b=buttons.find(b=>h.x>=b.x&&h.x<=b.x+b.w&&h.y>=b.y&&h.y<=b.y+b.h);if(b)b.fn();return}if(!panel){let hit=interactiveHit(o,d);if(hit){activateTVControl(hit.id);return}if(lastPose)showPanel(lastPose);}});$('vr').textContent='Exit VR';ss.requestAnimationFrame(xrFrame)}catch(e){if(ss)try{await ss.end()}catch(_){}session=null;$('status').textContent='VR could not start: '+e.message}}
+async function startVR(){if(tractorAudio&&tractorAudio.ctx.state!=='running')tractorAudio.ctx.resume().catch(()=>{});if(!tvMuted&&tvEnabled)enableSpatialAudio();if(session){await session.end();return}if(!gl||!navigator.xr){$('status').textContent='WebXR unavailable. Open the hosted HTTPS page in Quest Browser.';return}let ss;try{ss=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']});session=ss;ss.addEventListener('end',()=>{session=null;panel=null;setTVHover(null);last=0;$('vr').textContent='Enter VR'});await gl.makeXRCompatible();ss.updateRenderState({baseLayer:new XRWebGLLayer(ss,gl,{framebufferScaleFactor:.9})});baseSpace=await ss.requestReferenceSpace('local-floor');offset=[U(-75),0,U(40)];angle=-Math.PI/4;lastXR=0;gripState.clear();rebase();ss.addEventListener('select',e=>{let p=e.frame.getPose(e.inputSource.targetRaySpace,xrSpace);if(!p)return;let {o,d}=rayFrom(p),h=panelHit(o,d);if(h){let b=buttons.find(b=>h.x>=b.x&&h.x<=b.x+b.w&&h.y>=b.y&&h.y<=b.y+b.h);if(b)b.fn();return}if(!panel){let hit=interactiveHit(o,d);if(hit){activateTVControl(hit.id);return}if(lastPose)showPanel(lastPose);}});$('vr').textContent='Exit VR';ss.requestAnimationFrame(xrFrame)}catch(e){if(ss)try{await ss.end()}catch(_){}session=null;$('status').textContent='VR could not start: '+e.message}}
 function xrFrame(t,frame){let ss=frame.session;ss.requestAnimationFrame(xrFrame);let dt=Math.min(.05,(t-lastXR)/1000||0);lastXR=t;let pose=frame.getViewerPose(xrSpace);if(!pose)return;let pos=pose.transform.position;advanceObjects(dt,[pos.x,pos.y,pos.z]);lastPose=pose;let m=pose.transform.matrix,p=[m[12],m[13],m[14]], f=norm([-m[8],0,-m[10]]),r=norm(cross(f,[0,1,0]));let rays=[];for(const input of ss.inputSources){let g=input.gamepad;if(!g)continue;let ax=g.axes.length>=4?g.axes[2]:g.axes[0]||0,ay=g.axes.length>=4?g.axes[3]:g.axes[1]||0;if(input.handedness==='left'&&(Math.abs(ax)>.18||Math.abs(ay)>.18)){let d=add(mul(f,-ay*dt*1.05),mul(r,ax*dt*1.05)),np=p.slice();move(np,d[0],d[2]);offset[0]+=np[0]-p[0];offset[1]+=np[1]-p[1];offset[2]+=np[2]-p[2];rebase()}
 if(input.handedness==='right'){if(Math.abs(ax)>.75&&turnReady){let step=-Math.sign(ax)*Math.PI/6,dx=p[0]-offset[0],dz=p[2]-offset[2],c=Math.cos(step),s=Math.sin(step);offset[0]=p[0]-(c*dx+s*dz);offset[2]=p[2]-(-s*dx+c*dz);angle+=step;rebase();turnReady=false;panel=null}if(Math.abs(ax)<.25)turnReady=true}
 let grip=!!g.buttons[1]?.pressed;if(grip&&!gripState.get(input)){panel?panel=null:showPanel(pose)}gripState.set(input,grip);let q=frame.getPose(input.targetRaySpace,xrSpace);if(q)rays.push(rayFrom(q))}
-setTVHover(panel?null:rays.map(({o,d})=>interactiveHit(o,d)).find(Boolean)?.id||null);pose=frame.getViewerPose(xrSpace)||pose;lastPose=pose;let am=pose.transform.matrix;updateSpatialAudio([am[12],am[13],am[14]],[-am[8],-am[9],-am[10]],[am[4],am[5],am[6]]);let layer=ss.renderState.baseLayer;gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);for(const v of pose.views){let vp=layer.getViewport(v);gl.viewport(vp.x,vp.y,vp.width,vp.height);let mat=matmul(v.projectionMatrix,v.transform.inverse.matrix);draw(mat,[v.transform.position.x,v.transform.position.y,v.transform.position.z]);drawPanel(mat);drawRays(mat,rays)}}
+setTVHover(panel?null:rays.map(({o,d})=>interactiveHit(o,d)).find(Boolean)?.id||null);pose=frame.getViewerPose(xrSpace)||pose;lastPose=pose;let am=pose.transform.matrix;updateSpatialAudio([am[12],am[13],am[14]],[-am[8],-am[9],-am[10]],[am[4],am[5],am[6]]);updateTractorAudio([am[12],am[13],am[14]],[-am[8],-am[9],-am[10]],[am[4],am[5],am[6]]);let layer=ss.renderState.baseLayer;gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);for(const v of pose.views){let vp=layer.getViewport(v);gl.viewport(vp.x,vp.y,vp.width,vp.height);let mat=matmul(v.projectionMatrix,v.transform.inverse.matrix);draw(mat,[v.transform.position.x,v.transform.position.y,v.transform.position.z]);drawPanel(mat);drawRays(mat,rays)}}
 
 // Portable, immutable design snapshots; no server storage or personal information.
-const shareModes=['overview','sink','range','walk','living','plan','entry','primary','guest','heater','bath','laundry','deck','field'];
+const shareModes=['overview','sink','range','walk','living','plan','entry','primary','guest','heater','bath','laundry','deck','field','tractor'];
 const roundShare=x=>Math.round(x*1000)/1000;
 function encodeDesign(d){return encodeURIComponent(JSON.stringify(d))}
 function decodeDesign(token){
