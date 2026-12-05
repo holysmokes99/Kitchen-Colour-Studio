@@ -27,7 +27,7 @@ canvas#scene{position:relative;z-index:0;touch-action:none;user-select:none;-web
 .nav-marker{position:absolute;z-index:4;pointer-events:none;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#344f4380;color:white;display:grid;place-items:center;font-size:22px;transform:translate(-50%,-50%);box-shadow:0 1px 8px #0005}
 .nav-marker[hidden]{display:none}
 @media(pointer:coarse){.views button{min-height:38px}.hint{max-width:calc(100% - 175px);font-size:11px}}
-</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.10.14</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="primaryCloset">Bath-side closet</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="exteriorNorth">Exterior entry</button><button data-view="exteriorSouth">Exterior deck</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option><option value="3">Romantic evening</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><section class="sharebox"><h3>Living room stereo</h3><p>Default track: No Hearums Pirates — zapacat. Use the wall-mounted controls, or select a different audio file below.</p><div class="buttons"><button id="stereoDefault" type="button">Default track</button><button id="stereoToggle" type="button">Play / pause</button></div><input id="stereoFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="max-width:100%"><p id="stereoStatus" aria-live="polite">No Hearums Pirates — zapacat · ready to play.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
+</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.10.15</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="primaryCloset">Bath-side closet</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="exteriorNorth">Exterior entry</button><button data-view="exteriorSouth">Exterior deck</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option><option value="3">Romantic evening</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><section class="sharebox"><h3>Living room stereo</h3><p>Default track: No Hearums Pirates — zapacat. Use the wall-mounted controls, or select a different audio file below.</p><div class="buttons"><button id="stereoDefault" type="button">Default track</button><button id="stereoToggle" type="button">Play / pause</button></div><input id="stereoFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="max-width:100%"><p id="stereoStatus" aria-live="polite">No Hearums Pirates — zapacat · ready to play.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), cvs=$('scene'), gl=cvs.getContext('webgl',{antialias:true,alpha:false,xrCompatible:true});
@@ -49,7 +49,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&configOpen&&!session)
 
 const names={upper:'Upper cabinets',lower:'Lower cabinets',island:'Island (linked)',pantry:'Pantry',appliance:'Appliances',counter:'Quartz',wall:'Walls',floor:'Flooring',handle:'Handles',sink:'Apron sink'};
 const defaults={upper:'#FFFFFF',lower:'#484a4b',island:'#484a4b',pantry:'#FFFFFF',appliance:'#b5b8b9',counter:'#e9e7df',wall:'#eeeae2',floor:'#b49a78',handle:'#b9bec1',sink:'#f5f4ef'};
-const fixed={trim:'#f7f6f0',black:'#25282a',glass:'#242c30',shadow:'#333b37',sky:'#b8d7e5',grass:'#87987a',wood:'#a58b70',seat:'#d8d0bf',steel:'#aeb4b6',white:'#fcfcfa',dark:'#414744',fabric:'#d2cec4',frame:'#888e8e',ceiling:'#f4f1e9',linen:'#eee9de',quilt:'#a8b3ad',quiltGuest:'#c4b6a7',pillow:'#fffdf7',oak:'#b49a7b',upholstery:'#c0b8a9',upholsteryLight:'#d8d1c4',rug:'#c9c3b7',vanity:'#484a4b',bathTop:'#e9e7df',porcelain:'#fcfcf8',basin:'#c7d4d4',mirror:'#a9c7cf',tile:'#dadbd5',laundry:'#484a4b',melamine:'#f8f7f3',machine:'#dce0e0',machineGlass:'#35454d',flame:'#e99a49',hearth:'#494c4b',towel:'#92a5a1',deckWood:'#a98c69',deckEdge:'#80664c',field:'#859b65',cowTan:'#b28a60',cowCream:'#e7d5b0',cowBrown:'#694c38',cowDark:'#3c322b',cowWhite:'#f2e9d5',cowPink:'#be9385',cowHorn:'#d1bda0',duckYellow:'#f5cd42',duckOrange:'#ec8b2c',duckGlasses:'#202c35',pendantMetal:'#c7c9c7',pendantCrystal:'#e9e5da',pendantCrystalBright:'#fffaf0',pendantBulb:'#fff0bf',canopyRoof:'#343638',canopyFascia:'#343638',canopyBeam:'#b88c62',cedarPost:'#b78b63',deckStone:'#777571',deckStoneLight:'#8b8881',deckStoneDark:'#686762',fireCoal:'#29282a',fireOrange:'#ee852e',fireYellow:'#ffcb5b',deckEmber:'#e86b26',patioFrame:'#997c5c',patioCushion:'#d3c7b8',patioPillow:'#8d9891',closetDoor:'#eeeae2',photoOak:'#b49a7b',photoMat:'#f5f2e9',photoBacking:'#ddd7cb',tractorRed:'#b51f28',tractorRedDark:'#811822',tractorRubber:'#222326',tractorTread:'#303133',tractorRim:'#c6c9c9',tractorEngine:'#414447',tractorLamp:'#e4e6d7',tractorAmber:'#e7a332',tractorDecal:'#f5f4ec',dynamicLeaf:'#eeeae2',dynamicTrim:'#f7f6f0',dynamicHandle:'#aeb4b6',foundation:'#999b94',paverA:'#a9a59b',paverB:'#beb9ae',paverC:'#95948c',grout:'#c4c4bd',subway:'#f7f6f1',subwayAlt:'#f0f0eb',tulipWhite:'#fffdf5',tulipPink:'#e995b6',tulipPurple:'#8654a8',tulipGreen:'#527744',vaseBlue:'#d4e6e2',waterStream:'#a6d6e3',ovenInside:'#313337',fenceWood:'#80735e',fenceWire:'#85877f',cloudWhite:'#f4f6f6',cloudShade:'#dce4eb',starLight:'#e8efff',deckLamp:'#ffe0a3',stereoFace:'#333a3a',waterStreamEns:'#a6d6e3',waterStreamGuest:'#a6d6e3',catGray:'#807d77',catDark:'#625f59',catLight:'#a09b91',catCream:'#e2ded3',catTan:'#b49a79',catEar:'#b88f8c',catNose:'#ae8080',catEye:'#50453e',catWhisker:'#ded9d0',roomLampTrim:'#deded8',extMetal:'#353b40',extRib:'#30363a',extRoof:'#3c4247',extRoofRib:'#30363a',extFascia:'#30363a',extCedar:'#bd925f',extCedarLight:'#c69c69',extCedarDark:'#ae8251',extJoint:'#765c42',extFrame:'#23282b',extDoor:'#33383a',extLightBody:'#292d2f',extEntryLens:'#e0dacf',extPatioLens:'#e0dacf',starBright:'#ffffff',starSoft:'#bfcfe9',moonSurface:'#f7edce',stringCable:'#36372e',stringSocket:'#34352f',stringBulb:'#fff1bd',stringBulbWarm:'#ffd48c'};
+const fixed={trim:'#f7f6f0',black:'#25282a',glass:'#242c30',shadow:'#333b37',sky:'#b8d7e5',grass:'#87987a',wood:'#a58b70',seat:'#d8d0bf',steel:'#aeb4b6',white:'#fcfcfa',dark:'#414744',fabric:'#d2cec4',frame:'#888e8e',ceiling:'#f4f1e9',linen:'#eee9de',quilt:'#a8b3ad',quiltGuest:'#c4b6a7',pillow:'#fffdf7',oak:'#b49a7b',upholstery:'#c0b8a9',upholsteryLight:'#d8d1c4',rug:'#c9c3b7',vanity:'#484a4b',bathTop:'#e9e7df',porcelain:'#fcfcf8',basin:'#c7d4d4',mirror:'#a9c7cf',tile:'#dadbd5',laundry:'#484a4b',melamine:'#f8f7f3',machine:'#dce0e0',machineGlass:'#35454d',flame:'#e99a49',hearth:'#494c4b',towel:'#92a5a1',deckWood:'#a98c69',deckEdge:'#80664c',field:'#859b65',cowTan:'#b28a60',cowCream:'#e7d5b0',cowBrown:'#694c38',cowDark:'#3c322b',cowWhite:'#f2e9d5',cowPink:'#be9385',cowHorn:'#d1bda0',duckYellow:'#f5cd42',duckOrange:'#ec8b2c',duckGlasses:'#202c35',pendantMetal:'#c7c9c7',pendantCrystal:'#e9e5da',pendantCrystalBright:'#fffaf0',pendantBulb:'#fff0bf',canopyRoof:'#343638',canopyFascia:'#343638',canopyBeam:'#b88c62',cedarPost:'#b78b63',deckStone:'#777571',deckStoneLight:'#8b8881',deckStoneDark:'#686762',fireCoal:'#29282a',fireOrange:'#ee852e',fireYellow:'#ffcb5b',deckEmber:'#e86b26',patioFrame:'#997c5c',patioCushion:'#d3c7b8',patioPillow:'#8d9891',closetDoor:'#eeeae2',photoOak:'#b49a7b',photoMat:'#f5f2e9',photoBacking:'#ddd7cb',tractorRed:'#b51f28',tractorRedDark:'#811822',tractorRubber:'#222326',tractorTread:'#303133',tractorRim:'#c6c9c9',tractorEngine:'#414447',tractorLamp:'#e4e6d7',tractorAmber:'#e7a332',tractorDecal:'#f5f4ec',dynamicLeaf:'#eeeae2',dynamicTrim:'#f7f6f0',dynamicHandle:'#aeb4b6',foundation:'#999b94',paverA:'#a9a59b',paverB:'#beb9ae',paverC:'#95948c',grout:'#c4c4bd',subway:'#f7f6f1',subwayAlt:'#f0f0eb',tulipWhite:'#fffdf5',tulipPink:'#e995b6',tulipPurple:'#8654a8',tulipGreen:'#527744',vaseBlue:'#d4e6e2',waterStream:'#a6d6e3',ovenInside:'#313337',fenceWood:'#80735e',fenceWire:'#85877f',cloudWhite:'#f4f6f6',cloudShade:'#dce4eb',starLight:'#e8efff',deckLamp:'#ffe0a3',stereoFace:'#333a3a',waterStreamEns:'#a6d6e3',waterStreamGuest:'#a6d6e3',catGray:'#807d77',catDark:'#625f59',catLight:'#a09b91',catCream:'#e2ded3',catTan:'#b49a79',catEar:'#b88f8c',catNose:'#ae8080',catEye:'#50453e',catWhisker:'#ded9d0',roomLampTrim:'#deded8',roomLampRecess:'#434746',roomLampCommon:'#e6e2d8',foodRed:'#c34c40',foodGreen:'#588343',foodOrange:'#eaa33a',foodBlue:'#4e76a0',foodCream:'#f0e5c9',foodPink:'#bf7279',foodYellow:'#d9c159',foodBrown:'#855c3e',foodWhite:'#ecece2',extMetal:'#353b40',extRib:'#30363a',extRoof:'#3c4247',extRoofRib:'#30363a',extFascia:'#30363a',extCedar:'#bd925f',extCedarLight:'#c69c69',extCedarDark:'#ae8251',extJoint:'#765c42',extFrame:'#23282b',extDoor:'#33383a',extLightBody:'#292d2f',extEntryLens:'#e0dacf',extPatioLens:'#e0dacf',starBright:'#ffffff',starSoft:'#bfcfe9',moonSurface:'#f7edce',stringCable:'#36372e',stringSocket:'#34352f',stringBulb:'#fff1bd',stringBulbWarm:'#ffd48c'};
 const palettes=[['Matte white','#f4f2eb'],['Soft white','#e8e4d7'],['Warm grey','#b2aca1'],['Greige','#c3b8a7'],['Charcoal','#484a4b'],['Black','#292c2c'],['Sage','#a3af9c'],['Grey green','#859487'],['Olive','#68735e'],['Pale blue','#a9bbc2'],['Slate blue','#788c9a'],['Deep blue','#465c70'],['Mushroom','#9b9385'],['Cream','#f2e7d1'],['Clay','#b78c79'],['Forest','#495d51'],['Mist','#c6d3d3'],['Navy','#303f54']];
 let showPhotos=true;let colors={...defaults}, linked=false, sheen=0, lighting=0, brightness=1, currentTarget='lower';const cabinet=['upper','lower','island','pantry'];
 function rgb(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)}
@@ -196,7 +196,7 @@ function patioPanel(x,z,w,h,id,travel=0){
   b('extFrame',t,0,.65,w-2*t,2.1,.14);b('extFrame',t,h-1.7,.65,w-2*t,1.7,.14);
   q('sliderGlass',[t,2.1,0],[w-t,2.1,0],[w-t,h-1.7,0],[t,h-1.7,0],[0,0,1]);
   q('sliderGlass',[w-t,2.1,0],[t,2.1,0],[t,h-1.7,0],[w-t,h-1.7,0],[0,0,-1]);
-  if(travel){let u=travel>0?2.3:w-3;b('handle',u,39,.72,.7,6,.7);b('handle',u,39,-1.42,.7,6,.7);}
+  if(travel){let u=travel>0?2.3:w-3;b('handle',u,39,.72,.85,7,1.0);b('handle',u,39,-1.72,.85,7,1.0);}
  });
  return createMoving(id,a=>[movePose(p,travel*easeMotion(a),0)],[template],[boundsInches(0,0,-.65,w,h,1.9)],{speed:1/.8,toggle:travel!==0});
 }
@@ -237,7 +237,27 @@ placedBox('melamine',fridgePose,1,23.5,-31.5,31,1,30.5);
 for(const y of [35,47,59])placedBox('melamine',fridgePose,1,y,-31.5,31,.65,29.5);
 cabinetMoving('appliance',cabinetPose('E',86.8,16.15,32.5),16.15,24,45.8,'doors',false,32.5);
 cabinetMoving('appliance',cabinetPose('E',103.15,16.15,32.5),16.15,24,45.8,'doors',true,32.5);
-cabinetMoving('appliance',cabinetPose('E',86.8,32.5,32.5),32.5,1,22.5,'drawers',false,32.5);upper('E',86.25,34,72,22.75,2,26);box('upper',114,0,120.25,26,96,1.75);
+const freezerDrawer=cabinetMoving('appliance',cabinetPose('E',86.8,32.5,32.5),32.5,1,22.5,'drawers',false,32.5);
+freezerDrawer.id='freezer-drawer';
+const frozen=collectTemplate(b=>{
+ for(let i=0;i<5;i++){b(['foodBlue','foodGreen','foodRed','foodCream','foodOrange'][i],2+i*5.6,3,-25,4.9,5.8,9.5);b('foodWhite',2.4+i*5.6,8.81,-23,3.8,.12,5.4);}
+ for(let i=0;i<3;i++){b('foodPink',2+i*9.2,3,-11,8.4,3.2,8.5);b('foodWhite',2+i*9.2,6.25,-11,8.4,.18,8.5);}
+ b('foodCream',4,9,-24,8,4,6);b('foodBlue',17,9,-24,9,3.5,7);
+});
+for(const [k,v] of Object.entries(frozen)){const dest=freezerDrawer.templates[0][k]??=[];for(const q of v)dest.push(q);}
+rebuildArticulated(freezerDrawer);
+function fridgeFood(k,u,y,v,w,h,d){placedBox(k,fridgePose,u,y,v,w,h,d)}
+function fridgeBottle(k,u,y,v,r,h,cap='foodWhite'){
+ const [x,z]=inchPoint(fridgePose,u,v);
+ cylinder(k,x,y,z,r,h-1,14);cylinder(cap,x,y+h-1,z,r*.52,1,12);
+}
+for(let i=0;i<3;i++)fridgeBottle(i===0?'foodOrange':i===1?'foodWhite':'foodBlue',4+i*5,59.65,-12,1.8,8.4);
+for(let i=0;i<4;i++)fridgeBottle(i%2?'foodRed':'foodGreen',3.7+i*6.7,47.65,-8,1.55,5.7,'foodCream');
+for(let i=0;i<3;i++){fridgeFood('foodCream',2+i*9.5,35.65,-18,8.4,2.2,7);fridgeFood('foodYellow',3+i*9.5,37.85,-17,5,1.3,5);}
+for(let i=0;i<4;i++){const [x,z]=inchPoint(fridgePose,3.8+i*5,-5.5);ellipsoid(i%2?'foodRed':'foodGreen',[x,25.9,z],[1.8,1.45,1.7],12,8);}
+for(let i=0;i<3;i++){fridgeFood(i%2?'foodBlue':'foodCream',18+i*4.2,47.65,-23,3.6,6.3,3.8);fridgeFood('foodWhite',18+i*4.2,53.95,-23,3.6,.25,3.8);}
+fridgeFood('foodPink',17,24.5,-24,11,2.2,10);fridgeFood('foodWhite',17,26.7,-24,11,.16,10);
+fridgeFood('foodGreen',18,59.65,-26,10,3.4,8);fridgeFood('foodCream',22,35.65,-7,7,3.1,5);upper('E',86.25,34,72,22.75,2,26);box('upper',114,0,120.25,26,96,1.75);
 // Island: 56 x 36 counter, 44-in range aisle, 40.5-in sink aisle.
 box('shadow',45.5,0,67.25,22.5,4.5,54.5,true);cabinetShell('island','I',68,53,4.5,30.7,24,0,true);placedBox('island',cabinetPose('I',68,26.5,24),0,4.5,-24,.72,30.7,24);cabinetFront('island','I',68,26.5,4.5,30.7,24,'drawers',3);cabinetFront('island','I',94.5,26.5,4.5,30.7,24,'drawers',3);slab('counter',34,66.5,36,56,35.2,.8);
 for(const z of [76,94.5,113]){cylinder('steel',38,0,z,6,.5);cylinder('steel',38,.5,z,1,24.5);cylinder('seat',38,25,z,7,2.8);cylinder('steel',38,10,z,5,.7)}
@@ -423,6 +443,20 @@ wall('Z',0,rear,206,5,132,[[130,162,0,82,false]]);
 // Guest closet / water-heater recess. No fixtures or furnishings in these rooms.
 wall('Z',0,33,245,4.5,132);
 wall('X',250,innerRight,24,4.5,132,[[254,324,0,82,false]]);
+function roomDoor(id,p,w,pocket=0,swing=0){
+ const template=collectTemplate(b=>{
+  b('trim',.12,.4,-.68,w-.24,80.6,1.36);
+  b('dynamicLeaf',.6,1,-.76,w-1.2,79.3,.10);
+  b('dynamicLeaf',.6,1,.68,w-1.2,79.3,.10);
+  const u=pocket<0?w-2:pocket>0?1.2:w-3;
+  if(pocket){for(const v of [-.91,.81])b('dynamicHandle',u,38,v,.7,3,.10);}
+  else{for(const v of [-1.5,.8])b('dynamicHandle',u-1.6,39,v,2.4,.75,.7);}
+ });
+ return createMoving(id,a=>[pocket?movePose(p,pocket*easeMotion(a),0):movePose(p,0,0,swing*easeMotion(a))],[template],[boundsInches(0,.4,-1.5,w,80.6,3)],{speed:1.7});
+}
+const ensuitePocket=roomDoor('ensuite-pocket',makePose(-238.7,50.5),31.4,29.4);
+const closetPocket=roomDoor('bathside-closet-pocket',makePose(-244.5,132.3,Math.PI/2),31.4,-29.4);
+const guestBathDoor=roomDoor('guest-bath-hinged',makePose(173.4,119),31.2,0,-Math.PI*.49);
 // Furnished interior v0.3. Furniture styles are provisional; geometry is inches.
 function roundBox(k,x,y,z,w,h,d,r=2,solid=false){
   r=Math.max(0,Math.min(r,w/2-.01,d/2-.01));
@@ -464,7 +498,15 @@ function closetNorth(x,w){let d=16,t=.75,c=x+(w-21)/2;
   for(const [a,b] of [[x+t,c],[c+21,x+w-t]]){box('melamine',a,65,0,b-a,.75,d);box('steel',a,62,10,b-a,.65,.65);}
   solids.push([U(x),U(0),U(x+w),U(d)]);
 }
-closetNorth(-367.5,73.5);closetNorth(250,77.5);
+// Primary wardrobe opposite the patio doors: empty double-hang layout.
+const primaryWardrobe={x:-367.5,w:73.5,rods:[40,80],shelf:84,depth:14};
+for(const y of primaryWardrobe.rods){
+ tapered('steel',[-366.75,y,10.5],[-294.75,y,10.5],.56,.56,12);
+ for(const x of [-367,-295.25])box('steel',x,y-1.15,9.35,.5,2.3,2.3);
+}
+box('melamine',-367.5,84,0,73.5,.75,14);
+for(const x of [-366.5,-331,-295.5])box('melamine',x,82,0,.75,2,12);
+closetNorth(250,77.5);
 bypassCloset(-346.7,-299.3,29.1,.5,79.9,'primary-closet');bypassCloset(255.3,322.7,29.1,.5,79.9,'guest-closet');
 // Preserve the separate walk-in hanging shelf and rod.
 for(const [x,z,w] of [[-170,53,54]]){box('melamine',x,65,z,16,.75,w);box('steel',x+6,62,z,.65,.65,w);box('melamine',x,0,z,16,66,.75);box('melamine',x,0,z+w-.75,16,66,.75);}
@@ -614,7 +656,7 @@ roundBox('oak',-79,15,83,20,1.6,34,3,true);for(const x of [-77,-63])for(const z 
 box('linen',-75,16.6,88,7,.6,9);box('quilt',-74.7,17.2,88.3,6.4,.5,8.4);
 // Sleeping tabby: a relaxed, slightly curled side-lying posture. Distinct
 // shoulder, haunch, neck, head, face and limbs instead of a spherical body.
-const sleepingCat={x:-74,z:130.5};
+const sleepingCat={x:-25,z:113,y:20};
 function curledCat(x,z){
  const at=(a,b,c)=>[x+a,.25+b,z+c];
  const E=(k,c,r,rot=0,pattern=null,seg=32,rings=20)=>ellipsoid(k,at(...c),r,seg,rings,rot,pattern);
@@ -674,7 +716,8 @@ function curledCat(x,z){
  for(let j=0;j<tail.length-1;j++){const t=j/(tail.length-1),r=.88-.40*t;const k=Math.floor(j/4)%3===2?'catDark':'catGray';tapered(k,at(...tail[j]),at(...tail[j+1]),r,r-.40/(tail.length-1),12);}
  E('catDark',tail.at(-1),[.48,.48,.48],0,null,16,10);
 }
-curledCat(sleepingCat.x,sleepingCat.z);
+curledCat(0,0);
+for(const [k,b] of Object.entries(batches))if(k.startsWith('cat'))for(let i=0;i<b.length;i+=6){const x=b[i],z=b[i+2],nx=b[i+3],nz=b[i+5];b[i]=U(sleepingCat.x)-z;b[i+1]+=U(sleepingCat.y);b[i+2]=U(sleepingCat.z)+x;b[i+3]=-nz;b[i+5]=nx;}
 const stereoPanel={x:-30,y:43,z:1.25,w:18,h:8};
 box('stereoFace',stereoPanel.x-stereoPanel.w/2,stereoPanel.y-stereoPanel.h/2,.1,stereoPanel.w,stereoPanel.h,1);
 
@@ -736,11 +779,17 @@ const roomLights=[
  {name:'Water heater',rect:[211,0,245,33],x:228,z:17,r:3.2},
  {name:'Guest bedroom',rect:[211,33,327.5,167],x:269,z:94,r:6}
 ].map((r,i)=>{
- const y=99+27*r.z/167, k='roomLamp'+i;
- cylinder('roomLampTrim',r.x,y-1.9,r.z,r.r,1.9,20);
- cylinder(k,r.x,y-2.4,r.z,r.r-.45,.6,20);
- return {...r,k,index:i,rect:r.rect.map(U),source:[r.x,y-3,r.z].map(U)};
+ const y=99+27*r.z/167,k='roomLamp'+i;
+ const r0=2.25;
+ cylinder('roomLampTrim',r.x,y-.55,r.z,r0+.28,.55,24);
+ cylinder('roomLampRecess',r.x,y-.61,r.z,r0,.10,24);
+ cylinder(k,r.x,y-.66,r.z,r0-.48,.08,24);
+ return {...r,k,index:i,rect:r.rect.map(U),source:[r.x,y-.9,r.z].map(U)};
 });
+for(const [x,z] of [[-60,40],[-60,130],[35,40],[100,110]]){
+ const y=99+27*z/167;
+ cylinder('roomLampTrim',x,y-.55,z,2.53,.55,24);cylinder('roomLampRecess',x,y-.61,z,2.25,.10,24);cylinder('roomLampCommon',x,y-.66,z,1.77,.08,24);
+}
 function roomAt(p){
  if(!p||p[1]<U(18)||p[1]>U(93))return -1;
  const x=p[0],z=p[2];return roomLights.findIndex(r=>x>=r.rect[0]&&x<=r.rect[2]&&z>=r.rect[1]&&z<=r.rect[3]);
@@ -753,7 +802,7 @@ function roomLampColor(k){return roomLampOn(k)?'#fff0d1':'#aeb5b6';}
 // Outdoor recreation, provisional dimensions. Model coordinates are inches.
 // SD2 is the wide south opening, x=-75..117. Deck centered on it.
 const deck={x0:-99,x1:141,z0:south,z1:south+192,stairX0:79,stairX1:127,stairEnd:south+240,ground:-24};
-const fieldBounds={x0:-620,x1:580,z0:-350,z1:south+850};
+const fieldBounds={x0:-740,x1:580,z0:-350,z1:south+850};
 // MD1 entry landing and steps, centred on the existing 38-inch doorway.
 const entryLanding={x0:-151,x1:-103,z0:north-36,z1:north,stairEnd:north-84};
 function ellipsoid(k,c,r,segments=20,rings=12,rotation=0,pattern=null){
@@ -946,6 +995,7 @@ for(const z of [deck.z0+55,deck.z0+117,deck.z1-7]){
 }
 
 function cow(x,z,angle,coat,patches=false){
+  const prior=Object.fromEntries(Object.entries(batches).filter(([k])=>k.startsWith('cow')).map(([k,v])=>[k,v.length]));
   const cy=deck.ground,cs=Math.cos(angle),sn=Math.sin(angle);
   const at=(a,b,c)=>[x+cs*a-sn*c,cy+b,z+sn*a+cs*c];
   const E=(k,a,b,c,rx,ry,rz,turn=0,pattern=null)=>ellipsoid(k,at(a,b,c),[rx,ry,rz],18,11,angle+turn,pattern);
@@ -972,6 +1022,8 @@ function cow(x,z,angle,coat,patches=false){
     T('cowPink',[-13,21,side*4],[-13,17,side*4],.9,.6);
   }
   T('cowBrown',[-35,46,0],[-41,28,0],1.4,.7);T('cowBrown',[-41,28,0],[-42,18,1.5],.7,.5);E('cowDark',-42,18,1.5,1.8,4,1.8);
+  // Build a separate resting mesh, with torso lowered, legs tucked and head upright.
+  for(const [k,b] of Object.entries(batches))if(k.startsWith('cow')&&!k.startsWith('cowNight')){const start=prior[k]||0,dst=batches['cowNight'+k.slice(3)]??=[];for(let i=start;i<b.length;i+=6){let h=b[i+1]/.0254-cy;let nh=h<30?h*.30:h-18;dst.push(b[i],U(cy+nh),b[i+2],b[i+3],b[i+4],b[i+5]);}}
   // Conservative cow-sized collision envelope, allowing close approach.
   cowTargets.push({id:'cow-'+cowTargets.length,pose:makePose(x,z,angle),bounds:boundsInches(-43,cy,-13,97,57,26),sound:at(45,43,0).map(U)});
   const rx=Math.abs(cs)*43+Math.abs(sn)*12,rz=Math.abs(sn)*43+Math.abs(cs)*12;
@@ -981,7 +1033,7 @@ cow(-67,475,-.28,'cowTan');cow(163,530,-2.6,'cowBrown',true);cow(-182,600,-.85,'
 
 // Approximate Mahindra 4520 open-station utility tractor, parked on pasture.
 // x is transverse, z is longitudinal; model dimensions are illustrative.
-const tractorOrigin=[-12,575],tractorGround=deck.ground;
+const tractorOrigin=[-612,575],tractorGround=deck.ground;
 function tractorBox(k,x,y,z,w,h,d,solid=false){box(k,tractorOrigin[0]+x,tractorGround+y,tractorOrigin[1]+z,w,h,d,solid)}
 function tractorPoint(x,y,z){return [tractorOrigin[0]+x,tractorGround+y,tractorOrigin[1]+z]}
 function tractorRod(k,a,b,r1,r2=r1){tapered(k,tractorPoint(...a),tractorPoint(...b),r1,r2,12)}
@@ -1141,7 +1193,7 @@ function tinyDuck(x,y,z,r){
  for(const side of [-1,1])ellipsoid('black',[x+r*.58,y+r*1.62,z+side*r*.44],[r*.075,r*.075,r*.075],8,5);
 }
 tinyDuck(10,22.9,15,2.6);
-tinyDuck(-331,43.5,9,2.1);
+
 tinyDuck(289,55.5,9,1.9);
 tinyDuck(-185,72,125,1.65);tinyDuck(101,69.5,7,1.45);tinyDuck(131,46,98,1.6);tinyDuck(10,67.5,10,1.8);tinyDuck(125,11,72,1.25);tinyDuck(fieldBounds.x1-29,deck.ground,fieldBounds.z1-30,5.5);
 // Ceramic vase and individual tulip stems, petals and leaves on the island.
@@ -1245,7 +1297,7 @@ void main(){
     gl_FragColor=vec4(base*limb*(1.-.23*maria-.065*grain),1.);return;
   }
   if(kind==10.){float wave=.5+.5*sin(p.y*180.+waterTime*24.+p.x*80.);gl_FragColor=vec4(mix(vec3(.52,.73,.81),vec3(.91,.98,1.),wave*.72),1.);return;}
-  if(kind==9.){gl_FragColor=vec4(.66,.79,.83,.10+.10*pow(1.-abs(dot(N,V)),3.));return;}
+  if(kind==9.){gl_FragColor=vec4(.59,.72,.77,.20+.23*pow(1.-abs(dot(N,V)),3.));return;}
   float occ=1.;
   if(detailOn>.5){
     vec2 uv=(p.xz+N.xz*.035-aoBounds.xy)/aoBounds.zw;
@@ -1305,11 +1357,11 @@ const lightModes=[
   {dir:[.2,.96,.18],tint:[1.03,1.01,.97],power:1.12},
   {dir:[.15,.94,.22],tint:[.8,.88,1.1],power:.15}
 ];
-function environmentVisible(k,over){if(k.startsWith('ext')&&over)return false;if(k.startsWith('star')||k==='moonSurface')return !over&&lighting===3;if(k.startsWith('cloud'))return !over&&lighting!==3;if(k==='deckLamp')return !over&&lighting===3;if(k.startsWith('string'))return !over;return true}
+function environmentVisible(k,over){if(k.startsWith('cowNight'))return lighting===3;if(k.startsWith('cow'))return lighting!==3;if(k.startsWith('ext')&&over)return false;if(k.startsWith('star')||k==='moonSurface')return !over&&lighting===3;if(k.startsWith('cloud'))return !over&&lighting!==3;if(k==='deckLamp')return !over&&lighting===3;if(k.startsWith('string'))return !over;return true}
 function skyClear(){return lighting===3?[.025,.035,.08,1]:[.73,.81,.85,1];}
 function materialKind(k){
   if(k==='extEntryLens')return entryMotionOn?3:0;if(k==='extPatioLens')return lighting===3?3:0;if(k.startsWith('extCedar'))return 16;
-  if(/^roomLamp\d+$/.test(k))return roomLampOn(k)?3:0;
+  if(/^roomLamp\d+$/.test(k)||k==='roomLampCommon')return roomLampOn(k)?3:0;
   if(['catGray','catDark','catLight','catTan','catCream'].includes(k))return 15;
   if(k.startsWith('waterStream'))return 10;if(k==='moonSurface')return 11;if(k.startsWith('stringBulb'))return lighting===3?3:0;if(k.startsWith('star')||['cloudWhite','cloudShade','deckLamp'].includes(k))return 3;if(k==='floor')return 1;if(['appliance','steel','handle','machine'].includes(k))return 2;
   if(k==='fireOrange')return 12;if(k==='fireYellow')return 13;if(k==='deckEmber')return 14;if(['sky','grass','flame','pendantBulb'].includes(k))return 3;if(['counter','bathTop','tile'].includes(k))return 4;
@@ -1321,7 +1373,7 @@ const aoBounds=[U(left),U(north),U(right-left),U(south-north)];
 let aoTexture=null,shadow=null,shadowMode=-1,shadowPose='',shadowAt=-Infinity,shadowDynamicBuffer=null;
 const identity=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
 function makeAO(){
-  const w=384,h=104,bytes=new Uint8Array(w*h),contacts=[...solids,...[76,94.5,113].map(z=>[U(32),U(z-6),U(44),U(z+6)]),[U(sleepingCat.x-10),U(sleepingCat.z-4.5),U(sleepingCat.x+8),U(sleepingCat.z+5)]];
+  const w=384,h=104,bytes=new Uint8Array(w*h),contacts=[...solids,...[76,94.5,113].map(z=>[U(32),U(z-6),U(44),U(z+6)])];
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
     const x=aoBounds[0]+(i+.5)/w*aoBounds[2],z=aoBounds[1]+(j+.5)/h*aoBounds[3];
     let distance=1;
@@ -1365,7 +1417,7 @@ function prepareShadow(){
   gl.bindFramebuffer(gl.FRAMEBUFFER,shadow.fb);gl.viewport(0,0,shadow.size,shadow.size);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.useProgram(shadow.prog);gl.uniformMatrix4fv(shadow.vp,false,shadow.matrix);gl.enableVertexAttribArray(shadow.ap);
   for(const [k,m] of Object.entries(meshes)){
-    if(['wallCut','windowCut','grass','sky','field','ceiling','canopyRoof','deckLamp','moonSurface','fireOrange','fireYellow','deckEmber'].includes(k)||k.startsWith('ext')||k.startsWith('star')||k.startsWith('string')||k.startsWith('cloud')||k.startsWith('waterStream')||k.startsWith('photo'))continue;
+    if(k.startsWith('cowNight')||['wallCut','windowCut','grass','sky','field','ceiling','canopyRoof','deckLamp','moonSurface','fireOrange','fireYellow','deckEmber'].includes(k)||k.startsWith('ext')||k.startsWith('star')||k.startsWith('string')||k.startsWith('cloud')||k.startsWith('waterStream')||k.startsWith('photo'))continue;
     gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(shadow.ap,3,gl.FLOAT,false,24,0);gl.drawArrays(gl.TRIANGLES,0,m.n);
   }
   // Include movable door and drawer geometry in the cached shadow map.
@@ -1390,7 +1442,7 @@ function drawArticulated(overhead){
   if(!m.n||key==='sliderGlass')continue;
   const hover=key.startsWith('hover/'),k=hover?key.slice(6):key;if(!environmentVisible(k,overhead))continue;
   gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(an,3,gl.FLOAT,false,24,12);
-  let c=rgb(colors[k]||fixed[k]||'#ffffff');if(hover)c=c.map((v,i)=>.82*v+.18*[.63,.88,.72][i]);
+  let c=rgb(colors[k]||fixed[k]||(k.startsWith('cowNight')?fixed['cow'+k.slice(8)]:null)||'#ffffff');if(hover)c=c.map((v,i)=>.82*v+.18*[.63,.88,.72][i]);
   gl.uniform3fv(loc.color,c);gl.uniform1f(loc.gloss,k==='dynamicHandle'?.6:materialGloss(k));gl.uniform1f(loc.kind,k==='dynamicHandle'?2:materialKind(k));gl.drawArrays(gl.TRIANGLES,0,m.n);
  }
 }
@@ -1413,7 +1465,7 @@ function draw(vp,eye,overhead=false){
     if(k.startsWith('photo')&&(!showPhotos||!galleryReady||overhead))continue;
     if(overhead?(['ceiling','sky','wall','trim','grass','field'].includes(k)||(k.startsWith('pendant')||k.startsWith('canopy')||k.startsWith('roomLamp'))):['wallCut','windowCut'].includes(k))continue;
     gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(an,3,gl.FLOAT,false,24,12);
-    gl.uniform3fv(loc.color,rgb(k==='wallCut'?colors.wall:k==='windowCut'?fixed.frame:/^roomLamp\d+$/.test(k)?roomLampColor(k):colors[k]||fixed[k]||'#ffffff'));
+    gl.uniform3fv(loc.color,rgb(k==='wallCut'?colors.wall:k==='windowCut'?fixed.frame:(/^roomLamp\d+$/.test(k)||k==='roomLampCommon')?roomLampColor(k):colors[k]||fixed[k]||(k.startsWith('cowNight')?fixed['cow'+k.slice(8)]:null)||'#ffffff'));
     gl.uniform1f(loc.gloss,materialGloss(k));gl.uniform1f(loc.kind,materialKind(k));gl.drawArrays(gl.TRIANGLES,0,m.n);
   }
   drawArticulated(overhead);
@@ -1612,7 +1664,7 @@ let lastCPU='';
 const cpuFaces=[];if(software)for(const [k,data] of Object.entries(batches)){for(let i=0;i<data.length;i+=18){let pts=[data.slice(i,i+3),data.slice(i+6,i+9),data.slice(i+12,i+15)],n=data.slice(i+3,i+6);if(i+35<data.length&&data.slice(i+18,i+21).every((x,j)=>x===pts[0][j])&&data.slice(i+24,i+27).every((x,j)=>x===pts[2][j])&&data.slice(i+21,i+24).every((x,j)=>x===n[j])){pts.push(data.slice(i+30,i+33));i+=18}cpuFaces.push({k,pts,n})}}
 function drawCPU(v,e,over){let w=cvs.width,h=cvs.height,stamp=[w,h,...v,zoom,lighting,brightness,sheen,JSON.stringify(colors),over,tvEnabled?tvVideo.currentTime:-1,tvEnabled,showPhotos,galleryReady,tvMuted,tvWantedPlaying,tvHover,interactiveObjects.map(o=>o.amount).join('/'),fireOn,tractorState(),faucetStamp(),stereoMedia.paused,stereoVolume,occupiedRoom,entryMotionOn,(!over&&deckFireInRange(e))?Math.floor(performance.now()/70):-1,(!over&&fireOn&&fireInRange(e))?Math.floor(performance.now()/55):-1].join(',');if(stamp===lastCPU)return;lastCPU=stamp;ctx.fillStyle=lighting===3?'#060915':'#b8d7e5';ctx.fillRect(0,0,w,h);const f=h/2/Math.tan(65*rad*zoom/2),out=[],near=.035,L=norm(lightModes[lighting].dir),L2=norm([.6,.55,-.5]),tint=lightModes[lighting].tint;
 function trans(p){return [v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12],v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13],-(v[2]*p[0]+v[6]*p[1]+v[10]*p[2]+v[14])]}
-for(const {k,pts,n} of [...cpuFaces,...interactiveObjects.flatMap(o=>o.faces)]){if(k==='sliderGlass'||(k.startsWith('waterStream')&&!waterVisible(k,over))||!environmentVisible(k,over))continue;if(k.startsWith('photo')&&(!showPhotos||!galleryReady||over))continue;if((over?(['wall','trim','ceiling','sky','grass','field'].includes(k)||(k.startsWith('pendant')||k.startsWith('canopy')||k.startsWith('roomLamp'))):['wallCut','windowCut','sky','grass'].includes(k)))continue;const isFlame=k==='fireOrange'||k==='fireYellow';if(!isFlame&&dot(n,sub(e,pts[0]))<0)continue;const animatedPts=isFlame&&!over?pts.map(p=>deckFirePoint(p,performance.now()/1000)):pts;let a=animatedPts.map(trans),clip=[];for(let i=0;i<a.length;i++){let p=a[i],q=a[(i+1)%a.length],inside=p[2]>=near,qin=q[2]>=near;if(inside)clip.push(p);if(inside!==qin){let t=(near-p[2])/(q[2]-p[2]);clip.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,near])}}if(clip.length<3)continue;let poly=clip.map(p=>[w/2+p[0]*f/p[2],h/2-p[1]*f/p[2]]);if(poly.every(p=>p[0]<0)||poly.every(p=>p[0]>w)||poly.every(p=>p[1]<0)||poly.every(p=>p[1]>h))continue;let shade=(.59+.36*Math.max(0,dot(n,L))+.06*Math.max(0,dot(n,L2)))*brightness*lightModes[lighting].power;let gloss=materialGloss(k);let center=pts.reduce((a,p)=>add(a,p),[0,0,0]).map(x=>x/pts.length);let H=norm(add(L,norm(sub(e,center))));let spec=Math.pow(Math.max(0,dot(n,H)),12+63*gloss)*(.04+.28*gloss);if(lighting===3){const dist=(x,y,z)=>Math.hypot(center[0]-x,center[1]-y,center[2]-z),inside=center[2]>=0&&center[2]<=4.24&&center[0]>-2.55&&center[0]<3.58,deck=center[2]>4.54&&center[2]<9.45&&Math.abs(center[0]-.53)<3.05;shade=.025+(inside?1.35/(1+dist(1.32,2.03,2.4)**2)+(fireOn?.85/(1+dist(-2.36,.65,2.73)**2):0):0)+(deck?.9/(1+dist(.53,2.57,7.5)**2)+(.7+.15*Math.sin(performance.now()/150))/(1+2.4*dist(-.7366,.42,7.6708)**2):0);spec=0;const room=roomLights[occupiedRoom];if(room&&center[0]>=room.rect[0]-.015&&center[0]<=room.rect[2]+.015&&center[2]>=room.rect[1]-.015&&center[2]<=room.rect[3]+.015){let d=sub(room.source,center);shade+=.12+2.65*Math.max(0,dot(n,norm(d)))/(1+.46*dot(d,d));}if((k==='extEntryLens'&&entryMotionOn)||k==='extPatioLens'||k.startsWith('star')||k.startsWith('stringBulb')||['moonSurface','deckLamp','pendantBulb','fireOrange','fireYellow','deckEmber'].includes(k)||(/^roomLamp\d+$/.test(k)&&roomLampOn(k)))shade=1.2;}let c=rgb(k==='dynamicTrim'&&tvHover===utilityDoor.id?'#c3d4c8':k==='wallCut'?colors.wall:k==='windowCut'?fixed.frame:/^roomLamp\d+$/.test(k)?roomLampColor(k):colors[k]||fixed[k]||'#ffffff').map((x,i)=>Math.round(Math.pow(Math.max(0,Math.min(1,Math.pow(x,2.2)*shade*tint[i]+spec)),1/2.2)*255));out.push({poly,clip,z:clip.reduce((s,p)=>s+p[2],0)/clip.length,c:'rgb('+c.join(',')+')',k})}
+for(const {k,pts,n} of [...cpuFaces,...interactiveObjects.flatMap(o=>o.faces)]){if(k==='sliderGlass'||(k.startsWith('waterStream')&&!waterVisible(k,over))||!environmentVisible(k,over))continue;if(k.startsWith('photo')&&(!showPhotos||!galleryReady||over))continue;if((over?(['wall','trim','ceiling','sky','grass','field'].includes(k)||(k.startsWith('pendant')||k.startsWith('canopy')||k.startsWith('roomLamp'))):['wallCut','windowCut','sky','grass'].includes(k)))continue;const isFlame=k==='fireOrange'||k==='fireYellow';if(!isFlame&&dot(n,sub(e,pts[0]))<0)continue;const animatedPts=isFlame&&!over?pts.map(p=>deckFirePoint(p,performance.now()/1000)):pts;let a=animatedPts.map(trans),clip=[];for(let i=0;i<a.length;i++){let p=a[i],q=a[(i+1)%a.length],inside=p[2]>=near,qin=q[2]>=near;if(inside)clip.push(p);if(inside!==qin){let t=(near-p[2])/(q[2]-p[2]);clip.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,near])}}if(clip.length<3)continue;let poly=clip.map(p=>[w/2+p[0]*f/p[2],h/2-p[1]*f/p[2]]);if(poly.every(p=>p[0]<0)||poly.every(p=>p[0]>w)||poly.every(p=>p[1]<0)||poly.every(p=>p[1]>h))continue;let shade=(.59+.36*Math.max(0,dot(n,L))+.06*Math.max(0,dot(n,L2)))*brightness*lightModes[lighting].power;let gloss=materialGloss(k);let center=pts.reduce((a,p)=>add(a,p),[0,0,0]).map(x=>x/pts.length);let H=norm(add(L,norm(sub(e,center))));let spec=Math.pow(Math.max(0,dot(n,H)),12+63*gloss)*(.04+.28*gloss);if(lighting===3){const dist=(x,y,z)=>Math.hypot(center[0]-x,center[1]-y,center[2]-z),inside=center[2]>=0&&center[2]<=4.24&&center[0]>-2.55&&center[0]<3.58,deck=center[2]>4.54&&center[2]<9.45&&Math.abs(center[0]-.53)<3.05;shade=.025+(inside?1.35/(1+dist(1.32,2.03,2.4)**2)+(fireOn?.85/(1+dist(-2.36,.65,2.73)**2):0):0)+(deck?.9/(1+dist(.53,2.57,7.5)**2)+(.7+.15*Math.sin(performance.now()/150))/(1+2.4*dist(-.7366,.42,7.6708)**2):0);spec=0;const room=roomLights[occupiedRoom];if(room&&center[0]>=room.rect[0]-.015&&center[0]<=room.rect[2]+.015&&center[2]>=room.rect[1]-.015&&center[2]<=room.rect[3]+.015){let d=sub(room.source,center);shade+=.12+2.65*Math.max(0,dot(n,norm(d)))/(1+.46*dot(d,d));}if((k==='extEntryLens'&&entryMotionOn)||k==='extPatioLens'||k.startsWith('star')||k.startsWith('stringBulb')||['moonSurface','deckLamp','pendantBulb','fireOrange','fireYellow','deckEmber'].includes(k)||(/^roomLamp\d+$/.test(k)&&roomLampOn(k)))shade=1.2;}let c=rgb(k==='dynamicTrim'&&tvHover===utilityDoor.id?'#c3d4c8':k==='wallCut'?colors.wall:k==='windowCut'?fixed.frame:(/^roomLamp\d+$/.test(k)||k==='roomLampCommon')?roomLampColor(k):colors[k]||fixed[k]||(k.startsWith('cowNight')?fixed['cow'+k.slice(8)]:null)||'#ffffff').map((x,i)=>Math.round(Math.pow(Math.max(0,Math.min(1,Math.pow(x,2.2)*shade*tint[i]+spec)),1/2.2)*255));out.push({poly,clip,z:clip.reduce((s,p)=>s+p[2],0)/clip.length,c:'rgb('+c.join(',')+')',k})}
 if(!over&&showPhotos&&galleryReady)for(const p of gallery){
   if(!photoFront(p,e)||!p.pixels)continue;let clip=photoCorners(p).map(trans);
   if(clip.every(q=>q[2]>=near))out.push({clip,poly:clip.map(q=>[w/2+q[0]*f/q[2],h/2-q[1]*f/q[2]]),c:'rgb(255,255,255)',uv:[[0,0],[1,0],[1,1],[0,1]],photo:true,pixels:p.pixels});
@@ -2157,7 +2209,7 @@ function updateRoomAudio(pos,forward,up,overhead=false){
 }
 
 function cowHit(o,d){
- let best=null;for(const cow of cowTargets){const local=doorLocal(o,cow.pose),next=doorLocal(add(o,d),cow.pose),ld=sub(next,local),t=rayBox(local,ld,cow.bounds,3.8);if(t!==null&&(!best||t<best.t)){const p=add(o,mul(d,t));if(!acousticHits(p,o))best={id:cow.id,t,p};}}
+ let best=null;for(const cow of cowTargets){const local=doorLocal(o,cow.pose),next=doorLocal(add(o,d),cow.pose),ld=sub(next,local),bounds=cow.bounds.slice();if(lighting===3)bounds[4]=U(deck.ground+40);const t=rayBox(local,ld,bounds,3.8);if(t!==null&&(!best||t<best.t)){const p=add(o,mul(d,t));if(!acousticHits(p,o))best={id:cow.id,t,p};}}
  return best;
 }
 // Original synthesized bovine vocalization: pitch glide with formant-shaped harmonics.
