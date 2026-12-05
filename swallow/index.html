@@ -27,7 +27,7 @@ canvas#scene{position:relative;z-index:0;touch-action:none;user-select:none;-web
 .nav-marker{position:absolute;z-index:4;pointer-events:none;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#344f4380;color:white;display:grid;place-items:center;font-size:22px;transform:translate(-50%,-50%);box-shadow:0 1px 8px #0005}
 .nav-marker[hidden]{display:none}
 @media(pointer:coarse){.views button{min-height:38px}.hint{max-width:calc(100% - 175px);font-size:11px}}
-</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.9.9</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
+</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.9.10</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), cvs=$('scene'), gl=cvs.getContext('webgl',{antialias:true,alpha:false,xrCompatible:true});
@@ -646,6 +646,7 @@ function dashPlate(k,u,v,w,h,back,front){
 tractorBox('tractorEngine',5,52,5,9,9,4);
 dashPlate('tractorRubber',-8.25,-5,16.5,10,-2.1,-.08);
 dashPlate('tractorEngine',-7.9,-4.65,15.8,9.3,-.08,0);
+const dashFaceDepth=.65; // Keep lettering well clear of the housing depth plane.
 // Gauge faces alongside the ignition switch.
 tractorRod('tractorRim',[-5,50,8],[-5,50,8.5],2.3);
 tractorRod('tractorRubber',[-5,50,8.5],[-5,50,8.6],1.9);
@@ -1294,31 +1295,92 @@ function tractorState(){
  return tractorRun.ctx.currentTime<tractorRun.startAt?'starting':'running';
 }
 function tractorDashHit(o,d){
- const n=[Math.sin(tractorDash.angle),0,Math.cos(tractorDash.angle)],r=[Math.cos(tractorDash.angle),0,-Math.sin(tractorDash.angle)],center=dashPoint(0,0,.05).map(U),den=dot(d,n),delta=sub(o,center);
+ const n=[Math.sin(tractorDash.angle),0,Math.cos(tractorDash.angle)],r=[Math.cos(tractorDash.angle),0,-Math.sin(tractorDash.angle)],center=dashPoint(0,0,dashFaceDepth).map(U),den=dot(d,n),delta=sub(o,center);
  if(den>=-1e-7||dot(delta,n)<=0)return null;
  const t=-dot(delta,n)/den;if(t<=0||t>3.5)return null;
  const p=add(o,mul(d,t)),q=sub(p,center);if(Math.abs(dot(q,r))>U(tractorDash.w/2)||Math.abs(q[1])>U(tractorDash.h/2)||acousticHits(p,o))return null;
  return {id:'tractor-engine',t,p};
 }
-const dashCanvas=document.createElement('canvas');dashCanvas.width=300;dashCanvas.height=168;
-const dashCtx=dashCanvas.getContext('2d',{alpha:false}),dashTex=gl?gl.createTexture():null,dashBuffer=gl?gl.createBuffer():null;
-let dashStamp='',dashPixels=null;
-const dashCorners=()=>{const p=tractorDash;return [[-p.w/2,p.h/2],[p.w/2,p.h/2],[p.w/2,-p.h/2],[-p.w/2,-p.h/2]].map(([u,v])=>dashPoint(u,v,.05).map(U))};
+// Use real coloured triangles for the dashboard display, rather than a canvas texture.
+// This avoids texture upload failures and near-coplanar depth conflicts on mobile GPUs.
+const dashGlyphs={
+ A:['01110','10001','10001','11111','10001','10001','10001'],
+ B:['11110','10001','10001','11110','10001','10001','11110'],
+ C:['01111','10000','10000','10000','10000','10000','01111'],
+ D:['11110','10001','10001','10001','10001','10001','11110'],
+ E:['11111','10000','10000','11110','10000','10000','11111'],
+ F:['11111','10000','10000','11110','10000','10000','10000'],
+ G:['01111','10000','10000','10111','10001','10001','01111'],
+ I:['11111','00100','00100','00100','00100','00100','11111'],
+ K:['10001','10010','10100','11000','10100','10010','10001'],
+ L:['10000','10000','10000','10000','10000','10000','11111'],
+ N:['10001','11001','10101','10011','10001','10001','10001'],
+ O:['01110','10001','10001','10001','10001','10001','01110'],
+ P:['11110','10001','10001','11110','10000','10000','10000'],
+ R:['11110','10001','10001','11110','10100','10010','10001'],
+ S:['01111','10000','10000','01110','00001','00001','11110'],
+ T:['11111','00100','00100','00100','00100','00100','00100'],
+ U:['10001','10001','10001','10001','10001','10001','01110'],
+ Y:['10001','10001','01010','00100','00100','00100','00100'],
+ ' ':['00000','00000','00000','00000','00000','00000','00000']
+};
+function dashDisplay(state,hover){
+ const color=state==='running'?'#84dfa2':state==='starting'?'#ffca73':state==='blocked'?'#ff9b83':'#f49b8e';
+ return {color,bg:hover?'#56625b':'#333b38',edge:hover?'#e9f8e9':'#8c9991',
+ main:state==='running'?'STOP':state==='starting'?'CRANKING':state==='blocked'?'RETRY':'START',
+ sub:state==='running'?'RUNNING':state==='starting'?'TAP TO CANCEL':state==='blocked'?'AUDIO BLOCKED':'OFF'};
+}
+function dashGeometry(state,hover){
+ const d=dashDisplay(state,hover),out=[];
+ const W=tractorDash.w,H=tractorDash.h;
+ const rect=(x,y,w,h,color,depth)=>{
+  const p=(u,v)=>dashPoint(u,v,depth).map(U),a=p(x,y),b=p(x+w,y),c=p(x+w,y+h),e=p(x,y+h),rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255);
+  for(const pt of [a,b,c,a,c,e])out.push(...pt,...rgb);
+ };
+ const line=(str,y,maxHeight,color)=>{
+  const cell=Math.min(maxHeight/7,(W-1.4)/(str.length*6-1)),width=(str.length*6-1)*cell,x=-width/2;
+  for(let i=0;i<str.length;i++){
+   const glyph=dashGlyphs[str[i]];if(!glyph)throw Error('Missing dash glyph '+str[i]);
+   for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(glyph[r][c]==='1')rect(x+(i*6+c)*cell,y+(6-r)*cell,cell,cell,color,dashFaceDepth+.12);
+  }
+ };
+ rect(-W/2,-H/2,W,H,'#1d2223',dashFaceDepth);
+ rect(-W/2+.25,-H/2+.25,W-.5,H-.5,d.edge,dashFaceDepth+.035);
+ rect(-W/2+.43,-H/2+.43,W-.86,H-.86,d.bg,dashFaceDepth+.07);
+ rect(-W/2+.67,H/2-1.05,.52,.52,d.color,dashFaceDepth+.12);
+ line('DIESEL ENGINE',2.12,1.4,'#f5f7f4');
+ line(d.main,-1.0,2.65,d.color);
+ line(d.sub,-3.4,1.04,'#e4e8e4');
+ return out;
+}
+const dashCanvas=document.createElement('canvas');dashCanvas.width=310;dashCanvas.height=180;
+const dashCtx=dashCanvas.getContext('2d',{alpha:false});
+const dashProgram=gl?program('attribute vec3 aPos,aColor;uniform mat4 vp;varying vec3 color;void main(){color=aColor;gl_Position=vp*vec4(aPos,1.);}','precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.);}'):null;
+const dashBuffer=gl?gl.createBuffer():null,dashAP=gl?gl.getAttribLocation(dashProgram,'aPos'):0,dashAC=gl?gl.getAttribLocation(dashProgram,'aColor'):0,dashVP=gl?gl.getUniformLocation(dashProgram,'vp'):null;
+let dashStamp='',dashPixels=null,dashCount=0;
+const dashCorners=()=>{const p=tractorDash;return [[-p.w/2,p.h/2],[p.w/2,p.h/2],[p.w/2,-p.h/2],[-p.w/2,-p.h/2]].map(([u,v])=>dashPoint(u,v,dashFaceDepth).map(U))};
 function dashVisible(e){let p=tractorDash;return (e[0]-U(p.x))*Math.sin(p.angle)+(e[2]-U(p.z))*Math.cos(p.angle)>0&&Math.hypot(e[0]-U(p.x),e[2]-U(p.z))<15;}
-if(gl){let [a,b,c,d]=dashCorners();gl.bindBuffer(gl.ARRAY_BUFFER,dashBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([...a,0,0,...b,1,0,...c,1,1,...a,0,0,...c,1,1,...d,0,1]),gl.STATIC_DRAW);gl.bindTexture(gl.TEXTURE_2D,dashTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);}
 function refreshTractorDash(){
- const state=tractorState(),hover=tvHover==='tractor-engine',stamp=state+'|'+hover;if(stamp===dashStamp)return;dashStamp=stamp;
- const c=dashCtx,w=300,h=168;const color=state==='running'?'#84dfa2':state==='starting'?'#ffca73':state==='blocked'?'#ff9b83':'#f49b8e';
- c.fillStyle='#1d2223';c.fillRect(0,0,w,h);c.fillStyle=hover?'#56625b':'#333b38';c.fillRect(7,7,286,154);c.strokeStyle=hover?'#e9f8e9':'#8c9991';c.lineWidth=4;c.strokeRect(7,7,286,154);
- c.fillStyle=color;c.beginPath();c.arc(27,27,9,0,Math.PI*2);c.fill();
- c.textAlign='center';c.textBaseline='middle';c.font='bold 26px sans-serif';c.fillStyle='#f5f7f4';c.fillText('DIESEL ENGINE',159,37);
- c.font='bold 49px sans-serif';c.fillStyle=color;c.fillText(state==='running'?'STOP':state==='starting'?'CRANKING':state==='blocked'?'RETRY':'START',150,90);
- c.font='bold 20px sans-serif';c.fillStyle='#e4e8e4';c.fillText(state==='running'?'RUNNING':state==='starting'?'TAP TO CANCEL':state==='blocked'?'AUDIO BLOCKED':'OFF',150,139);
- if(gl){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,dashTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,0,gl.RGBA,gl.UNSIGNED_BYTE,dashCanvas);}else if(software)dashPixels={w,h,pix:new Uint32Array(c.getImageData(0,0,w,h).data.buffer)};
+ const state=tractorState(),hover=tvHover==='tractor-engine',stamp=state+'|'+hover;if(stamp===dashStamp)return;
+ if(gl){
+  const data=dashGeometry(state,hover);gl.bindBuffer(gl.ARRAY_BUFFER,dashBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);dashCount=data.length/6;
+ }else if(software){
+  const d=dashDisplay(state,hover),c=dashCtx,w=dashCanvas.width,h=dashCanvas.height;
+  c.fillStyle='#1d2223';c.fillRect(0,0,w,h);c.fillStyle=d.bg;c.fillRect(7,7,w-14,h-14);c.strokeStyle=d.edge;c.lineWidth=4;c.strokeRect(7,7,w-14,h-14);
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#f5f7f4';c.font='bold 26px sans-serif';c.fillText('DIESEL ENGINE',w/2,39,w-35);
+  c.font='bold 49px sans-serif';c.fillStyle=d.color;c.fillText(d.main,w/2,93,w-22);
+  c.font='bold 20px sans-serif';c.fillStyle='#e4e8e4';c.fillText(d.sub,w/2,147,w-22);
+  dashPixels={w,h,pix:new Uint32Array(c.getImageData(0,0,w,h).data.buffer)};
+ }
+ dashStamp=stamp;
 }
 function drawTractorDash(vp,e){
- if(!dashVisible(e))return;refreshTractorDash();
- gl.useProgram(tp);gl.uniformMatrix4fv(tv,false,vp);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,dashTex);gl.uniform1i(gl.getUniformLocation(tp,'image'),0);gl.bindBuffer(gl.ARRAY_BUFFER,dashBuffer);gl.enableVertexAttribArray(ta);gl.enableVertexAttribArray(tu);gl.vertexAttribPointer(ta,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(tu,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
+ if(!dashVisible(e))return;refreshTractorDash();if(!dashCount)return;
+ gl.useProgram(dashProgram);gl.uniformMatrix4fv(dashVP,false,vp);gl.bindBuffer(gl.ARRAY_BUFFER,dashBuffer);
+ gl.enableVertexAttribArray(dashAP);gl.enableVertexAttribArray(dashAC);gl.vertexAttribPointer(dashAP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(dashAC,3,gl.FLOAT,false,24,12);
+ // Polygon offset preserves scene occlusion while avoiding depth quantization
+ // hiding the frontmost lettering against its own display background.
+ gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-2);gl.depthFunc(gl.LEQUAL);gl.drawArrays(gl.TRIANGLES,0,dashCount);gl.depthFunc(gl.LESS);gl.disable(gl.POLYGON_OFFSET_FILL);
 }
 // A periodic, low-speed combustion pulse train mixed with engine resonance,
 // mechanical clatter and exhaust noise. Synthesized rather than sampled from a real 4520.
