@@ -27,7 +27,7 @@ canvas#scene{position:relative;z-index:0;touch-action:none;user-select:none;-web
 .nav-marker{position:absolute;z-index:4;pointer-events:none;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#344f4380;color:white;display:grid;place-items:center;font-size:22px;transform:translate(-50%,-50%);box-shadow:0 1px 8px #0005}
 .nav-marker[hidden]{display:none}
 @media(pointer:coarse){.views button{min-height:38px}.hint{max-width:calc(100% - 175px);font-size:11px}}
-</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.10.19</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="primaryCloset">Bath-side closet</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="exteriorNorth">Exterior entry</button><button data-view="exteriorSouth">Exterior deck</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button><button id="crouchToggle" type="button" aria-pressed="false">Crouch</button><button id="runToggle" type="button" aria-pressed="false">Run</button><button id="rollLeft" type="button" hidden>Roll ↶</button><button id="rollRight" type="button" hidden>Roll ↷</button><button id="natureToggle" type="button" aria-pressed="true">Nature sound ✓</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option><option value="3">Romantic evening</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><section class="sharebox"><h3>Living room stereo</h3><p>Default track: No Hearums Pirates — zapacat. Use the wall-mounted controls, or select a different audio file below.</p><div class="buttons"><button id="stereoDefault" type="button">Default track</button><button id="stereoToggle" type="button">Play / pause</button></div><input id="stereoFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="max-width:100%"><p id="stereoStatus" aria-live="polite">No Hearums Pirates — zapacat · ready to play.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
+</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.10.20</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="primaryCloset">Bath-side closet</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="exteriorNorth">Exterior entry</button><button data-view="exteriorSouth">Exterior deck</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button><button id="crouchToggle" type="button" aria-pressed="false">Crouch</button><button id="runToggle" type="button" aria-pressed="false">Run</button><button id="rollLeft" type="button" hidden>Roll ↶</button><button id="rollRight" type="button" hidden>Roll ↷</button><button id="natureToggle" type="button" aria-pressed="true">Nature sound ✓</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option><option value="3">Romantic evening</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><section class="sharebox"><h3>Living room stereo</h3><p>Default track: No Hearums Pirates — zapacat. Use the wall-mounted controls, or select a different audio file below.</p><div class="buttons"><button id="stereoDefault" type="button">Default track</button><button id="stereoToggle" type="button">Play / pause</button></div><input id="stereoFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="max-width:100%"><p id="stereoStatus" aria-live="polite">No Hearums Pirates — zapacat · ready to play.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), cvs=$('scene'), gl=cvs.getContext('webgl',{antialias:true,alpha:false,xrCompatible:true});
@@ -995,7 +995,6 @@ for(const z of [deck.z0+55,deck.z0+117,deck.z1-7]){
 }
 
 function cow(x,z,angle,coat,patches=false){
-  const prior=Object.fromEntries(Object.entries(batches).filter(([k])=>k.startsWith('cow')).map(([k,v])=>[k,v.length]));
   const cy=deck.ground,cs=Math.cos(angle),sn=Math.sin(angle);
   const at=(a,b,c)=>[x+cs*a-sn*c,cy+b,z+sn*a+cs*c];
   const E=(k,a,b,c,rx,ry,rz,turn=0,pattern=null)=>ellipsoid(k,at(a,b,c),[rx,ry,rz],18,11,angle+turn,pattern);
@@ -1022,13 +1021,83 @@ function cow(x,z,angle,coat,patches=false){
     T('cowPink',[-13,21,side*4],[-13,17,side*4],.9,.6);
   }
   T('cowBrown',[-35,46,0],[-41,28,0],1.4,.7);T('cowBrown',[-41,28,0],[-42,18,1.5],.7,.5);E('cowDark',-42,18,1.5,1.8,4,1.8);
-  // Build a separate resting mesh, with torso lowered, legs tucked and head upright.
-  for(const [k,b] of Object.entries(batches))if(k.startsWith('cow')&&!k.startsWith('cowNight')){const start=prior[k]||0,dst=batches['cowNight'+k.slice(3)]??=[];for(let i=start;i<b.length;i+=6){let h=b[i+1]/.0254-cy;let nh=h<30?h*.30:h-18;dst.push(b[i],U(cy+nh),b[i+2],b[i+3],b[i+4],b[i+5]);}}
-  // Conservative cow-sized collision envelope, allowing close approach.
-  cowTargets.push({id:'cow-'+cowTargets.length,pose:makePose(x,z,angle),bounds:boundsInches(-43,cy,-13,97,57,26),sound:at(45,43,0).map(U)});
-  const rx=Math.abs(cs)*43+Math.abs(sn)*12,rz=Math.abs(sn)*43+Math.abs(cs)*12;
-  solids.push([U(x-rx),U(z-rz),U(x+rx),U(z+rz)]);
+  // Model the resting cow independently: never scale the standing legs.
+  const rest=restingCow(x,z,angle,coat,patches,cowTargets.length);
+  cowTargets.push({id:'cow-'+cowTargets.length,pose:makePose(x,z,angle),
+    bounds:boundsInches(-44,cy,-13,102,57,26),nightBounds:rest.bounds,
+    sound:at(45,43,0).map(U),nightSound:rest.sound,rest});
 }
+function restingCow(x,z,angle,coat,patches,index){
+ const cy=deck.ground,cs=Math.cos(angle),sn=Math.sin(angle),side=index%2===0?1:-1;
+ const at=(a,b,c)=>[x+cs*a-sn*c,cy+b,z+sn*a+cs*c];
+ const nk=k=>'cowNight'+k.slice(3);
+ const patch=patches?(a,b,k)=>Math.sin(3*a+2*b)+.65*Math.cos(5*b-2*a)>.55?'cowNightWhite':k:null;
+ const before=Object.fromEntries(Object.entries(batches).filter(([k])=>k.startsWith('cowNight')).map(([k,v])=>[k,v.length]));
+ const E=(k,a,b,c,rx,ry,rz,turn=0,pattern=null)=>ellipsoid(nk(k),at(a,b,c),[rx,ry,rz],24,16,angle+turn,pattern);
+ const T=(k,a,b,r0,r1=r0)=>tapered(nk(k),at(...a),at(...b),r0,r1,12);
+ // Sternum and belly rest just above the grass; a broad ribcage and
+ // slightly offset haunch give the body a natural asymmetric resting outline.
+ E(coat,-4,14.4,0,31,14.1,13.4,0,patch);
+ E(coat,-24,13.6,-side*1.3,13,13.3,13.4,-side*.14,patch);
+ E(coat,20,14.1,0,13,13.8,11.5,0,patch);
+ // Four folded legs, with the lower limbs nearly horizontal, not miniature
+ // standing legs. Forelegs bend back underneath the chest; hocks fold forward.
+ for(const sign of [-1,1]){
+  const lateral=sign*(sign===side?8.8:10.6);
+  E(coat,17,6.2,lateral,8,5.8,3.6,-sign*.19);
+  E(coat,23,3.6,lateral+sign*1.4,4.3,3.2,3.3);
+  T('cowBrown',[23,3.0,lateral+sign*1.4],[10,2.5,lateral+sign*2.0],2.6,1.85);
+  E('cowDark',8.8,2.35,lateral+sign*2.1,2.7,1.9,2.5,-sign*.08);
+  E(coat,-24,7.3,lateral,10.8,6.8,4.7,sign*.26,patch);
+  E(coat,-31,3.6,lateral+sign*1.1,4.2,3.1,3.4);
+  T('cowBrown',[-31,3.0,lateral+sign*1.1],[-18,2.5,lateral+sign*3.1],2.65,1.9);
+  E('cowDark',-16.8,2.3,lateral+sign*3.1,2.8,1.9,2.5,sign*.13);
+ }
+ // The neck curves around toward the flank. Its successive, overlapping
+ // volumes taper toward the poll; the head faces backward alongside the ribs.
+ E(coat,26,17.0,side*3,10,9.4,8.2,side*.55);
+ E(coat,30,14.0,side*10,8.4,7.4,7.4,side*1.18);
+ E(coat,26,10.7,side*16,9.2,6.6,6.1,side*2.2);
+ const head=[18-(index%3)*1.5,9.5,side*(18.2+(index%3)*.45)],headAngle=Math.PI+side*.18;
+ const hc=Math.cos(headAngle),hs=Math.sin(headAngle);
+ const H=(u,v,w)=>[head[0]+hc*u-hs*w,head[1]+v,head[2]+hs*u+hc*w];
+ const HE=(k,u,v,w,rx,ry,rz,rot=0)=>E(k,...H(u,v,w),rx,ry,rz,headAngle+rot);
+ HE('cowBrown',0,0,0,8.2,7.1,6.2);
+ HE('cowCream',5.9,-2.4,0,6.2,4.7,5.5);
+ HE('cowPink',10,-2.9,0,2.7,2.7,4.6);
+ for(const sign of [-1,1]){
+  HE('cowDark',11.8,-2.6,sign*2.3,.8,.85,.9);
+  HE(coat,-3,4.8,sign*6.6,4.5,2.0,3.8,sign*.35);
+  HE('cowPink',-3,5.05,sign*7.6,2.8,.85,2.4,sign*.35);
+  // Closed eyelids, rather than open daytime eyes.
+  T('cowDark',H(1.5,2.0,sign*5.72),H(3.3,1.65,sign*5.43),.16,.14);
+  T('cowDark',H(3.3,1.65,sign*5.43),H(4.3,1.9,sign*4.95),.14,.12);
+ }
+ // Tail lies on the ground next to the rump.
+ const tail=[[-34,7.2,0],[-39,3.0,-side*2],[-40,1.5,-side*7],[-36,1.3,-side*13],[-29,1.2,-side*15]];
+ for(let i=0;i<tail.length-1;i++)T('cowBrown',tail[i],tail[i+1],1.15-i*.12,1.03-i*.12);
+ E('cowDark',-28,1.3,-side*15,3,1.05,1.25);
+ // Compute the real local envelope of this new mesh for selection/collision.
+ const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ let vertices=0;
+ for(const [k,b] of Object.entries(batches))if(k.startsWith('cowNight')){
+  for(let i=before[k]||0;i<b.length;i+=6){
+   const dx=b[i]/.0254-x,dz=b[i+2]/.0254-z;
+   const p=[dx*cs+dz*sn,b[i+1]/.0254,-dx*sn+dz*cs];
+   for(let j=0;j<3;j++){min[j]=Math.min(min[j],p[j]);max[j]=Math.max(max[j],p[j]);}
+   vertices++;
+  }
+ }
+ return {bounds:[...min,...max].map(U),sound:at(...H(10,-2.9,0)).map(U),head,side,vertices,
+  groundGap:min[1]-cy,height:max[1]-cy};
+}
+function cowBlocks(x,z,r,night){
+ return cowTargets.some(c=>{
+  const p=doorLocal([x,0,z],c.pose),b=night?c.nightBounds:c.bounds;
+  return p[0]>b[0]-r&&p[0]<b[3]+r&&p[2]>b[2]-r&&p[2]<b[5]+r;
+ });
+}
+
 cow(-67,475,-.28,'cowTan');cow(163,530,-2.6,'cowBrown',true);cow(-182,600,-.85,'cowTan');cow(303,690,-3.5,'cowTan');cow(83,745,-1.1,'cowBrown',true);
 
 // Approximate Mahindra 4520 open-station utility tractor, parked on pasture.
@@ -1559,7 +1628,7 @@ function surface(x,z){
 }
 function allowed(x,z){
   const r=.14;
-  return surface(x,z)!==null&&!articulatedBlocks(x,z,r)&&!interactiveObjects.some(o=>o!==utilityDoor&&movingBlocks(o,x,z,r))&&!solids.some(([x1,z1,x2,z2])=>x>x1-r&&x<x2+r&&z>z1-r&&z<z2+r);
+  return surface(x,z)!==null&&!cowBlocks(x,z,r,lighting===3)&&!articulatedBlocks(x,z,r)&&!interactiveObjects.some(o=>o!==utilityDoor&&movingBlocks(o,x,z,r))&&!solids.some(([x1,z1,x2,z2])=>x>x1-r&&x<x2+r&&z>z1-r&&z<z2+r);
 }
 function canStep(x,z,nx,nz){
   let a=surface(x,z),b=surface(nx,nz);
@@ -2335,7 +2404,7 @@ function updateRoomAudio(pos,forward,up,overhead=false){natureTick(pos,overhead)
 }
 
 function cowHit(o,d){
- let best=null;for(const cow of cowTargets){const local=doorLocal(o,cow.pose),next=doorLocal(add(o,d),cow.pose),ld=sub(next,local),bounds=cow.bounds.slice();if(lighting===3)bounds[4]=U(deck.ground+40);const t=rayBox(local,ld,bounds,3.8);if(t!==null&&(!best||t<best.t)){const p=add(o,mul(d,t));if(!acousticHits(p,o))best={id:cow.id,t,p};}}
+ let best=null;for(const cow of cowTargets){const local=doorLocal(o,cow.pose),next=doorLocal(add(o,d),cow.pose),ld=sub(next,local),bounds=lighting===3?cow.nightBounds:cow.bounds;const t=rayBox(local,ld,bounds,3.8);if(t!==null&&(!best||t<best.t)){const p=add(o,mul(d,t));if(!acousticHits(p,o))best={id:cow.id,t,p};}}
  return best;
 }
 // Original synthesized bovine vocalization: pitch glide with formant-shaped harmonics.
@@ -2357,7 +2426,8 @@ function playCowMoo(id){
   const a=mooAudio,ctx=a.ctx;ctx.resume().catch(()=>{});const prior=a.active.get(id);if(prior&&ctx.currentTime-prior<.65)return;
   const v=Number(id.slice(4))%5;if(!a.buffers[v]){const data=mooSamples(24000,v),b=ctx.createBuffer(1,data.length,24000);b.getChannelData(0).set(data);a.buffers[v]=b;}
   const source=ctx.createBufferSource(),p=ctx.createPanner(),gain=ctx.createGain();source.buffer=a.buffers[v];p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=1.5;p.rolloffFactor=1.3;
-  if(p.positionX){p.positionX.value=cow.sound[0];p.positionY.value=cow.sound[1];p.positionZ.value=cow.sound[2]}else p.setPosition(...cow.sound);
+  const point=lighting===3?cow.nightSound:cow.sound;
+  if(p.positionX){p.positionX.value=point[0];p.positionY.value=point[1];p.positionZ.value=point[2]}else p.setPosition(...point);
   gain.gain.value=.65;source.connect(p);p.connect(gain);gain.connect(ctx.destination);a.active.set(id,ctx.currentTime);source.onended=()=>{source.disconnect();p.disconnect();gain.disconnect()};source.start();mooLast=-Infinity;
  }catch(e){console.warn('Cow audio unavailable',e)}
 }
