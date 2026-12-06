@@ -62,7 +62,7 @@ canvas#scene{position:relative;z-index:0;touch-action:none;user-select:none;-web
 .bm-code{font-size:10px;color:#59625b;padding:0 6px 5px}
 .bm-current{font-weight:600;font-size:12px;min-height:20px;margin:7px 0}
 .manual-colours{margin:12px 0;padding:9px;border:1px solid var(--line);border-radius:8px}
-</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.10.34</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="living">Living room</button><button data-view="entry">Entry</button><button data-view="primary">Master BR</button><button data-view="guest">Guest BR</button><button data-view="mainBath">Main bath</button><button data-view="bath">Guest Bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="hotTub">Hot tub</button><button data-view="siteExterior">Site</button><button data-view="plan">Whole ADU</button><button data-view="site">Site plan</button></div><div class="navigation-dock"><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button><button id="crouchToggle" type="button" aria-pressed="false">Crouch</button><button id="runToggle" type="button" aria-pressed="false">Run</button><button id="rollLeft" type="button" hidden>Roll ↶</button><button id="rollRight" type="button" hidden>Roll ↷</button><button id="natureToggle" type="button" aria-pressed="true">Nature sound ✓</button><button id="footstepToggle" type="button" aria-pressed="true">Footsteps ✓</button></div></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><h3>Benjamin Moore colours</h3><div class="line"><label for="target">Apply to</label><select id="target"></select></div><input type="search" class="bm-search" id="bmSearch" placeholder="Search colour name or code" aria-label="Search Benjamin Moore colours"><div class="line"><label for="bmFamily">Colour family</label><select id="bmFamily"><option value="all">All colours</option><option value="white">Whites & creams</option><option value="neutral">Neutrals & greys</option><option value="green">Greens</option><option value="blue">Blues & teals</option><option value="dark">Deep colours</option></select></div><div id="bmCurrent" class="bm-current"></div><div id="swatches" class="bm-grid"></div><p class="sub">Curated Benjamin Moore names and codes; digital approximations, not official paint samples. <a href="https://www.benjaminmoore.com/en-ca/paint-colours" target="_blank" rel="noopener">Browse full Benjamin Moore catalogue</a>.</p><details class="manual-colours"><summary>Custom colours & fine adjustment</summary><div id="controls"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div></details><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="vrQuality">VR render quality</label><select id="vrQuality"><option value="smooth">Smooth (recommended)</option><option value="detail">Detailed</option></select></div><p class="sub">VR quality takes effect when entering VR. Smooth mode reduces GPU load without changing the model or desktop graphics.</p><div class="line"><label for="vrStereoPath">VR stereo rendering</label><select id="vrStereoPath"><option value="isolated">Isolated eyes (recommended)</option><option value="direct">Direct (diagnostic)</option></select></div><p class="sub">Stand upright when entering VR to calibrate eye height to 6 ft. Recalibrate using the left-grip menu.</p><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option><option value="3">Romantic evening</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><details class="sharebox"><summary>Animal audio credits</summary><p>Real recordings from Wikimedia Commons, with synthesized fallback if unavailable.</p><p>Cat: <a href="https://commons.wikimedia.org/wiki/File:Meow.ogg" target="_blank" rel="noopener">Meow</a> by Dan Crosby (Dcrosby), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Whiskers%27_purr_edit.ogg" target="_blank" rel="noopener">Whiskers’ purr (edited)</a> by Adam Cuerden, edited by X!, public domain; alternate <a href="https://commons.wikimedia.org/wiki/File:Purring_cat.oga" target="_blank" rel="noopener">Purring cat</a> by Mysid, public domain. Cat purr playback is faded in and out and limited to 10 seconds.</p><p>Cow: <a href="https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg" target="_blank" rel="noopener">Mudchute cow 1</a> by Secretlondon, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Recordings are streamed from Commons; playback volume and cow pitch may vary. Source recordings retain their respective licences.</p><p id="animalAudioStatus" aria-live="polite">Animal sounds load on interaction.</p><p>Recorded footsteps: <a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">Kenney Impact Sounds</a> (CC0 1.0); gravel: <a href="https://freesound.org/people/Anthousai/sounds/398777/" target="_blank" rel="noopener">Anthousai, footsteps - gravel 02.wav</a> (CC0 1.0). Local clips derived from the openly licensed <a href="https://github.com/receptron/jinglescript/blob/main/samples/sfx/SOURCES.md" target="_blank" rel="noopener">recordings</a> and <a href="https://github.com/StarKnightt/island/blob/master/CREDITS.md" target="_blank" rel="noopener">gravel samples</a>.</p><p id="footstepStatus" aria-live="polite">Recorded footsteps load on interaction.</p></details><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><section class="sharebox"><h3>Living room stereo</h3><p>Default track: No Hearums Pirates — zapacat. Use the wall-mounted controls, or select a different audio file below.</p><div class="buttons"><button id="stereoDefault" type="button">Default track</button><button id="stereoToggle" type="button">Play / pause</button></div><input id="stereoFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="max-width:100%"><p id="stereoStatus" aria-live="polite">No Hearums Pirates — zapacat · ready to play.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
+</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.10.35</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="living">Living room</button><button data-view="entry">Entry</button><button data-view="primary">Master BR</button><button data-view="guest">Guest BR</button><button data-view="mainBath">Main bath</button><button data-view="bath">Guest Bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="hotTub">Hot tub</button><button data-view="siteExterior">Site</button><button data-view="plan">Whole ADU</button><button data-view="site">Site plan</button></div><div class="navigation-dock"><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button><button id="crouchToggle" type="button" aria-pressed="false">Crouch</button><button id="runToggle" type="button" aria-pressed="false">Run</button><button id="rollLeft" type="button" hidden>Roll ↶</button><button id="rollRight" type="button" hidden>Roll ↷</button><button id="natureToggle" type="button" aria-pressed="true">Nature sound ✓</button><button id="footstepToggle" type="button" aria-pressed="true">Footsteps ✓</button></div></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><h3>Benjamin Moore colours</h3><div class="line"><label for="target">Apply to</label><select id="target"></select></div><input type="search" class="bm-search" id="bmSearch" placeholder="Search colour name or code" aria-label="Search Benjamin Moore colours"><div class="line"><label for="bmFamily">Colour family</label><select id="bmFamily"><option value="all">All colours</option><option value="white">Whites & creams</option><option value="neutral">Neutrals & greys</option><option value="green">Greens</option><option value="blue">Blues & teals</option><option value="dark">Deep colours</option></select></div><div id="bmCurrent" class="bm-current"></div><div id="swatches" class="bm-grid"></div><p class="sub">Curated Benjamin Moore names and codes; digital approximations, not official paint samples. <a href="https://www.benjaminmoore.com/en-ca/paint-colours" target="_blank" rel="noopener">Browse full Benjamin Moore catalogue</a>.</p><details class="manual-colours"><summary>Custom colours & fine adjustment</summary><div id="controls"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div></details><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="vrQuality">VR render quality</label><select id="vrQuality"><option value="smooth">Smooth (recommended)</option><option value="detail">Detailed</option></select></div><p class="sub">VR quality takes effect when entering VR. Smooth mode reduces GPU load without changing the model or desktop graphics.</p><div class="line"><label for="vrStereoPath">VR stereo rendering</label><select id="vrStereoPath"><option value="isolated">Isolated eyes (recommended)</option><option value="direct">Direct (diagnostic)</option></select></div><p class="sub">Stand upright when entering VR to calibrate eye height to 6 ft. Recalibrate using the left-grip menu.</p><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option><option value="3">Romantic evening</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><details class="sharebox"><summary>Animal audio credits</summary><p>Real recordings from Wikimedia Commons, with synthesized fallback if unavailable.</p><p>Cat: <a href="https://commons.wikimedia.org/wiki/File:Meow.ogg" target="_blank" rel="noopener">Meow</a> by Dan Crosby (Dcrosby), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Whiskers%27_purr_edit.ogg" target="_blank" rel="noopener">Whiskers’ purr (edited)</a> by Adam Cuerden, edited by X!, public domain; alternate <a href="https://commons.wikimedia.org/wiki/File:Purring_cat.oga" target="_blank" rel="noopener">Purring cat</a> by Mysid, public domain. Cat purr playback is faded in and out and limited to 10 seconds.</p><p>Cow: <a href="https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg" target="_blank" rel="noopener">Mudchute cow 1</a> by Secretlondon, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Recordings are streamed from Commons; playback volume and cow pitch may vary. Source recordings retain their respective licences.</p><p id="animalAudioStatus" aria-live="polite">Animal sounds load on interaction.</p><p>Recorded footsteps: <a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">Kenney Impact Sounds</a> (CC0 1.0); gravel: <a href="https://freesound.org/people/Anthousai/sounds/398777/" target="_blank" rel="noopener">Anthousai, footsteps - gravel 02.wav</a> (CC0 1.0). Local clips derived from the openly licensed <a href="https://github.com/receptron/jinglescript/blob/main/samples/sfx/SOURCES.md" target="_blank" rel="noopener">recordings</a> and <a href="https://github.com/StarKnightt/island/blob/master/CREDITS.md" target="_blank" rel="noopener">gravel samples</a>.</p><p id="footstepStatus" aria-live="polite">Recorded footsteps load on interaction.</p></details><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><section class="sharebox"><h3>Living room stereo</h3><p>Use the wall player beside the fireplace, or these controls. Audio loads only when requested.</p><div class="buttons"><button id="stereoPrev" type="button" aria-label="Previous track" title="Previous track">⏮</button><button id="stereoToggle" type="button" aria-label="Play or pause" title="Play or pause">▶</button><button id="stereoNext" type="button" aria-label="Next track" title="Next track">⏭</button><button id="stereoDefault" type="button" title="Restore the hosted playlist">Reset playlist</button></div><label for="stereoVolumeInput">Music volume</label><input id="stereoVolumeInput" type="range" min="0" max="100" value="60" style="width:100%"><label for="stereoFile">Add local audio files</label><input id="stereoFile" type="file" multiple accept="audio/*,.mp3,.m4a,.wav,.ogg" style="max-width:100%"><p id="stereoStatus" aria-live="polite">No Hearums Pirates — zapacat · ready to play.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), cvs=$('scene'), gl=cvs.getContext('webgl',{antialias:true,alpha:false,xrCompatible:true});
@@ -800,8 +800,9 @@ function placeCatGeometry(b){
  for(let i=0;i<b.length;i+=6){const x=b[i],z=b[i+2],nx=b[i+3],nz=b[i+5];b[i]=U(sleepingCat.x)-z;b[i+1]+=U(sleepingCat.y);b[i+2]=U(sleepingCat.z)+x;b[i+3]=-nz;b[i+5]=nx;}
 }
 for(const [k,b] of Object.entries(batches))if(k.startsWith('cat')){placeCatGeometry(b);for(const range of vrEllipsoidRanges[k]||[])placeCatGeometry(range.low);}
-const stereoPanel={x:-30,y:43,z:1.25,w:18,h:8};
-box('stereoFace',stereoPanel.x-stereoPanel.w/2,stereoPanel.y-stereoPanel.h/2,.1,stereoPanel.w,stereoPanel.h,1);
+// Fireplace partition, on its deck-side end (face toward the living room).
+const stereoPanel={x:-98.75,y:44,z:156.5,w:16,h:9};
+box('stereoFace',-100,stereoPanel.y-stereoPanel.h/2,stereoPanel.z-stereoPanel.w/2,1.15,stereoPanel.h,stereoPanel.w);
 
 // Center fireplace on the continuous living-room partition (z=48..167).
 const fireCenter=(48+rear)/2, fireWidth=(rear-48)*2/3, fireStart=fireCenter-fireWidth/2;
@@ -2482,23 +2483,41 @@ function drawTractorDash(vp,e){
 }
 
 const stereoBuffer=gl?gl.createBuffer():null;let stereoStamp='',stereoCount=0;
-function stereoGeometry(){
- const out=[],p=stereoPanel,rect=(x,y,w,h,color,d=.28)=>{const c=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255),a=[p.x+x,p.y+y,p.z+d].map(U),b=[p.x+x+w,p.y+y,p.z+d].map(U),e=[p.x+x+w,p.y+y+h,p.z+d].map(U),f=[p.x+x,p.y+y+h,p.z+d].map(U);for(const v of [a,b,e,a,e,f])out.push(...v,...c)};
- function line(str,x,y,cell,color){const w=(str.length*6-1)*cell;for(let i=0;i<str.length;i++){const g=dashGlyphs[str[i]];if(!g)continue;for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(g[r][c]==='1')rect(x-w/2+(i*6+c)*cell,y+(6-r)*cell,cell,cell,color,.42)}}
- rect(-9,-4,18,8,'#252b2b',.18);rect(-8.65,-3.65,17.3,7.3,'#424b49',.25);
- const title=stereoTitle.toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/ +/g,' ').trim().slice(0,26)||'STEREO';
- line(title,0,2.1,Math.min(.15,15/(title.length*6)), '#e0e9e4');
- rect(-8.35,-1.65,3.2,2.9,'#303735');rect(-4.85,-1.65,9.7,2.9,'#303735');rect(5.15,-1.65,3.2,2.9,'#303735');
- line(stereoMedia.paused?'PLAY':'PAUSE',0,-.94,.25,'#a6e5bc');
- rect(-7.6,-.2,1.7,.28,'#e5e9e7',.42);rect(5.9,-.2,1.7,.28,'#e5e9e7',.42);rect(6.61,-.91,.28,1.7,'#e5e9e7',.42);
- rect(-8.35,-3.55,8.1,1.65,'#303735');rect(.25,-3.55,8.1,1.65,'#303735');
- line('RESTART',-4.3,-3.28,.15,'#e5e9e7');line(stereoMedia.loop?'REPEAT ON':'REPEAT OFF',4.3,-3.28,.13,stereoMedia.loop?'#a6e5bc':'#e5e9e7');
- rect(-3.8,1.45,7.6,.22,'#202625',.42);if(stereoVolume>0)rect(-3.8,1.45,7.6*stereoVolume,.22,'#95d9ae',.48);
+function stereoPoint(u,v,d=0){return [stereoPanel.x+d,stereoPanel.y+v,stereoPanel.z-u].map(U)}
+function stereoVisible(e){return e[0]>U(stereoPanel.x)&&Math.hypot(e[0]-U(stereoPanel.x),e[2]-U(stereoPanel.z))<10;}
+function stereoTicker(now,title){
+ const str=(title.toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/ +/g,' ').trim()||'STEREO')+'     ';
+ return {str,offset:Math.floor(Math.max(0,now-stereoTitleAt)/100)% (str.length*6)};
+}
+function stereoGeometry(now){
+ const out=[],p=stereoPanel;
+ function tri(a,b,c,color,d=.31){const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255);for(const v of [a,b,c])out.push(...stereoPoint(v[0],v[1],d),...rgb)}
+ function rect(x,y,w,h,color,d=.28){const a=[x,y],b=[x+w,y],c=[x+w,y+h],e=[x,y+h];tri(a,b,c,color,d);tri(a,c,e,color,d)}
+ rect(-8,-4.5,16,9,'#202524',.04);rect(-7.7,-4.2,15.4,8.4,'#393f3d',.08);
+ rect(-7.15,1.0,14.3,2.75,'#101b17',.15);
+ const {str,offset}=stereoTicker(now,stereoTitle),cell=.17,columns=80;
+ for(let col=0;col<columns;col++){
+  const pos=(col+offset)%(str.length*6),g=dashGlyphs[str[Math.floor(pos/6)]],c=pos%6;
+  if(c>=5||!g)continue;
+  for(let r=0;r<7;r++)if(g[r][c]==='1')rect(-6.8+col*cell,1.78+(6-r)*cell,cell*.88,cell*.88,'#9be6ab',.24);
+ }
+ const ink='#e9eeea',active='#a6e5bc';
+ for(const x of [-5.7,0,5.7])rect(x-2.05,-2.25,4.1,2.85,'#252d2b',.19);
+ // Previous and next: a triangle with a stop bar. Centre toggles play/pause.
+ rect(-6.65,-1.55,.27,1.45,ink,.32);tri([-4.85,-1.55],[-4.85,-.10],[-6.32,-.825],ink,.32);
+ rect(6.38,-1.55,.27,1.45,ink,.32);tri([4.85,-1.55],[4.85,-.10],[6.32,-.825],ink,.32);
+ if(stereoMedia.paused)tri([-.75,-1.66],[-.75,.02],[.9,-.82],active,.32);
+ else{rect(-.68,-1.66,.49,1.68,active,.32);rect(.19,-1.66,.49,1.68,active,.32)}
+ // Volume indicator and minus/plus buttons.
+ rect(-7.1,-3.95,2.2,1.3,'#252d2b',.18);rect(4.9,-3.95,2.2,1.3,'#252d2b',.18);
+ rect(-6.62,-3.39,1.24,.18,ink,.31);rect(5.38,-3.39,1.24,.18,ink,.31);rect(5.91,-3.92,.18,1.24,ink,.31);
+ rect(-4.25,-3.52,8.5,.35,'#181e1b',.19);if(stereoVolume>0)rect(-4.25,-3.52,8.5*stereoVolume,.35,'#95d9ae',.31);
  return out;
 }
 function drawStereo(vp,e){
- if(e[2]<=U(stereoPanel.z)||Math.hypot(e[0]-U(stereoPanel.x),e[2]-U(stereoPanel.z))>12)return;
- const stamp=[stereoMedia.paused,stereoVolume,stereoMedia.loop,stereoTitle].join('|');if(stamp!==stereoStamp){stereoStamp=stamp;let data=stereoGeometry();gl.bindBuffer(gl.ARRAY_BUFFER,stereoBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);stereoCount=data.length/6}
+ if(!stereoVisible(e))return;
+ const now=xrRenderTime??performance.now(),stamp=[stereoMedia.paused,stereoVolume,stereoTitle,stereoTicker(now,stereoTitle).offset].join('|');
+ if(stamp!==stereoStamp){stereoStamp=stamp;const data=stereoGeometry(now);gl.bindBuffer(gl.ARRAY_BUFFER,stereoBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);stereoCount=data.length/6}
  gl.useProgram(dashProgram);gl.uniformMatrix4fv(dashVP,false,vp);gl.bindBuffer(gl.ARRAY_BUFFER,stereoBuffer);gl.enableVertexAttribArray(dashAP);gl.enableVertexAttribArray(dashAC);gl.vertexAttribPointer(dashAP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(dashAC,3,gl.FLOAT,false,24,12);gl.depthFunc(gl.LEQUAL);gl.drawArrays(gl.TRIANGLES,0,stereoCount);gl.depthFunc(gl.LESS);
 }
 
@@ -2731,7 +2750,17 @@ function faucetHit(o,d){
 function waterVisible(k,over){return !over&&faucets.some(f=>f.k===k&&f.on)}
 function faucetStamp(){return faucets.map(f=>f.on?'1':'0').join('')}
 let roomAudio=null,roomAudioLast=-Infinity;
-const stereoMedia=document.createElement('audio');stereoMedia.loop=true;stereoMedia.preload='none';const defaultStereoTrack='No%20Hearums%20Pirates%20-%20zapacat.mp3',defaultStereoTitle='No Hearums Pirates — zapacat';let stereoURL=null,stereoVolume=.6,stereoTitle=defaultStereoTitle;stereoMedia.src=defaultStereoTrack;
+const stereoMedia=document.createElement('audio');stereoMedia.loop=false;stereoMedia.preload='none';
+const hostedStereoTracks=[
+ {file:'No Hearums Pirates - zapacat.mp3',title:'No Hearums Pirates — zapacat'},
+ {file:'Game 7 - No Hearums.mp3',title:'Game 7 — No Hearums'},
+ {file:'I rest my case - No Hearums.mp3',title:'I Rest My Case — No Hearums'},
+ {file:'St. Pauls - No Hearums.m4a',title:'St. Pauls — No Hearums'},
+ {file:'Go to the lake - No Hearums.mp3',title:'Go to the Lake — No Hearums'}
+].map(t=>({...t,url:encodeURIComponent(t.file)}));
+let stereoTracks=hostedStereoTracks.map(t=>({...t})),stereoIndex=0,stereoVolume=.6,stereoTitle=stereoTracks[0].title,stereoTitleAt=performance.now(),stereoLocalURLs=[],stereoRequest=0,stereoAvailable=new Map([[hostedStereoTracks[0].url,true]]);
+stereoMedia.src=stereoTracks[0].url;
+
 function ensureRoomAudio(){
  if(roomAudio)return roomAudio;
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio unavailable');
@@ -2754,36 +2783,81 @@ function toggleFaucet(id){
 }
 function stereoControlAt(u,v){
  if(Math.abs(u)>.5||Math.abs(v)>.5)return null;
- if(v>.18)return null; // Track title is not a button.
- if(v<-.22)return u<0?'stereo-restart':'stereo-loop';
- return u<-.26?'stereo-minus':u>.26?'stereo-plus':'stereo-play';
+ const x=u*stereoPanel.w,y=v*stereoPanel.h;
+ if(y>=-2.25&&y<=.6){if(x>=-7.75&&x<=-3.65)return 'stereo-prev';if(Math.abs(x)<=2.05)return 'stereo-play';if(x>=3.65&&x<=7.75)return 'stereo-next';}
+ if(y>=-3.95&&y<=-2.65){if(x>=-7.1&&x<=-4.9)return 'stereo-minus';if(x>=4.9&&x<=7.1)return 'stereo-plus';}
+ return null;
 }
 function stereoHit(o,d){
- if(o[2]<=U(stereoPanel.z)||d[2]>=-1e-7)return null;
- const t=(U(stereoPanel.z+.42)-o[2])/d[2];if(t<=0||t>3.5)return null;
- const p=add(o,mul(d,t)),u=(p[0]-U(stereoPanel.x))/U(stereoPanel.w),v=(p[1]-U(stereoPanel.y))/U(stereoPanel.h);
+ if(o[0]<=U(stereoPanel.x)||d[0]>=-1e-7)return null;
+ const t=(U(stereoPanel.x+.32)-o[0])/d[0];if(t<=0||t>3.5)return null;
+ const p=add(o,mul(d,t)),u=(U(stereoPanel.z)-p[2])/U(stereoPanel.w),v=(p[1]-U(stereoPanel.y))/U(stereoPanel.h);
  const id=stereoControlAt(u,v);return id&&!acousticHits(p,o)?{id,t,p}:null;
 }
-function stereoStatus(note){$('stereoStatus').textContent=stereoTitle+' · '+note;lastCPU='';}
-function setStereoTrack(file){
- stereoMedia.pause();if(stereoURL)URL.revokeObjectURL(stereoURL);
- stereoURL=file?URL.createObjectURL(file):null;stereoTitle=file?file.name.replace(/\.[^.]+$/,''):defaultStereoTitle;
- stereoMedia.src=stereoURL||defaultStereoTrack;stereoMedia.load();stereoStatus('ready to play');
+function stereoStatus(note){
+ $('stereoStatus').textContent=stereoTitle+' · '+note;
+ $('stereoToggle').textContent=stereoMedia.paused?'▶':'⏸';lastCPU='';
 }
-$('stereoFile').onchange=e=>{const file=e.target.files?.[0];if(file)setStereoTrack(file)};
-$('stereoDefault').onclick=()=>setStereoTrack(null);
-$('stereoToggle').onclick=()=>stereoAction('stereo-play');
-stereoMedia.addEventListener('ended',()=>stereoStatus('finished'));
-stereoMedia.addEventListener('error',()=>stereoStatus(stereoURL?'audio file unavailable':'Default MP3 unavailable — check the default MP3 in the swallow folder or choose a local audio file.'));
-function stereoAction(id){
- if(id==='stereo-minus'||id==='stereo-plus'){stereoVolume=Math.max(0,Math.min(1,stereoVolume+(id==='stereo-plus'?.1:-.1)));if(roomAudio?.stereo)roomAudio.stereo.level=stereoVolume;stereoStatus('volume '+Math.round(stereoVolume*100)+'%');roomAudioLast=-Infinity;return}
- if(id==='stereo-loop'){stereoMedia.loop=!stereoMedia.loop;stereoStatus(stereoMedia.loop?'repeat on':'repeat off');return}
- if(id==='stereo-restart'){try{stereoMedia.currentTime=0;stereoStatus('track restarted')}catch(e){stereoStatus('track not loaded')}return}
- if(!stereoMedia.paused){stereoMedia.pause();stereoStatus('paused');return}
- try{const a=ensureRoomAudio();a.ctx.resume().catch(()=>{});if(!a.stereo)a.stereo=roomChannel(a,[stereoPanel.x,stereoPanel.y,stereoPanel.z].map(U),a.ctx.createMediaElementSource(stereoMedia),stereoVolume);
- stereoMedia.play().then(()=>stereoStatus('playing')).catch(()=>stereoStatus(stereoMedia.error?'audio unavailable — choose a local file or check the default MP3 in the swallow folder':'playback blocked — tap again'));roomAudioLast=-Infinity;
+function stereoSelect(i){
+ stereoRequest++;stereoMedia.pause();stereoIndex=(i+stereoTracks.length)%stereoTracks.length;
+ const t=stereoTracks[stereoIndex];stereoTitle=t.title;stereoTitleAt=performance.now();stereoMedia.src=t.url;stereoMedia.load();stereoStatus('ready to play');
+}
+function stereoVolumeSet(v){
+ stereoVolume=Math.max(0,Math.min(1,v));$('stereoVolumeInput').value=Math.round(stereoVolume*100);if(roomAudio?.stereo)roomAudio.stereo.level=stereoVolume;roomAudioLast=-Infinity;stereoStatus('volume '+Math.round(stereoVolume*100)+'%');
+}
+function stereoPlay(){
+ const request=++stereoRequest;
+ try{const a=ensureRoomAudio();a.ctx.resume().catch(()=>{});if(!a.stereo)a.stereo=roomChannel(a,stereoPoint(0,0,.5),a.ctx.createMediaElementSource(stereoMedia),stereoVolume);
+ stereoMedia.play().then(()=>{if(request===stereoRequest)stereoStatus('playing')}).catch(()=>{if(request===stereoRequest)stereoStatus(stereoMedia.error?'Track unavailable — upload the song to the swallow folder or select its local file below.':'Playback blocked — tap again')});roomAudioLast=-Infinity;
  }catch(e){stereoStatus('audio unavailable');}
 }
+function stereoStep(delta,autoplay=false){
+ const count=stereoTracks.length;if(!count)return;
+ const play=autoplay||!stereoMedia.paused;
+ // Missing hosted files remain selectable for manual retry. During auto
+ // advancement use a background availability check to avoid broken loops.
+ if(autoplay){
+  const token=++stereoRequest,start=stereoIndex;
+  (async()=>{for(let n=1;n<=count;n++){
+   const i=(start+delta*n+count*2)%count,t=stereoTracks[i];
+   let ok=t.url.startsWith('blob:')||stereoAvailable.get(t.url)===true;
+   if(!ok){try{ok=(await fetch(t.url,{method:'HEAD',cache:'no-store'})).ok}catch(_){}if(ok)stereoAvailable.set(t.url,true);}
+   if(token!==stereoRequest)return;
+   if(ok){stereoSelect(i);stereoPlay();return;}
+  }stereoStatus('No available tracks');})();return;
+ }
+ stereoSelect(stereoIndex+delta);if(play)stereoPlay();
+}
+function stereoAddFiles(files){
+ if(!files.length)return;
+ let first=-1;
+ for(const file of files){
+  const url=URL.createObjectURL(file);stereoLocalURLs.push(url);
+  const i=stereoTracks.findIndex(t=>t.file.toLowerCase()===file.name.toLowerCase());
+  if(i>=0){stereoTracks[i]={...stereoTracks[i],url};if(first<0)first=i;}
+  else{stereoTracks.push({file:file.name,title:file.name.replace(/\.[^.]+$/,''),url});if(first<0)first=stereoTracks.length-1;}
+ }
+ stereoSelect(first);stereoStatus('Local tracks ready');
+}
+$('stereoFile').onchange=e=>stereoAddFiles(Array.from(e.target.files||[]));
+$('stereoDefault').onclick=()=>{stereoMedia.pause();stereoTracks=hostedStereoTracks.map(t=>({...t}));stereoSelect(0);for(const url of stereoLocalURLs)URL.revokeObjectURL(url);stereoLocalURLs=[];$('stereoFile').value='';};
+$('stereoToggle').onclick=()=>stereoAction('stereo-play');
+$('stereoPrev').onclick=()=>stereoAction('stereo-prev');
+$('stereoNext').onclick=()=>stereoAction('stereo-next');
+$('stereoVolumeInput').oninput=e=>stereoVolumeSet(Number(e.target.value)/100);
+stereoMedia.addEventListener('ended',()=>stereoStep(1,true));
+stereoMedia.addEventListener('play',()=>stereoStatus('playing'));
+stereoMedia.addEventListener('pause',()=>{if(!stereoMedia.ended)stereoStatus('paused')});
+stereoMedia.addEventListener('error',()=>stereoStatus('Track unavailable — upload it to the swallow folder or select a local audio file.'));
+function stereoAction(id){
+ if(id==='stereo-minus'||id==='stereo-plus'){stereoVolumeSet(stereoVolume+(id==='stereo-plus'?.1:-.1));return;}
+ if(id==='stereo-prev'){stereoStep(-1);return;}
+ if(id==='stereo-next'){stereoStep(1);return;}
+ if(id!=='stereo-play')return;
+ if(!stereoMedia.paused){stereoRequest++;stereoMedia.pause();stereoStatus('paused');return;}
+ stereoPlay();
+}
+
 let natureEnabled=true,natureState=null;
 let footstepsEnabled=true,footstepAudio=null,recordedSteps=null,recordedStepsLoading=null;
 try{footstepsEnabled=localStorage.getItem('swallow-footsteps')!=='off'}catch(e){}
