@@ -27,7 +27,7 @@ canvas#scene{position:relative;z-index:0;touch-action:none;user-select:none;-web
 .nav-marker{position:absolute;z-index:4;pointer-events:none;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#344f4380;color:white;display:grid;place-items:center;font-size:22px;transform:translate(-50%,-50%);box-shadow:0 1px 8px #0005}
 .nav-marker[hidden]{display:none}
 @media(pointer:coarse){.views button{min-height:38px}.hint{max-width:calc(100% - 175px);font-size:11px}}
-</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.10.24</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="primaryCloset">Bath-side closet</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="exteriorNorth">Exterior entry</button><button data-view="exteriorSouth">Exterior deck</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button><button id="crouchToggle" type="button" aria-pressed="false">Crouch</button><button id="runToggle" type="button" aria-pressed="false">Run</button><button id="rollLeft" type="button" hidden>Roll ↶</button><button id="rollRight" type="button" hidden>Roll ↷</button><button id="natureToggle" type="button" aria-pressed="true">Nature sound ✓</button><button id="footstepToggle" type="button" aria-pressed="true">Footsteps ✓</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="vrQuality">VR render quality</label><select id="vrQuality"><option value="smooth">Smooth (recommended)</option><option value="detail">Detailed</option></select></div><p class="sub">VR quality takes effect when entering VR. Smooth mode reduces GPU load without changing the model or desktop graphics.</p><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option><option value="3">Romantic evening</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><section class="sharebox"><h3>Living room stereo</h3><p>Default track: No Hearums Pirates — zapacat. Use the wall-mounted controls, or select a different audio file below.</p><div class="buttons"><button id="stereoDefault" type="button">Default track</button><button id="stereoToggle" type="button">Play / pause</button></div><input id="stereoFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="max-width:100%"><p id="stereoStatus" aria-live="polite">No Hearums Pirates — zapacat · ready to play.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
+</style></head><body><header><div><strong>SWALLOW / Kitchen studio</strong><small>Design prototype · 0.10.25</small></div><button class="primary" id="vr">Enter VR</button></header><main id="studioMain"><section id="stage"><canvas id="scene" aria-label="Interactive 3D ADU and kitchen"></canvas><div id="navMarker" class="nav-marker" hidden aria-hidden="true">↑</div><div class="views"><button data-view="overview" class="active">Kitchen</button><button data-view="sink">Sink wall</button><button data-view="range">Range wall</button><button data-view="walk">Walk</button><button data-view="living">Living room</button><button data-view="plan">Whole ADU</button><button data-view="entry">Entry</button><button data-view="primary">Primary</button><button data-view="primaryCloset">Bath-side closet</button><button data-view="guest">Guest</button><button data-view="heater">Water heater</button><button data-view="bath">Guest bath</button><button data-view="laundry">Laundry</button><button data-view="deck">Deck</button><button data-view="field">Field</button><button data-view="exteriorNorth">Exterior entry</button><button data-view="exteriorSouth">Exterior deck</button><button data-view="tractor">Tractor</button></div><div class="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="navprefs" aria-label="Look direction settings"><button id="flipX" type="button" aria-pressed="false">Invert X</button><button id="flipY" type="button" aria-pressed="false">Invert Y</button><button id="crouchToggle" type="button" aria-pressed="false">Crouch</button><button id="runToggle" type="button" aria-pressed="false">Run</button><button id="rollLeft" type="button" hidden>Roll ↶</button><button id="rollRight" type="button" hidden>Roll ↷</button><button id="natureToggle" type="button" aria-pressed="true">Nature sound ✓</button><button id="footstepToggle" type="button" aria-pressed="true">Footsteps ✓</button></div><div class="hint" id="hint">Drag to look · WASD / arrows to move · scroll to zoom (overview)</div></section><button id="configToggle" type="button" aria-controls="configPanel" aria-expanded="false">⚙ Config</button><aside id="configPanel" aria-label="Design configuration" hidden><h2>Kitchen finishes</h2><p class="sub">Change the actual 3D surfaces in real time.</p><label class="line"><span>Link all cabinet colours</span><input type="checkbox" id="link"></label><p class="sub">Lower cabinets and island always match; either control changes both.</p><div id="controls"></div><h3>Colour inspiration</h3><div class="line"><span>Apply to</span><select id="target"></select></div><div id="swatches" class="swatches"></div><div class="line"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="359" value="0"></div><div class="line"><label for="sat">Saturation</label><input type="range" id="sat" min="0" max="100" value="0"></div><div class="line"><label for="lit">Lightness</label><input type="range" id="lit" min="0" max="100" value="50"></div><h3>Lighting & finish</h3><label class="line"><span>Show framed photos</span><input id="showPhotos" type="checkbox" checked></label><p class="sub" id="photoStatus">Loading framed photographs…</p><label class="line"><span>Detailed shadows &amp; textures</span><input type="checkbox" id="detail" checked></label><div class="line"><label for="vrQuality">VR render quality</label><select id="vrQuality"><option value="smooth">Smooth (recommended)</option><option value="detail">Detailed</option></select></div><p class="sub">VR quality takes effect when entering VR. Smooth mode reduces GPU load without changing the model or desktop graphics.</p><div class="line"><label for="finish">Cabinet sheen</label><select id="finish"><option value="0">Matte</option><option value="1">Satin</option><option value="2">Gloss</option></select></div><div class="line"><label for="lighting">Lighting</label><select id="lighting"><option value="0">Daylight</option><option value="1">Warm evening</option><option value="2">Neutral artificial</option><option value="3">Romantic evening</option></select></div><div class="line"><label for="brightness">Light intensity</label><input id="brightness" type="range" min="45" max="135" value="100"></div><h3>Compare schemes</h3><div class="buttons"><button id="saveA">Save A</button><button id="loadA">Show A</button><button id="saveB">Save B</button><button id="loadB">Show B</button><button id="reset">Reset</button></div><p id="status" class="status" aria-live="polite"></p><section class="sharebox" aria-label="Share your design"><h3>Share your design</h3><p>Send a snapshot of your current colours, lighting, finishes and view. Anyone opening the link can explore and make their own changes.</p><button class="primary" id="makeShare" type="button">Create share link</button><div id="shareResult" hidden><label for="shareURL" class="status">Saved configuration link</label><input class="shareurl" id="shareURL" type="text" readonly spellcheck="false" autocomplete="off" aria-label="Saved configuration link"><div class="buttons"><button id="copyShare" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share…</button></div></div><p id="shareStatus" aria-live="polite"></p></section><section class="sharebox" aria-label="Television"><h3>Living room TV</h3><p>Tap the Power or Sound button below the TV. In VR, aim at it and pull the trigger. Choose a local video here if desired.</p><input id="tvFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*,.mov" style="max-width:100%"><p id="tvStatus" aria-live="polite">Choose a video to play on the TV.</p></section><section class="sharebox"><h3>Living room stereo</h3><p>Default track: No Hearums Pirates — zapacat. Use the wall-mounted controls, or select a different audio file below.</p><div class="buttons"><button id="stereoDefault" type="button">Default track</button><button id="stereoToggle" type="button">Play / pause</button></div><input id="stereoFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="max-width:100%"><p id="stereoStatus" aria-live="polite">No Hearums Pirates — zapacat · ready to play.</p></section><p class="notice">Metric Millwork kitchen layout within the ORCA 60 × 16 ft floor plan. Furniture is illustrative; built-ins follow millwork drawings where shell dimensions allow. Wall openings, ceiling and glazing heights are approximate. Glazing is shown as open frames. Deck, steps and field are fictional visualization geometry, not construction plans. Directional daylight, soft-edged cast shadows and procedural materials are illustrative, not a site-calibrated daylight simulation. WebGL required for full rendering effects. Colours are illustrative, not calibrated paint samples. VR: grip to open/close palette, trigger to choose, left stick to move, right stick to snap-turn. Use a clear play area.</p></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), cvs=$('scene'), gl=cvs.getContext('webgl',{antialias:true,alpha:false,xrCompatible:true});
@@ -70,7 +70,7 @@ $('detail').checked=detail;$('detail').onchange=e=>{detail=e.target.checked;try{
 let vrQuality='smooth',vrActiveQuality='smooth',xrRenderTime=null,xrTVRefresh=-Infinity;
 try{vrQuality=localStorage.getItem('swallow-vr-quality')==='detail'?'detail':'smooth'}catch(e){}
 $('vrQuality').value=vrQuality;$('vrQuality').onchange=e=>{vrQuality=e.target.value==='detail'?'detail':'smooth';try{localStorage.setItem('swallow-vr-quality',vrQuality)}catch(e){}};
-const batches={}, solids=[], acousticWalls=[], interactiveObjects=[];let objectSerial=0,fireOn=true;const cowTargets=[],faucets=[];function vtx(k,p,n){(batches[k]??=[]).push(...p.map(U),...n)}
+const batches={}, solids=[], acousticWalls=[], interactiveObjects=[],vrEllipsoidRanges={};let objectSerial=0,fireOn=true;const cowTargets=[],faucets=[];function vtx(k,p,n){(batches[k]??=[]).push(...p.map(U),...n)}
 function quad(k,a,b,c,d,n){for(const p of [a,b,c,a,c,d])vtx(k,p,n)}
 function box(k,x,y,z,w,h,d,solid=false){if(w<=0||h<=0||d<=0)return;let a=x,b=x+w,c=y,e=y+h,f=z,g=z+d;
 quad(k,[a,c,g],[b,c,g],[b,e,g],[a,e,g],[0,0,1]);quad(k,[b,c,f],[a,c,f],[a,e,f],[b,e,f],[0,0,-1]);quad(k,[a,c,f],[a,c,g],[a,e,g],[a,e,f],[-1,0,0]);quad(k,[b,c,g],[b,c,f],[b,e,f],[b,e,g],[1,0,0]);quad(k,[a,e,g],[b,e,g],[b,e,f],[a,e,f],[0,1,0]);quad(k,[a,c,f],[b,c,f],[b,c,g],[a,c,g],[0,-1,0]);if(solid)solids.push([U(x),U(z),U(x+w),U(z+d)])}
@@ -815,11 +815,23 @@ function ellipsoid(k,c,r,segments=20,rings=12,rotation=0,pattern=null){
     let len=Math.hypot(...n)||1;n=n.map(x=>x/len);
     return {p:[c[0]+cs*p[0]-sn*p[2],c[1]+p[1],c[2]+sn*p[0]+cs*p[2]],n:[cs*n[0]-sn*n[2],n[1],sn*n[0]+cs*n[2]]};
   }
-  function tri(k,a,b,d){for(const p of [a,b,d])vtx(k,p.p,p.n)}
+  const reduce=/^(cow|cat|cloud)/.test(k)&&segments>=14&&rings>=8;
+  const starts={},low={};
+  function fullVertex(m,p){if(reduce&&starts[m]===undefined)starts[m]=batches[m]?.length||0;vtx(m,p.p,p.n);}
+  function lowVertex(m,p){(low[m]??=[]).push(...p.p.map(U),...p.n);}
+  function emit(segments,rings,vertex){
+  function tri(k,a,b,d){for(const p of [a,b,d])vertex(k,p)}
   for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){
     let a=2*Math.PI*i/segments,b=2*Math.PI*(i+1)/segments,u=Math.PI*j/rings,v=Math.PI*(j+1)/rings;
     let p=sample(a,u),q=sample(b,u),t=sample(b,v),w=sample(a,v),m=pattern?pattern((a+b)/2,(u+v)/2,k):k;
     if(j>0)tri(m,p,q,w);if(j<rings-1)tri(m,q,t,w);
+  }
+  }
+  emit(segments,rings,fullVertex);
+  if(reduce){emit(Math.max(10,Math.ceil(segments*.60)),Math.max(7,Math.ceil(rings*.60)),lowVertex);
+   for(const m of Object.keys(starts))(vrEllipsoidRanges[m]??=[]).push({start:starts[m],end:batches[m].length,low:low[m]||[]});
+   // A very small patch could occur only in the reduced sampling.
+   for(const m of Object.keys(low))if(starts[m]===undefined){const end=batches[m]?.length||0;if(!batches[m])batches[m]=[];(vrEllipsoidRanges[m]??=[]).push({start:end,end,low:low[m]});}
   }
 }
 // Cylindrical tapered limbs with arbitrary axis.
@@ -846,8 +858,8 @@ for(let x of [-96,-25,55,135]){box('cedarPost',x,0,deck.z1-6,4.5,98,4.5,true);bo
 // Four descending six-inch steps to the pasture. Stair opening is offset right of seating.
 for(let i=0;i<4;i++){
   let z=deck.z1+i*12,y=-(i+1)*6;
-  if(y>deck.ground)box('deckEdge',deck.stairX0,deck.ground,z,48,y-deck.ground,12);
-  box('deckWood',deck.stairX0,y-.75,z,48,.75,12);
+  if(y-.79>deck.ground)box('deckEdge',deck.stairX0,deck.ground,z,48,y-.79-deck.ground,12);
+  box('deckWood',deck.stairX0,y-.75+(i===3?.055:0),z,48,.75,12);
 }
 for(let x of [deck.stairX0,deck.stairX1-2]){
   for(let i=0;i<=4;i++){let y=-i*6,z=deck.z1+i*12;box('deckEdge',x,y,z,2,34,2)}
@@ -921,18 +933,18 @@ for(let x=entryLanding.x0;x<entryLanding.x1-.1;x+=5.5)box('deckWood',x,-1,entryL
 for(let x of [entryLanding.x0+2,entryLanding.x1-6])for(let z of [entryLanding.z0+2,entryLanding.z1-6])box('deckEdge',x,deck.ground,z,4,18,4);
 for(let i=0;i<4;i++){
   let z=entryLanding.z0-(i+1)*12,y=-(i+1)*6;
-  if(y>deck.ground)box('deckEdge',entryLanding.x0,deck.ground,z,48,y-deck.ground,12);
-  box('deckWood',entryLanding.x0,y-.75,z,48,.75,12);
+  if(y-.79>deck.ground)box('deckEdge',entryLanding.x0,deck.ground,z,48,y-.79-deck.ground,12);
+  box('deckWood',entryLanding.x0,y-.75+(i===3?.055:0),z,48,.75,12);
 }
 // Bedroom thresholds, raised landings, four 6-inch risers, and compact paver patios.
 for(const p of bedroomPatios){
  const w=p.x1-p.x0;
  box('foundation',p.x0,deck.ground,p.z0,w,23,p.z1-p.z0);
  box('deckStoneLight',p.x0,-1,p.z0,w,1,p.z1-p.z0);
- for(let i=0;i<4;i++){const y=-(i+1)*6,z=p.z1+i*12;if(y>deck.ground)box('foundation',p.x0,deck.ground,z,w,y-deck.ground,12);box('deckStoneLight',p.x0,y-.75,z,w,.75,12);}
+ for(let i=0;i<4;i++){const y=-(i+1)*6,z=p.z1+i*12;if(y-.79>deck.ground)box('foundation',p.x0,deck.ground,z,w,y-.79-deck.ground,12);box('deckStoneLight',p.x0,y-.75+(i===3?.055:0),z,w,.75,12);}
  const xa=p.x0-7,xb=p.x1+7;
- box('grout',xa,deck.ground-1,p.stairEnd,xb-xa,1,p.patioEnd-p.stairEnd);
- for(let z=p.stairEnd,row=0;z<p.patioEnd;z+=12,row++)for(let x=xa-(row%2)*6;x<xb;x+=12){let l=Math.max(x,xa),r=Math.min(x+12,xb);if(r-l>.3)box(['paverA','paverB','paverC'][(row+Math.round((x-xa+6)/6))%3],l+.13,deck.ground-.6,z+.13,r-l-.26,.61,Math.min(12,p.patioEnd-z)-.26);}
+ box('grout',xa,deck.ground-1,p.stairEnd,xb-xa,1.025,p.patioEnd-p.stairEnd);
+ for(let z=p.stairEnd,row=0;z<p.patioEnd;z+=12,row++)for(let x=xa-(row%2)*6;x<xb;x+=12){let l=Math.max(x,xa),r=Math.min(x+12,xb);if(r-l>.3)box(['paverA','paverB','paverC'][(row+Math.round((x-xa+6)/6))%3],l+.13,deck.ground-.6,z+.13,r-l-.26,.69,Math.min(12,p.patioEnd-z)-.26);}
 }
 box('field',-1100,deck.ground-2,-1100,2200,2,2400);
 // Farm perimeter: timber posts, upper rail and five horizontal stock wires.
@@ -1463,7 +1475,28 @@ void main(){
 }`):null;
 const loc={};if(gl)for(const key of ['vp','lightVP','color','eye','tint','sunDir','light','gloss','kind','shadowOn','detailOn','artificial','shadowTex','aoTex','shadowStep','aoBounds','waterTime','romantic','fireLit','occupiedRect','occupiedLamp','entryMotion'])loc[key]=gl.getUniformLocation(pr,key);
 const ap=gl?gl.getAttribLocation(pr,'aPos'):0,an=gl?gl.getAttribLocation(pr,'aNormal'):0;
-const meshes={};if(gl)for(const [k,data] of Object.entries(batches)){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);meshes[k]={b,n:data.length/6}}
+function vrMeshData(k,data){
+ const ranges=vrEllipsoidRanges[k];if(!ranges?.length)return data;
+ const out=[];let at=0;for(const q of ranges){for(let i=at;i<q.start;i++)out.push(data[i]);for(const x of q.low)out.push(x);at=q.end;}
+ for(let i=at;i<data.length;i++)out.push(data[i]);return out;
+}
+function meshBounds(data){
+ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<data.length;i+=6)for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],data[i+j]);hi[j]=Math.max(hi[j],data[i+j]);}
+ return {lo,hi};
+}
+function uploadMesh(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return {b,n:data.length/6,bounds:meshBounds(data)};}
+const meshes={},vrMeshes={};
+if(gl)for(const [k,data] of Object.entries(batches)){meshes[k]=uploadMesh(data);vrMeshes[k]=vrEllipsoidRanges[k]?.length?uploadMesh(vrMeshData(k,data)):meshes[k];}
+function meshInView(m,vp,margin=.14){
+ if(!m.n)return false;const {lo,hi}=m.bounds;
+ // Conservative AABB/frustum plane test. Margin protects animated geometry.
+ for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+  const a=vp[3]+sign*vp[axis],b=vp[7]+sign*vp[axis+4],c=vp[11]+sign*vp[axis+8],d=vp[15]+sign*vp[axis+12];
+  if(a*(a>=0?hi[0]+margin:lo[0]-margin)+b*(b>=0?hi[1]+margin:lo[1]-margin)+c*(c>=0?hi[2]+margin:lo[2]-margin)+d<0)return false;
+ }
+ return true;
+}
 const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=>a.map(v=>v*s),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>mul(a,1/(Math.hypot(...a)||1));
 function matmul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
 function perspective(fov,aspect,near=.025,far=100){let f=1/Math.tan(fov/2),q=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*q,-1,0,0,2*far*near*q,0])}
@@ -1580,7 +1613,8 @@ function draw(vp,eye,overhead=false){
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,aoTexture);gl.uniform1i(loc.aoTex,1);
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,shadow?.texture||aoTexture);gl.uniform1i(loc.shadowTex,2);gl.activeTexture(gl.TEXTURE0);
   gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(an);
-  for(const [k,m] of Object.entries(meshes)){
+  for(const [k,m] of Object.entries(vrSmooth?vrMeshes:meshes)){
+    if(stereoFrame&&!meshInView(m,vp,k.startsWith('fire')?.6:.14))continue;
     if(k.startsWith('waterStream')&&!waterVisible(k,overhead))continue;if(!environmentVisible(k,overhead))continue;
     if(k.startsWith('photo')&&(!showPhotos||!galleryReady||overhead))continue;
     if(overhead?(['ceiling','sky','wall','trim','grass','field'].includes(k)||(k.startsWith('pendant')||k.startsWith('canopy')||k.startsWith('roomLamp'))):['wallCut','windowCut'].includes(k))continue;
@@ -1831,10 +1865,10 @@ const scale=Math.min(1,920/w,680/h),rw=Math.round(w*scale),rh=Math.round(h*scale
 for(const o of out){let c=o.c.match(/\d+/g).map(Number),color=(0xff000000|(c[2]<<16)|(c[1]<<8)|c[0])>>>0;for(let i=1;i<o.poly.length-1;i++){let a=o.poly[0],b=o.poly[i],c=o.poly[i+1],ax=a[0]*scale,ay=a[1]*scale,bx=b[0]*scale,by=b[1]*scale,cx=c[0]*scale,cy=c[1]*scale;let det=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);if(Math.abs(det)<.0001)continue;let minX=Math.max(0,Math.floor(Math.min(ax,bx,cx))),maxX=Math.min(rw-1,Math.ceil(Math.max(ax,bx,cx))),minY=Math.max(0,Math.floor(Math.min(ay,by,cy))),maxY=Math.min(rh-1,Math.ceil(Math.max(ay,by,cy)));let ia=1/o.clip[0][2],ib=1/o.clip[i][2],ic=1/o.clip[i+1][2];for(let y=minY;y<=maxY;y++){for(let x=minX;x<=maxX;x++){let px=x+.5-ax,py=y+.5-ay,v=(px*(cy-ay)-py*(cx-ax))/det,t=((bx-ax)*py-(by-ay)*px)/det,u=1-v-t;if(u<-.0001||v<-.0001||t<-.0001)continue;let iz=u*ia+v*ib+t*ic,j=y*rw+x;if(iz>depth[j]){depth[j]=iz;if(o.photo){let a=o.uv[0],b=o.uv[i],c=o.uv[i+1],tx=(u*ia*a[0]+v*ib*b[0]+t*ic*c[0])/iz,ty=(u*ia*a[1]+v*ib*b[1]+t*ic*c[1])/iz,ph=o.tv?tvPixels:o.pixels;pix[j]=ph.pix[Math.min(ph.h-1,Math.max(0,Math.floor(ty*ph.h)))*ph.w+Math.min(ph.w-1,Math.max(0,Math.floor(tx*ph.w)))]}else pix[j]=color}}}}}bctx.putImageData(img,0,0);ctx.drawImage(buf,0,0,w,h)}
 
 // VR palette: native canvas texture, ray hit testing; grip opens in front of you.
-let menuDirty=true, panel=null, buttons=[], baseSpace=null, xrSpace=null, lastXR=0, offset=[U(-75),0,U(40)],angle=0, gripState=new Map(), lastPose=null;
+let menuDirty=true, panel=null, buttons=[], baseSpace=null, lastXR=0, offset=[U(-75),0,U(40)],angle=0, gripState=new Map(), lastPose=null;
 const texCanvas=document.createElement('canvas');texCanvas.width=800;texCanvas.height=600;const cx=texCanvas.getContext('2d');const tex=gl?gl.createTexture():null;if(gl){gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);}
 function btn(x,y,w,h,label,fn,fill='#e7ebe5',ink='#26362f'){cx.fillStyle=fill;cx.beginPath();cx.roundRect(x,y,w,h,8);cx.fill();cx.fillStyle=ink;cx.font='600 21px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(label,x+w/2,y+h/2,w-8);buttons.push({x,y,w,h,fn})}
-function updatePanel(){if(!menuDirty)return;menuDirty=false;buttons=[];cx.fillStyle='#f8f8f3';cx.fillRect(0,0,800,600);cx.fillStyle='#26362f';cx.textAlign='left';cx.font='bold 30px sans-serif';cx.fillText('SWALLOW  /  Kitchen finishes',24,40);cx.font='20px sans-serif';cx.fillText('Select surface and colour · grip to close',24,70);let i=0;for(const [k,n] of Object.entries(names)){let x=24+(i%5)*151,y=92+Math.floor(i/5)*47;btn(x,y,143,40,n,()=>{currentTarget=k;sync()},currentTarget===k?'#344f43':'#e3e7e0',currentTarget===k?'white':'#26362f');i++}i=0;for(const [n,c] of palettes){let x=24+(i%6)*126,y=198+Math.floor(i/6)*55;btn(x,y,118,48,'',()=>setColor(currentTarget,c),c);cx.strokeStyle='#0003';cx.strokeRect(x,y,118,48);if(colors[currentTarget].toLowerCase()===c.toLowerCase()){cx.strokeStyle='#fff';cx.lineWidth=4;cx.strokeRect(x+3,y+3,112,42);cx.lineWidth=1}i++}cx.textAlign='left';cx.fillStyle='#26362f';cx.font='22px sans-serif';cx.fillText(names[currentTarget]+'  '+colors[currentTarget].toUpperCase(),24,390);btn(24,411,140,43,'Lighter',()=>adjust(1));btn(172,411,140,43,'Darker',()=>adjust(-1));btn(320,411,214,43,linked?'Linked ✓':'Link cabinets',()=>{linked=!linked;if(linked)setColor('lower',colors.lower);sync()});btn(542,411,232,43,['Daylight','Warm evening','Neutral light','Romantic evening'][lighting],()=>{lighting=(lighting+1)%4;sync()});btn(24,469,140,43,['Matte','Satin','Gloss'][sheen],()=>{sheen=(sheen+1)%3;sync()});btn(172,469,140,43,'Save A',()=>save('A'));btn(320,469,140,43,'Show A',()=>load('A'));btn(468,469,140,43,'Save B',()=>save('B'));btn(616,469,158,43,'Show B',()=>load('B'));btn(24,519,306,35,showPhotos?'☑ Show framed photos':'☐ Show framed photos',()=>setPhotos(!showPhotos));cx.font='18px sans-serif';cx.fillStyle='#68746a';cx.textAlign='left';btn(350,519,250,35,footstepsEnabled?'☑ Footsteps':'☐ Footsteps',()=>setFootsteps(!footstepsEnabled));cx.textAlign='left';cx.font='18px sans-serif';cx.fillStyle='#68746a';cx.fillText('Left stick: walk / click to run · Right stick: smooth turn',24,563);cx.fillText('Right stick click: '+(vrCrouched?'stand up':'crouch')+' · Trigger: select',24,586);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texCanvas)}
+function updatePanel(){if(!menuDirty)return;menuDirty=false;buttons=[];cx.fillStyle='#f8f8f3';cx.fillRect(0,0,800,600);cx.fillStyle='#26362f';cx.textAlign='left';cx.font='bold 30px sans-serif';cx.fillText('SWALLOW  /  Kitchen finishes',24,40);cx.font='20px sans-serif';cx.fillText('Select surface and colour · LEFT grip to close',24,70);let i=0;for(const [k,n] of Object.entries(names)){let x=24+(i%5)*151,y=92+Math.floor(i/5)*47;btn(x,y,143,40,n,()=>{currentTarget=k;sync()},currentTarget===k?'#344f43':'#e3e7e0',currentTarget===k?'white':'#26362f');i++}i=0;for(const [n,c] of palettes){let x=24+(i%6)*126,y=198+Math.floor(i/6)*55;btn(x,y,118,48,'',()=>setColor(currentTarget,c),c);cx.strokeStyle='#0003';cx.strokeRect(x,y,118,48);if(colors[currentTarget].toLowerCase()===c.toLowerCase()){cx.strokeStyle='#fff';cx.lineWidth=4;cx.strokeRect(x+3,y+3,112,42);cx.lineWidth=1}i++}cx.textAlign='left';cx.fillStyle='#26362f';cx.font='22px sans-serif';cx.fillText(names[currentTarget]+'  '+colors[currentTarget].toUpperCase(),24,390);btn(24,411,140,43,'Lighter',()=>adjust(1));btn(172,411,140,43,'Darker',()=>adjust(-1));btn(320,411,214,43,linked?'Linked ✓':'Link cabinets',()=>{linked=!linked;if(linked)setColor('lower',colors.lower);sync()});btn(542,411,232,43,['Daylight','Warm evening','Neutral light','Romantic evening'][lighting],()=>{lighting=(lighting+1)%4;sync()});btn(24,469,140,43,['Matte','Satin','Gloss'][sheen],()=>{sheen=(sheen+1)%3;sync()});btn(172,469,140,43,'Save A',()=>save('A'));btn(320,469,140,43,'Show A',()=>load('A'));btn(468,469,140,43,'Save B',()=>save('B'));btn(616,469,158,43,'Show B',()=>load('B'));btn(24,519,246,35,showPhotos?'☑ Framed photos':'☐ Framed photos',()=>setPhotos(!showPhotos));btn(278,519,226,35,footstepsEnabled?'☑ Footsteps':'☐ Footsteps',()=>setFootsteps(!footstepsEnabled));btn(512,519,262,35,natureEnabled?'☑ Nature sounds':'☐ Nature sounds',()=>setNatureSounds(!natureEnabled));cx.textAlign='left';cx.font='18px sans-serif';cx.fillStyle='#68746a';cx.fillText('Left stick: walk / click to run · Right stick: smooth turn',24,563);cx.fillText('Right stick click: '+(vrCrouched?'stand up':'crouch')+' · Trigger: select',24,586);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texCanvas)}
 function adjust(s){let a=rgb(colors[currentTarget]).map(v=>Math.max(0,Math.min(255,Math.round(v*255+s*12))));setColor(currentTarget,'#'+a.map(v=>v.toString(16).padStart(2,'0')).join(''))}
 const tp=gl?program(`attribute vec3 a;attribute vec2 uv;uniform mat4 vp;varying vec2 v;void main(){v=uv;gl_Position=vp*vec4(a,1.);}`,`precision mediump float;varying vec2 v;uniform sampler2D image;void main(){gl_FragColor=texture2D(image,v);}`):null, ta=gl?gl.getAttribLocation(tp,'a'):0,tu=gl?gl.getAttribLocation(tp,'uv'):0,tv=gl?gl.getUniformLocation(tp,'vp'):null,tb=gl?gl.createBuffer():null;
 // Gallery assets are a single same-origin JSON file, containing optimized real photos.
@@ -2446,7 +2480,12 @@ function unlockNature(){
  try{const a=ensureRoomAudio();if(a.ctx.state!=='running')a.ctx.resume().catch(()=>{});}catch(e){}
 }
 window.addEventListener('pointerdown',unlockNature,{passive:true});window.addEventListener('keydown',unlockNature,{passive:true});
-$('natureToggle').onclick=()=>{natureEnabled=!natureEnabled;$('natureToggle').textContent=natureEnabled?'Nature sound ✓':'Nature sound';$('natureToggle').setAttribute('aria-pressed',String(natureEnabled));if(natureEnabled)unlockNature()};
+function setNatureSounds(on){
+ natureEnabled=!!on;const b=$('natureToggle');b.textContent=on?'Nature sound ✓':'Nature sound off';b.setAttribute('aria-pressed',String(on));menuDirty=true;
+ if(!on&&natureState&&roomAudio){const t=roomAudio.ctx.currentTime;natureState.birdGain.gain.setTargetAtTime(0,t,.08);natureState.nightGain.gain.setTargetAtTime(0,t,.08);}
+ if(on)unlockNature();
+}
+$('natureToggle').onclick=()=>setNatureSounds(!natureEnabled);
 function natureOutside(pos,overhead=false){return !overhead&&(pos[0]<U(left)||pos[0]>U(right)||pos[2]<U(north)||pos[2]>U(south))&&pos[1]<U(115);}
 // Interactive cat vocalization.
 function meowBuffer(ctx){
@@ -2594,10 +2633,20 @@ const lp=gl?program(`attribute vec3 a;uniform mat4 vp;void main(){gl_Position=vp
 function rayFrom(p){let m=p.transform.matrix;return {o:[m[12],m[13],m[14]],d:norm([-m[8],-m[9],-m[10]])}}
 function drawRays(vp,rays){gl.useProgram(lp);gl.uniformMatrix4fv(lv,false,vp);gl.bindBuffer(gl.ARRAY_BUFFER,lb);gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,3,gl.FLOAT,false,12,0);if(panel)gl.disable(gl.DEPTH_TEST);for(const {o,d} of rays){let h=xrRenderTime!==null?rays.find(r=>r.o===o)?.hit:panel?panelHit(o,d):interactiveHit(o,d);if(!panel&&!h)continue;gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([...o,...add(o,mul(d,h?Math.max(0,h.t-.002):2))]),gl.DYNAMIC_DRAW);gl.drawArrays(gl.LINES,0,2)}gl.enable(gl.DEPTH_TEST)}
 // Offset reference space converts real headset/controller poses to world coordinates.
-function rebase(){let q={x:0,y:Math.sin(-angle/2),z:0,w:Math.cos(-angle/2)};let c=Math.cos(angle),s=Math.sin(angle);let x=offset[0],z=offset[2];xrSpace=baseSpace.getOffsetReferenceSpace(new XRRigidTransform({x:-c*x+s*z,y:-offset[1],z:-s*x-c*z},q))}
-async function startVR(){resetNavigation();unlockNature();vrRunning=vrRunDown=vrCrouched=vrCrouchDown=false;vrCrouchDrop=vrCrouchRequested=0;vrActiveQuality=vrQuality;xrRenderTime=null;xrTVRefresh=-Infinity;if(tractorAudio&&tractorAudio.ctx.state!=='running')tractorAudio.ctx.resume().catch(()=>{});if(!tvMuted&&tvEnabled)enableSpatialAudio();if(session){await session.end();return}if(!gl||!navigator.xr){$('status').textContent='WebXR unavailable. Open the hosted HTTPS page in Quest Browser.';return}let ss;try{ss=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']});session=ss;ss.addEventListener('end',()=>{session=null;xrRenderTime=null;panel=null;setTVHover(null);last=0;$('vr').textContent='Enter VR'});await gl.makeXRCompatible();const layer=new XRWebGLLayer(ss,gl,{framebufferScaleFactor:vrActiveQuality==='smooth'?.72:.90,alpha:false,depth:true,antialias:vrActiveQuality!=='smooth'});
-try{if('fixedFoveation' in layer)layer.fixedFoveation=vrActiveQuality==='smooth'?.55:.25}catch(e){}
-ss.updateRenderState({baseLayer:layer,depthNear:.07,depthFar:100});baseSpace=await ss.requestReferenceSpace('local-floor');offset=[U(-75),0,U(40)];angle=-Math.PI/4;lastXR=0;gripState.clear();rebase();ss.addEventListener('select',e=>{let p=e.frame.getPose(e.inputSource.targetRaySpace,xrSpace);if(!p)return;let {o,d}=rayFrom(p),h=panelHit(o,d);if(h){let b=buttons.find(b=>h.x>=b.x&&h.x<=b.x+b.w&&h.y>=b.y&&h.y<=b.y+b.h);if(b)b.fn();return}if(!panel){let hit=interactiveHit(o,d);if(hit){activateTVControl(hit.id);return}if(lastPose)showPanel(lastPose);}});$('vr').textContent='Exit VR';ss.requestAnimationFrame(xrFrame)}catch(e){if(ss)try{await ss.end()}catch(_){}session=null;$('status').textContent='VR could not start: '+e.message}}
+function xrWorldMatrices(off,a){
+ const c=Math.cos(a),s=Math.sin(a),[x,y,z]=off;
+ return {world:new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,x,y,z,1]),
+ inverse:new Float32Array([c,0,s,0,0,1,0,0,-s,0,c,0,-c*x+s*z,-y,-s*x-c*z,1])};
+}
+function xrWorldTransform(transform,world){
+ const matrix=matmul(world,transform.matrix);
+ return {matrix,position:{x:matrix[12],y:matrix[13],z:matrix[14]}};
+}
+function xrWorldPose(raw,world){return {transform:xrWorldTransform(raw.transform,world)};}
+async function startVR(){resetNavigation();unlockNature();vrRunning=vrRunDown=vrCrouched=vrCrouchDown=false;vrCrouchDrop=vrCrouchRequested=0;vrActiveQuality=vrQuality;xrRenderTime=null;xrTVRefresh=-Infinity;if(tractorAudio&&tractorAudio.ctx.state!=='running')tractorAudio.ctx.resume().catch(()=>{});if(!tvMuted&&tvEnabled)enableSpatialAudio();if(session){await session.end();return}if(!gl||!navigator.xr){$('status').textContent='WebXR unavailable. Open the hosted HTTPS page in Quest Browser.';return}let ss;try{ss=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']});session=ss;ss.addEventListener('end',()=>{session=null;xrRenderTime=null;panel=null;setTVHover(null);last=0;$('vr').textContent='Enter VR'});await gl.makeXRCompatible();const layer=new XRWebGLLayer(ss,gl,{framebufferScaleFactor:vrActiveQuality==='smooth'?.68:.90,alpha:false,depth:true,antialias:true});
+try{if('fixedFoveation' in layer)layer.fixedFoveation=vrActiveQuality==='smooth'?0:.25}catch(e){}
+ss.updateRenderState({baseLayer:layer,depthNear:.12,depthFar:90});baseSpace=await ss.requestReferenceSpace('local-floor');offset=[U(-75),0,U(40)];angle=-Math.PI/4;lastXR=0;gripState.clear();ss.addEventListener('select',e=>{let p=e.frame.getPose(e.inputSource.targetRaySpace,baseSpace);if(!p)return;let {o,d}=rayFrom(xrWorldPose(p,xrWorldMatrices(offset,angle).world)),h=panelHit(o,d);if(h){let b=buttons.find(b=>h.x>=b.x&&h.x<=b.x+b.w&&h.y>=b.y&&h.y<=b.y+b.h);if(b)b.fn();return}if(!panel){let hit=interactiveHit(o,d);if(hit){activateTVControl(hit.id);return}// A trigger pointed at empty space does nothing; only left grip opens the menu.
+}});$('vr').textContent='Exit VR';ss.requestAnimationFrame(xrFrame)}catch(e){if(ss)try{await ss.end()}catch(_){}session=null;$('status').textContent='VR could not start: '+e.message}}
 // Continuous analogue turning: small stick movement turns slowly, full
 // deflection is 65 degrees per second. No accumulated motion after release.
 function xrTurnStep(ax,dt){
@@ -2632,7 +2681,8 @@ function prepareXRFrame(t,p){
 function xrFrame(t,frame){
  const ss=frame.session;ss.requestAnimationFrame(xrFrame);
  const dt=lastXR?Math.max(0,Math.min(.035,(t-lastXR)/1000)):0;lastXR=t;
- let pose=frame.getViewerPose(xrSpace);if(!pose)return;
+ const rawPose=frame.getViewerPose(baseSpace);if(!rawPose)return;
+ let world=xrWorldMatrices(offset,angle),pose=xrWorldPose(rawPose,world.world);
  const m=pose.transform.matrix,p=[m[12],m[13],m[14]],f=norm([-m[8],0,-m[10]]),r=norm(cross(f,[0,1,0]));
  advanceObjects(dt,p);let np=p.slice(),step=0,changed=false,menuToggle=false;
  for(const input of ss.inputSources){
@@ -2652,11 +2702,11 @@ function xrFrame(t,frame){
     vrCrouched=!vrCrouched;
     const floor=surface(p[0],p[2])??0;
     vrCrouchRequested=vrCrouched?xrCrouchTarget(p[1]+vrCrouchDrop-floor):0;
-    panel=null;menuDirty=true;
+    menuDirty=true;
    }
    vrCrouchDown=pressed;
   }
-  const grip=!!g.buttons[1]?.pressed;if(grip&&!gripState.get(input))menuToggle=true;gripState.set(input,grip);
+  if(input.handedness==='left'){const grip=!!g.buttons[1]?.pressed;if(grip&&!gripState.get(input))menuToggle=true;gripState.set(input,grip);}
  }
  // Locomotion already accounts for steps and ground level. Apply only
  // the change in virtual crouch offset, so stair traversal stays correct.
@@ -2666,16 +2716,16 @@ function xrFrame(t,frame){
  updateFootsteps(p,np,dt,vrCrouched);
  const moveDelta=sub(np,p);
  if(Math.hypot(...moveDelta)>1e-8){offset=add(offset,moveDelta);changed=true;}
- if(Math.abs(step)>1e-8){offset=xrPivotOffset(offset,np,step);angle+=step;changed=true;panel=null;}
- // Apply locomotion once and then retrieve a single consistent headset pose
- // plus all controller rays from the same updated reference space.
- if(changed){rebase();pose=frame.getViewerPose(xrSpace);if(!pose)return;}
+ if(Math.abs(step)>1e-8){offset=xrPivotOffset(offset,np,step);angle+=step;changed=true;}
+ // One native headset pose per frame. Apply the same world transform to
+ // both eyes and controllers without reallocating the runtime tracking space.
+ if(changed){world=xrWorldMatrices(offset,angle);pose=xrWorldPose(rawPose,world.world);}
  lastPose=pose;
  if(menuToggle){if(panel)panel=null;else showPanel(pose);}
  const rays=[];
  for(const input of ss.inputSources){
-  const q=frame.getPose(input.targetRaySpace,xrSpace);if(!q)continue;
-  const ray=rayFrom(q);ray.hit=panel?panelHit(ray.o,ray.d):interactiveHit(ray.o,ray.d);rays.push(ray);
+  const q=frame.getPose(input.targetRaySpace,baseSpace);if(!q)continue;
+  const ray=rayFrom(xrWorldPose(q,world.world));ray.hit=panel?panelHit(ray.o,ray.d):interactiveHit(ray.o,ray.d);rays.push(ray);
  }
  setTVHover(panel?null:rays.find(ray=>ray.hit)?.hit.id||null);
  const am=pose.transform.matrix,head=[am[12],am[13],am[14]],forward=[-am[8],-am[9],-am[10]],up=[am[4],am[5],am[6]];
@@ -2687,15 +2737,16 @@ function xrFrame(t,frame){
   gl.disable(gl.SCISSOR_TEST);prepareXRFrame(t,head);
   gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
   gl.clearColor(...skyClear());
-  for(const v of pose.views){
+  for(const v of rawPose.views){
    const vp=layer.getViewport(v);if(!vp)continue;
    // Isolate each eye's color and depth clear from the other eye.
    gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
    gl.enable(gl.SCISSOR_TEST);gl.scissor(vp.x,vp.y,vp.width,vp.height);gl.viewport(vp.x,vp.y,vp.width,vp.height);
    gl.colorMask(true,true,true,true);gl.depthMask(true);gl.clearDepth(1);gl.depthFunc(gl.LESS);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.POLYGON_OFFSET_FILL);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   const mat=matmul(v.projectionMatrix,v.transform.inverse.matrix);
-   draw(mat,[v.transform.position.x,v.transform.position.y,v.transform.position.z]);
+   const mat=matmul(v.projectionMatrix,matmul(v.transform.inverse.matrix,world.inverse));
+   const e=xrWorldTransform(v.transform,world.world).position;
+   draw(mat,[e.x,e.y,e.z]);
    drawPanel(mat);drawRays(mat,rays);
   }
  }finally{gl.disable(gl.SCISSOR_TEST);xrRenderTime=null;}
